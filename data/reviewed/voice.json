@@ -1,0 +1,162 @@
+[
+  {
+    "episode": 1,
+    "scene": "E01-S01",
+    "cue": 3,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "One dollar ... eighty-seven cents."
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S01",
+    "cue": 5,
+    "mode": "inner_voice",
+    "speaker": "Della",
+    "text": "Christmas tomorrow. What am I supposed to give Jim?"
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S02",
+    "cue": 3,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "Careful, Jim. That was your dad’s."
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S03",
+    "cue": 2,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "Do you buy hair?"
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S03",
+    "cue": 3,
+    "mode": "dialogue",
+    "speaker": "Madame Sofronie",
+    "text": "Take off your hat. Let me see."
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S03",
+    "cue": 5,
+    "mode": "dialogue",
+    "speaker": "Madame Sofronie",
+    "text": "I do. Are you sure?"
+  },
+  {
+    "episode": 1,
+    "scene": "E01-S03",
+    "cue": 6,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "Please cut it."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S01",
+    "cue": 2,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "May I try the clasp?"
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S01",
+    "cue": 4,
+    "mode": "dialogue",
+    "speaker": "Clerk",
+    "text": "Twenty-one dollars."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S01",
+    "cue": 5,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "One more dollar. Here."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S01",
+    "cue": 7,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "This one. He'll take it out where people can see it."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S02",
+    "cue": 3,
+    "mode": "inner_voice",
+    "speaker": "Della",
+    "text": "Please let him look at me the same way."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S03",
+    "cue": 2,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "I sold it. My hair. I couldn't let Christmas come with nothing for you."
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S03",
+    "cue": 3,
+    "mode": "dialogue",
+    "speaker": "Jim",
+    "text": "All that hair ... gone?"
+  },
+  {
+    "episode": 2,
+    "scene": "E02-S03",
+    "cue": 5,
+    "mode": "dialogue",
+    "speaker": "Jim",
+    "text": "Open it, Dell."
+  },
+  {
+    "episode": 3,
+    "scene": "E03-S01",
+    "cue": 2,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "The ones on Broadway ... I used to stand outside that window."
+  },
+  {
+    "episode": 3,
+    "scene": "E03-S01",
+    "cue": 4,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "Keep it for me? My hair grows fast."
+  },
+  {
+    "episode": 3,
+    "scene": "E03-S02",
+    "cue": 2,
+    "mode": "dialogue",
+    "speaker": "Della",
+    "text": "Give me your watch. I want to see them together."
+  },
+  {
+    "episode": 3,
+    "scene": "E03-S03",
+    "cue": 1,
+    "mode": "dialogue",
+    "speaker": "Jim",
+    "text": "I sold the watch, Dell."
+  },
+  {
+    "episode": 3,
+    "scene": "E03-S03",
+    "cue": 3,
+    "mode": "dialogue",
+    "speaker": "Jim",
+    "text": "Let's put them away. Those chops won't keep till next Christmas."
+  }
+]

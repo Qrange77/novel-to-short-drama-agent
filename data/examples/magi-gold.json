@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Opening savings",
+    "pattern": "one dollar.{0,12}eighty.seven cents|\\$1\\.87",
+    "pages": [
+      "P003",
+      "P008"
+    ],
+    "first_episode": 1
+  },
+  {
+    "name": "Hair-sale proceeds",
+    "pages": [
+      "P020"
+    ],
+    "first_episode": null,
+    "forms": [
+      "$20"
+    ]
+  },
+  {
+    "name": "Chain price",
+    "pattern": "twenty.one dollars|\\$21\\b",
+    "pages": [
+      "P024"
+    ],
+    "first_episode": 2
+  },
+  {
+    "name": "Platinum chain",
+    "pattern": "platinum chain",
+    "pages": [
+      "P023"
+    ],
+    "first_episode": 2
+  },
+  {
+    "name": "Gift combs",
+    "pattern": "\\bcombs?\\b",
+    "pages": [
+      "P043"
+    ],
+    "first_episode": 3
+  },
+  {
+    "name": "Jim sells the watch",
+    "pattern": "sold (?:the|my|his) (?:gold )?watch",
+    "pages": [
+      "P049"
+    ],
+    "first_episode": 3
+  }
+]

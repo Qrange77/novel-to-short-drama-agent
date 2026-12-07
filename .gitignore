@@ -1,0 +1,11 @@
+.magi/
+.novel-to-drama/
+.venv/
+__pycache__/
+.pytest_cache/
+output/
+
+.DS_Store
+.env
+.env.*
+!.env.example

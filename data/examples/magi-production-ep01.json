@@ -1,0 +1,413 @@
+{
+  "assets": [
+    {
+      "id": "della-long",
+      "subject": "Della",
+      "kind": "character",
+      "state": "Before the haircut",
+      "appearance": "Oval face, gray eyes, dark wool dress; rich brown hair reaches her knees when loose.",
+      "scenes": [
+        "E01-S01",
+        "E01-S02",
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "della-cropped",
+      "subject": "Della",
+      "kind": "character",
+      "state": "After the haircut",
+      "appearance": "Same oval face, gray eyes and dark wool dress; freshly cropped brown hair leaves her ears bare.",
+      "scenes": [
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "jim",
+      "subject": "Jim",
+      "kind": "character",
+      "state": "At supper",
+      "appearance": "Lean young man in a worn brown jacket with a loose brass button.",
+      "scenes": [
+        "E01-S02"
+      ]
+    },
+    {
+      "id": "madame",
+      "subject": "Madame Sofronie",
+      "kind": "character",
+      "state": "At work",
+      "appearance": "Broad face, dark high-necked dress with fitted sleeves.",
+      "scenes": [
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "flat",
+      "subject": "Flat",
+      "kind": "location",
+      "state": "Afternoon",
+      "appearance": "Scratched pine table below a narrow window; a slim wall mirror near the door.",
+      "scenes": [
+        "E01-S01",
+        "E01-S02"
+      ]
+    },
+    {
+      "id": "watch",
+      "subject": "Watch",
+      "kind": "prop",
+      "state": "Old strap",
+      "appearance": "Gold pocket watch with a worn narrow leather strap.",
+      "scenes": [
+        "E01-S02"
+      ]
+    },
+    {
+      "id": "hat",
+      "subject": "Hat",
+      "kind": "prop",
+      "state": "Street wear",
+      "appearance": "Dark shallow felt hat with a narrow brim.",
+      "scenes": [
+        "E01-S02",
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "counter",
+      "subject": "Shop",
+      "kind": "location",
+      "state": "Afternoon",
+      "appearance": "Dark wooden counter, high street-facing window at camera left.",
+      "scenes": [
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "wedding-portrait",
+      "subject": "Wedding portrait",
+      "kind": "prop",
+      "state": "Framed print",
+      "appearance": "Small sepia wedding photograph, Della in a veil beside Jim in his wedding suit, her ring hand resting in his. The couple fill the print.",
+      "scenes": [
+        "E01-S01"
+      ]
+    }
+  ],
+  "scenes": {
+    "E01-S01": {
+      "shots": [
+        {
+          "seconds": 3,
+          "beats": [
+            1,
+            2
+          ],
+          "references": [
+            "wedding-portrait"
+          ],
+          "cut_reason": "Introduce the marriage and the money shortage in the same glance.",
+          "opening": "The wedding portrait fills the upper half of frame, bride and groom plainly visible; an upturned purse hangs above the bare table below.",
+          "movement": "The last coins tumble out. The bride’s hand in the photo aligns with Della’s ringed hand as it draws the coins together.",
+          "camera": "Fixed tabletop insert.",
+          "ending": "One penny rests against her band at the foot of the portrait.",
+          "room_tone": "A faint winter street hum behind closed glass.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0.3,
+              "end": 1.6,
+              "delivery": "A close, small scrape under the moving finger."
+            }
+          ],
+          "framing": "Tight frontal tabletop insert. Keep both wedding faces, veil and the real coins large and sharp."
+        },
+        {
+          "seconds": 3,
+          "beats": [
+            3
+          ],
+          "references": [
+            "della-long",
+            "flat"
+          ],
+          "cut_reason": "Cut to the person who has to live with the sum.",
+          "opening": "Della, the bride from the print, looks down at the last few coins.",
+          "movement": "She counts the small pile once under her breath and lets the empty purse drop.",
+          "camera": "Table-height close-up.",
+          "ending": "Her gaze stays on the money.",
+          "room_tone": "A faint winter street hum behind closed glass.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0.1,
+              "end": 2.9,
+              "delivery": "Under her breath; let the hesitation be audible."
+            }
+          ],
+          "framing": "Tight three-quarter close-up. Della faces frame right, soft window light on her cheek."
+        },
+        {
+          "seconds": 6,
+          "beats": [
+            4,
+            5
+          ],
+          "references": [
+            "flat"
+          ],
+          "cut_reason": "Make the missing present visible as Della names its recipient and deadline.",
+          "opening": "Beside the coins, Della lifts the lid on a small gift box. A red ribbon trails over its edge.",
+          "movement": "She finds the box empty and brings the ribbon around it anyway. At the end of her private question she lets the ribbon slip.",
+          "camera": "Static overhead insert.",
+          "ending": "The box sits open with the ribbon slack across Della’s fingers.",
+          "room_tone": "A faint winter street hum behind closed glass.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 1.1,
+              "end": 5.6,
+              "delivery": "A private question. A small pause after tomorrow; her lips stay still."
+            }
+          ],
+          "framing": "Overhead insert close enough to see the box is empty."
+        }
+      ]
+    },
+    "E01-S02": {
+      "shots": [
+        {
+          "seconds": 4,
+          "beats": [
+            1
+          ],
+          "references": [
+            "della-long",
+            "flat"
+          ],
+          "cut_reason": "Match the slack ribbon to the strand in her hand.",
+          "opening": "Della faces the narrow mirror with a loose strand between two fingers.",
+          "movement": "She slowly winds it around her finger; her eyes follow the coil.",
+          "camera": "Medium profile; hold steady.",
+          "ending": "The loop of hair rests taut on her finger.",
+          "room_tone": "A faint winter street hum behind closed glass.",
+          "cues": [],
+          "framing": "Medium profile at standing eye level; Della and the narrow reflection share frame."
+        },
+        {
+          "seconds": 7,
+          "beats": [
+            2,
+            3
+          ],
+          "references": [
+            "jim",
+            "della-long",
+            "watch"
+          ],
+          "cut_reason": "The snag in the memory gives the gift a purpose.",
+          "opening": "Warm memory of supper. Jim, the groom in the wedding print, sits opposite Della with his hand at his pocket.",
+          "movement": "Jim draws his watch, its frayed loop catches on a button. Della frees it gently. A thread catches between her fingertips.",
+          "camera": "Begin over her shoulder and tilt to their hands as the strap catches.",
+          "ending": "The freed watch is safe in Jim’s palm; a frayed thread lies between Della’s thumb and finger.",
+          "room_tone": "An indoor supper hush.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 3,
+              "end": 6.4,
+              "delivery": "Gently caution Jim as her fingers free the strap."
+            }
+          ],
+          "framing": "Warm supper memory, over Della’s shoulder. Jim sits across the table, his jacket pocket visible."
+        },
+        {
+          "seconds": 6,
+          "beats": [
+            4
+          ],
+          "references": [
+            "della-long",
+            "hat",
+            "flat"
+          ],
+          "cut_reason": "Match the broken strap thread to a strand of hair so the viewer can follow her idea.",
+          "opening": "Cool daylight at the mirror. A brown strand of Della’s hair lies between the same thumb and finger.",
+          "movement": "She lifts her hair to her chin, releases it, picks up her hat and steps out.",
+          "camera": "Hold the framing on the mirror as she leaves.",
+          "ending": "The doorway stands empty.",
+          "room_tone": "A faint winter street hum behind closed glass.",
+          "cues": [],
+          "framing": "Medium mirror view, cool afternoon daylight; the hat and doorway are visible beyond her reflection."
+        }
+      ]
+    },
+    "E01-S03": {
+      "shots": [
+        {
+          "seconds": 5,
+          "beats": [
+            1,
+            2
+          ],
+          "references": [
+            "della-long",
+            "hat",
+            "counter"
+          ],
+          "cut_reason": "Let the hand at the brim betray what the question costs.",
+          "opening": "Della stands at the head of the stairs, hair tucked beneath her hat.",
+          "movement": "She catches her breath, steps to the counter and touches the brim.",
+          "camera": "Track the short move from stairs to counter, then settle.",
+          "ending": "Her eyes lift toward the dealer, hand still at the brim.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 2.8,
+              "end": 4.8,
+              "delivery": "Short of breath at first; make the question direct."
+            }
+          ],
+          "framing": "Medium view from inside the shop, stairs behind Della, counter to frame right; blue daylight from the left."
+        },
+        {
+          "seconds": 4,
+          "beats": [
+            3
+          ],
+          "references": [
+            "madame",
+            "counter"
+          ],
+          "cut_reason": "Let Madame set the terms.",
+          "opening": "Madame stands behind the counter looking toward Della off-camera.",
+          "movement": "Her eyes move from Della to the brim; she turns one palm upward.",
+          "camera": "Fixed medium close-up on Madame.",
+          "ending": "Her palm waits just above the counter.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0.2,
+              "end": 3.7,
+              "delivery": "Matter-of-fact, with a brief pause between sentences."
+            }
+          ],
+          "framing": "Medium close-up of Madame angled toward frame left, left window light on her forehead."
+        },
+        {
+          "seconds": 5,
+          "beats": [
+            4
+          ],
+          "references": [
+            "della-long",
+            "madame",
+            "hat",
+            "counter"
+          ],
+          "cut_reason": "Show what changes when the hat comes off.",
+          "opening": "Della faces Madame across the counter, fingers poised at the brim.",
+          "movement": "Della lifts the hat with one hand. The tucked hair falls free. Madame raises one lock and weighs it in her palm.",
+          "camera": "Medium two-shot; tilt down slightly with the falling hair.",
+          "ending": "Madame holds the lock; Della holds the hat against her waist.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [],
+          "framing": "Waist-up two-shot across the counter, Della left and Madame right, lit by the shop window."
+        },
+        {
+          "seconds": 4,
+          "beats": [
+            5
+          ],
+          "references": [
+            "madame",
+            "counter"
+          ],
+          "cut_reason": "Give the buyer a moment to reconsider the human cost.",
+          "opening": "Madame holds a brown lock in her palm and studies its weight.",
+          "movement": "She stops testing the hair and looks up at Della.",
+          "camera": "Fixed close-up, Della out of frame.",
+          "ending": "Her hand stays still as she waits.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 0.3,
+              "end": 3.4,
+              "delivery": "Brisk assent, then a quieter, genuine question."
+            }
+          ],
+          "framing": "Close-up of Madame on the right, eyes angled left, the lock at the bottom of frame."
+        },
+        {
+          "seconds": 4,
+          "beats": [
+            6,
+            7
+          ],
+          "references": [
+            "della-long"
+          ],
+          "cut_reason": "Hold on the person making the decision.",
+          "opening": "Della looks down at the lock held at the lower edge of frame.",
+          "movement": "She draws a short breath, raises her eyes to Madame and keeps them there.",
+          "camera": "Eye-level close-up; fixed through the sound of the cut.",
+          "ending": "Della holds eye contact as the scissors sound offscreen.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [
+            {
+              "beat": 6,
+              "start": 0.7,
+              "end": 2.3,
+              "delivery": "Quiet but firm; land on cut."
+            },
+            {
+              "beat": 7,
+              "start": 3.1,
+              "end": 3.5,
+              "delivery": "One close metallic snip offscreen."
+            }
+          ],
+          "framing": "Eye-level close-up, Della left of centre facing frame right; a sliver of the lock is visible below her chin."
+        },
+        {
+          "seconds": 4,
+          "beats": [
+            8
+          ],
+          "references": [
+            "counter"
+          ],
+          "cut_reason": "Elliptical cut from the snip to payment; conceal the price.",
+          "opening": "Tight on Madame’s hands holding bills edge-on behind the counter.",
+          "movement": "Madame folds the bills inward behind her fingers, then slides the folded packet into Della’s left palm. Printed faces stay occluded.",
+          "camera": "Locked hand insert across the counter.",
+          "ending": "Della closes her left fist around the folded packet.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [],
+          "framing": "Hand insert across the counter; the folded edge of the bills faces the lens under window light."
+        },
+        {
+          "seconds": 5,
+          "beats": [
+            8
+          ],
+          "references": [
+            "della-cropped"
+          ],
+          "cut_reason": "End on the missing hair; the gesture carries the cost.",
+          "opening": "Della stands at the counter, left fist closed below her chest, bare ear visible.",
+          "movement": "Her free hand lifts by habit to tuck a strand behind her ear. Her fingertips find skin and stop.",
+          "camera": "Still three-quarter close-up, left window light on her cheek.",
+          "ending": "Her fingertips rest against the bare ear.",
+          "room_tone": "Dry, quiet shop air and distant wheels outside.",
+          "cues": [],
+          "framing": "Three-quarter close-up of Della facing right, near ear sharply lit against the dim counter."
+        }
+      ]
+    }
+  }
+}

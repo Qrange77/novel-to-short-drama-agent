@@ -1,0 +1,186 @@
+{
+  "source": "source.txt",
+  "mode": "Chat packet/step with an intentionally inconsistent candidate",
+  "turns": [
+    {
+      "action": "plan_season"
+    },
+    {
+      "action": "propose"
+    },
+    {
+      "action": "trace_prop",
+      "conflicts": [
+        {
+          "scene": "E01-S02",
+          "category": "continuity",
+          "sources": [
+            "P001"
+          ],
+          "evidence": [
+            {
+              "scene": "E01-S01",
+              "beat": 2,
+              "quote": "Mira tears her stamped ticket in half. She hurries to the gate, a piece in each hand."
+            },
+            {
+              "scene": "E01-S02",
+              "beat": 1,
+              "quote": "Mira places her intact ticket on the counter."
+            }
+          ],
+          "problem": "Mira's ticket: previously torn; this beat requires intact.",
+          "repair": "Change the conflicting beat or show the missing transition."
+        }
+      ]
+    },
+    {
+      "action": "review",
+      "decision": "revise",
+      "rationale": "The stamped halves cannot reach the gate intact.",
+      "findings": [
+        {
+          "category": "continuity",
+          "evidence": [
+            {
+              "scene": "E01-S01",
+              "beat": 2,
+              "quote": "Mira tears her stamped ticket in half. She hurries to the gate, a piece in each hand."
+            },
+            {
+              "scene": "E01-S02",
+              "beat": 1,
+              "quote": "Mira places her intact ticket on the counter."
+            }
+          ],
+          "scene": "E01-S02",
+          "sources": [
+            "P001"
+          ],
+          "problem": "Mira's ticket: previously torn; this beat requires intact.",
+          "repair": "Change the conflicting beat or show the missing transition."
+        }
+      ]
+    },
+    {
+      "action": "rewrite_scenes",
+      "scenes": [
+        "E01-S02"
+      ]
+    },
+    {
+      "action": "trace_prop",
+      "conflicts": []
+    },
+    {
+      "action": "review",
+      "decision": "accept",
+      "rationale": "The joined stamp resolves the boarding question on camera.",
+      "findings": []
+    }
+  ],
+  "approval": {
+    "action": "review",
+    "decision": "accept",
+    "line_readings": [
+      {
+        "at": {
+          "scene": "E01-S02",
+          "beat": 2,
+          "quote": "Look at the stamp."
+        },
+        "listener": "Clerk",
+        "intention": "Ask the clerk to compare the impressions.",
+        "effect_if_cut": "The clerk inspects the evidence without any appeal from Mira.",
+        "decision": "keep"
+      }
+    ],
+    "audits": [
+      {
+        "category": "continuity",
+        "assessment": "The torn pieces remain separate until Mira aligns them.",
+        "evidence": [
+          {
+            "scene": "E01-S01",
+            "beat": 2,
+            "quote": "Mira tears her stamped ticket in half. She hurries to the gate, a piece in each hand."
+          },
+          {
+            "scene": "E01-S02",
+            "beat": 1,
+            "quote": "Mira lays the torn halves side by side. The two arcs of purple ink meet."
+          }
+        ]
+      },
+      {
+        "category": "dialogue",
+        "assessment": "She directs the clerk to the proof at the counter.",
+        "evidence": [
+          {
+            "scene": "E01-S02",
+            "beat": 2,
+            "quote": "Look at the stamp."
+          }
+        ]
+      },
+      {
+        "category": "request",
+        "assessment": "The source resolves the problem by recognition of the stamp.",
+        "evidence": [
+          {
+            "scene": "E01-S02",
+            "beat": 1,
+            "quote": "Mira lays the torn halves side by side. The two arcs of purple ink meet."
+          },
+          {
+            "scene": "E01-S02",
+            "beat": 3,
+            "quote": "The clerk runs a thumb along the stamp. The gate swings open. Mira boards."
+          }
+        ]
+      },
+      {
+        "category": "pacing",
+        "assessment": "Ten seconds establish the tear; the remaining twenty-five allow inspection and passage.",
+        "evidence": [
+          {
+            "scene": "E01-S01",
+            "beat": 2,
+            "quote": "Mira tears her stamped ticket in half. She hurries to the gate, a piece in each hand."
+          },
+          {
+            "scene": "E01-S02",
+            "beat": 1,
+            "quote": "Mira lays the torn halves side by side. The two arcs of purple ink meet."
+          }
+        ]
+      }
+    ],
+    "findings": [],
+    "rationale": "The joined stamp resolves the boarding question on camera."
+  },
+  "pacing": [
+    {
+      "episode": 1,
+      "choice": "Mira proves the two halves belong together.",
+      "located_choice": {
+        "scene": "E01-S02",
+        "beat": 1,
+        "quote": "Mira lays the torn halves side by side. The two arcs of purple ink meet."
+      },
+      "scene_windows": [
+        {
+          "scene": "E01-S01",
+          "start_budget": 0,
+          "end_budget": 10
+        },
+        {
+          "scene": "E01-S02",
+          "start_budget": 10,
+          "end_budget": 35
+        }
+      ],
+      "budget_seconds": 35
+    }
+  ]
+}

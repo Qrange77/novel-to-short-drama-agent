@@ -1,0 +1,3502 @@
+{
+  "version": 1,
+  "source_sha256": "6cb8e73db5b670d64bf0d90e21b331c5f42af867bd098c8ec1321cc04376f1c1",
+  "season": {
+    "title": "The Gift of the Magi",
+    "characters": [
+      "Della",
+      "Jim",
+      "Sofronie",
+      "Jeweler"
+    ],
+    "facts": [
+      {
+        "id": "cash",
+        "meaning": "Della has $1.87.",
+        "sources": [
+          "P008"
+        ]
+      },
+      {
+        "id": "hair",
+        "meaning": "The hair is sold.",
+        "sources": [
+          "P021"
+        ]
+      },
+      {
+        "id": "chain",
+        "meaning": "She bought the chain.",
+        "sources": [
+          "P024"
+        ]
+      },
+      {
+        "id": "watch",
+        "meaning": "Jim has sold the watch.",
+        "sources": [
+          "P049"
+        ]
+      }
+    ],
+    "opening_knowledge": [],
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Under the Hat",
+        "conflict": "What can she give Jim on $1.87?",
+        "ending": "Her hand reaches past a bare ear.",
+        "scenes": [
+          {
+            "id": "E01-S01",
+            "setting": "INT. YOUNG FLAT — CHRISTMAS EVE",
+            "seconds": 14,
+            "sources": [
+              "P003",
+              "P005",
+              "P007",
+              "P008",
+              "P009"
+            ],
+            "requires": [],
+            "learns": [
+              {
+                "who": "Della",
+                "fact": "cash"
+              },
+              {
+                "who": "Audience",
+                "fact": "cash"
+              }
+            ],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "A wedding portrait leans against a dented sugar tin. The bride's ring matches the band on Della's hand as she empties her purse beside it."
+              },
+              {
+                "kind": "sfx",
+                "speaker": "",
+                "text": "The last penny strikes the tin."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She makes a row of silver, then nudges the pennies against it."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "One dollar, eighty-seven cents."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She lifts the lid of an empty gift box. A sprig of holly is caught in its ribbon."
+              },
+              {
+                "kind": "inner_voice",
+                "speaker": "Della",
+                "text": "Christmas tomorrow. Nothing for Jim."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She pulls the ribbon free and gathers the coins back into her purse."
+              }
+            ],
+            "takeaway": "Della has only $1.87 to buy her husband a present."
+          },
+          {
+            "id": "E01-S02",
+            "setting": "INT. FLAT — MIRROR / SUPPER MEMORY",
+            "seconds": 16,
+            "sources": [
+              "P010",
+              "P011",
+              "P012",
+              "P014",
+              "P015",
+              "P024"
+            ],
+            "requires": [],
+            "learns": [],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "In the narrow mirror Della pulls one pin from her hair. A brown loop drops across her wrist."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "At an earlier supper, Jim, the groom in the portrait, draws his gold pocket watch. Its leather strap snags on a brass button."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Easy. That was your dad’s."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She lifts the strap over the button. A loose leather fibre stays between her fingertips."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Back in the mirror her fingers hold a lock of hair. She lifts the ends to her jaw, then lets the length fall to her knees."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She winds it under her felt hat, pushes in the pin and takes the stairs."
+              }
+            ],
+            "takeaway": "His heirloom needs a chain. Her hair is something she could sell."
+          },
+          {
+            "id": "E01-S03",
+            "setting": "INT. HAIR SHOP — AFTERNOON",
+            "seconds": 30,
+            "sources": [
+              "P015",
+              "P016",
+              "P017",
+              "P018",
+              "P019",
+              "P020",
+              "P021"
+            ],
+            "requires": [],
+            "learns": [
+              {
+                "who": "Della",
+                "fact": "hair"
+              },
+              {
+                "who": "Audience",
+                "fact": "hair"
+              }
+            ],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "At the counter Della steadies her hat with one hand. The dealer puts down her pencil."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Will you buy my hair?"
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Sofronie",
+                "text": "Take off the hat."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Della draws out the pin and lifts the hat. The twist comes loose. Sofronie catches its weight in her palm."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Sofronie",
+                "text": "All of it?"
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Cut it."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Della sets her hat on the counter, draws her chin up and turns her ear away from the blades."
+              },
+              {
+                "kind": "sfx",
+                "speaker": "",
+                "text": "Scissors close once."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Later, a severed braid lies on the counter. Sofronie folds the bills with their faces inside and puts them into Della’s left palm."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Della takes the hat in her right hand. At the door she puts it on and reaches to tuck a strand behind her ear. Her fingertips meet skin."
+              }
+            ],
+            "takeaway": "Della sells her hair; the folded money conceals the price."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "The Clasp",
+        "conflict": "How will he look at her now?",
+        "ending": "Jim offers a wrapped parcel.",
+        "scenes": [
+          {
+            "id": "E02-S01",
+            "setting": "INT. JEWELER’S — LATE AFTERNOON",
+            "seconds": 21,
+            "sources": [
+              "P020",
+              "P022",
+              "P023",
+              "P024"
+            ],
+            "requires": [
+              {
+                "who": "Audience",
+                "fact": "hair"
+              }
+            ],
+            "learns": [
+              {
+                "who": "Della",
+                "fact": "chain"
+              },
+              {
+                "who": "Audience",
+                "fact": "chain"
+              }
+            ],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Her hair cropped under her hat, Della passes a tray of ornate chains. At the plain platinum chain she doubles back."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "The jeweler sets it on her palm. She trips the spring clasp with her nail and lets it snap shut."
+              },
+              {
+                "kind": "sfx",
+                "speaker": "",
+                "text": "A tiny click."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Jeweler",
+                "text": "Twenty-one dollars."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She opens the folded money. Two ten-dollar bills land face up. She adds a dollar from her purse and pockets the remaining eighty-seven cents."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Just this one."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "The jeweler slides the chain back. She folds it into a square of tissue."
+              }
+            ],
+            "takeaway": "The hair brought twenty dollars; the chain costs twenty-one."
+          },
+          {
+            "id": "E02-S02",
+            "setting": "INT. FLAT — EARLY EVENING",
+            "seconds": 17,
+            "sources": [
+              "P025",
+              "P026",
+              "P027",
+              "P028",
+              "P029"
+            ],
+            "requires": [],
+            "learns": [],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Della lifts her hat at the mirror. A curling iron catches a short lock; she rolls it once and releases a curl above her brow."
+              },
+              {
+                "kind": "inner_voice",
+                "speaker": "Della",
+                "text": "Maybe from this side."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She turns her bare ear away from the glass, then turns it back."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Coffee bubbles. She sets a pan on the stove, unwraps the chain and closes her left hand over it."
+              },
+              {
+                "kind": "sfx",
+                "speaker": "",
+                "text": "A familiar step on the landing."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Her thumb presses the clasp into her palm; she looks to the door."
+              }
+            ],
+            "takeaway": "Della curls the cropped hair and waits with the gift."
+          },
+          {
+            "id": "E02-S03",
+            "setting": "INT. FLAT — DOORWAY",
+            "seconds": 22,
+            "sources": [
+              "P030",
+              "P031",
+              "P032",
+              "P033",
+              "P034",
+              "P035",
+              "P038",
+              "P039",
+              "P040",
+              "P041"
+            ],
+            "requires": [],
+            "learns": [],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Jim steps inside. His gaze lands on her bare ear; his fingers stop on the doorknob."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Jim",
+                "text": "Your hair?"
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Sold it. For your Christmas present."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She tips her face up and leaves the chain hidden in her left hand."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Still me, Jim."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "He lets go of the knob, touches her cheek and draws her to his coat."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "He slips a brown-paper parcel from the coat and sets it between them."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Jim",
+                "text": "Open yours first."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Her right thumbnail catches the string. The knot tips upright."
+              }
+            ],
+            "takeaway": "Della explains the cut; Jim gives her a parcel."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Side by Side",
+        "conflict": "Can either gift still be used?",
+        "ending": "Two plates at one table.",
+        "scenes": [
+          {
+            "id": "E03-S01",
+            "setting": "INT. FLAT — PARCEL",
+            "seconds": 20,
+            "sources": [
+              "P039",
+              "P040",
+              "P042",
+              "P043",
+              "P044"
+            ],
+            "requires": [],
+            "learns": [],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Jim steadies the parcel while Della undoes the knot with her right hand. The tissue falls aside: a set of jeweled tortoiseshell combs."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "The ones on Broadway."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She lifts the smallest comb to her temple. Its teeth slip through the cropped curl. Jim catches it by the spine."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Her fingers close around his hand and the comb together."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "My hair grows fast."
+              }
+            ],
+            "takeaway": "The combs she wanted can no longer stay in her short hair."
+          },
+          {
+            "id": "E03-S02",
+            "setting": "INT. FLAT — BY THE TABLE",
+            "seconds": 18,
+            "sources": [
+              "P045",
+              "P046",
+              "P047"
+            ],
+            "requires": [
+              {
+                "who": "Audience",
+                "fact": "chain"
+              }
+            ],
+            "learns": [],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Della lifts her left fist between them. When she opens it a pale chain uncoils across her wedding band."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Try the clasp."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "She presses the little lever and turns the opening toward his vest pocket."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Della",
+                "text": "Give me your watch."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Jim’s thumb brushes the pocket seam. He lowers his hand without reaching inside."
+              }
+            ],
+            "takeaway": "She offers the chain and asks to fit it to his watch."
+          },
+          {
+            "id": "E03-S03",
+            "setting": "INT. FLAT — STOVE AND TABLE",
+            "seconds": 22,
+            "sources": [
+              "P047",
+              "P048",
+              "P049",
+              "P051"
+            ],
+            "requires": [],
+            "learns": [
+              {
+                "who": "Della",
+                "fact": "watch"
+              },
+              {
+                "who": "Audience",
+                "fact": "watch"
+              }
+            ],
+            "beats": [
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "The open clasp rests between them. Jim sets the comb down where the chain touches the tissue."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Jim",
+                "text": "I sold the watch for those combs."
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "Her thumb lifts off the lever. She curls the chain around the combs and folds the tissue over both."
+              },
+              {
+                "kind": "dialogue",
+                "speaker": "Jim",
+                "text": "Shall we have supper?"
+              },
+              {
+                "kind": "action",
+                "speaker": "",
+                "text": "He takes two plates. She slides the parcel clear of the stove and turns the chops. He sets the plates side by side."
+              }
+            ],
+            "takeaway": "He sold his watch for her combs; they put the gifts away and eat."
+          }
+        ]
+      }
+    ]
+  },
+  "reveals": [
+    {
+      "name": "Hair sale proceeds",
+      "episode": 2,
+      "forms": [
+        "$20",
+        "two tens"
+      ]
+    },
+    {
+      "name": "Combs unwrapped",
+      "episode": 3,
+      "forms": [
+        "combs"
+      ]
+    },
+    {
+      "name": "Watch sale",
+      "episode": 3,
+      "forms": [
+        "sold the watch"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "long",
+      "subject": "Della",
+      "kind": "character",
+      "state": "Before the cut",
+      "appearance": "Young woman, oval face, gray eyes, narrow chin and brown wool dress. Glossy chestnut hair reaches her knees when unpinned. Slim gold wedding band on left hand.",
+      "scenes": [
+        "E01-S01",
+        "E01-S02",
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "short",
+      "subject": "Della",
+      "kind": "character",
+      "state": "After the cut",
+      "appearance": "Young woman, same oval face, gray eyes, narrow chin and brown wool dress. Cropped chestnut hair above the ears. Slim gold wedding band on left hand.",
+      "scenes": [
+        "E01-S03",
+        "E02-S01",
+        "E02-S02",
+        "E02-S03",
+        "E03-S01",
+        "E03-S02",
+        "E03-S03"
+      ]
+    },
+    {
+      "id": "jim",
+      "subject": "Jim",
+      "kind": "character",
+      "state": "At home",
+      "appearance": "Lean young man, straight dark brows and a narrow face; worn charcoal vest with a brass button. Brown overcoat when he arrives.",
+      "scenes": [
+        "E01-S02",
+        "E02-S03",
+        "E03-S01",
+        "E03-S02",
+        "E03-S03"
+      ]
+    },
+    {
+      "id": "dealer",
+      "subject": "Sofronie",
+      "kind": "character",
+      "state": "At work",
+      "appearance": "Broad-faced older woman, white collar above a plain black dress, sleeves buttoned close at the wrist.",
+      "scenes": [
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "jeweler",
+      "subject": "Jeweler",
+      "kind": "character",
+      "state": "At the counter",
+      "appearance": "Gray-haired jeweler with rolled white cuffs and a navy apron.",
+      "scenes": [
+        "E02-S01"
+      ]
+    },
+    {
+      "id": "flat",
+      "subject": "Flat",
+      "kind": "location",
+      "state": "Youngs’ rooms",
+      "appearance": "Worn pine table, narrow mirror, dark iron stove and a single narrow window on the left. Modest early twentieth-century interior. ",
+      "scenes": [
+        "E01-S01",
+        "E01-S02",
+        "E02-S02",
+        "E02-S03",
+        "E03-S01",
+        "E03-S02",
+        "E03-S03"
+      ]
+    },
+    {
+      "id": "shop",
+      "subject": "Hair shop",
+      "kind": "location",
+      "state": "Afternoon",
+      "appearance": "A worn wood counter; street window on its left, daylight across the counter, door at the customer’s back.",
+      "scenes": [
+        "E01-S03"
+      ]
+    },
+    {
+      "id": "store",
+      "subject": "Jewelry shop",
+      "kind": "location",
+      "state": "Afternoon",
+      "appearance": "Glass display above dark velvet trays, window light at the left of the customer.",
+      "scenes": [
+        "E02-S01"
+      ]
+    },
+    {
+      "id": "portrait",
+      "subject": "Wedding portrait",
+      "kind": "prop",
+      "state": "Framed print",
+      "appearance": "Sepia print in a small wood frame: gray-eyed oval-faced bride and her lean dark-browed groom, her ring hand on his sleeve.",
+      "scenes": [
+        "E01-S01"
+      ]
+    },
+    {
+      "id": "watch",
+      "subject": "Watch",
+      "kind": "prop",
+      "state": "At supper",
+      "appearance": "Round gold pocket watch with a frayed leather loop in place of a chain.",
+      "scenes": [
+        "E01-S02"
+      ]
+    },
+    {
+      "id": "hat",
+      "subject": "Hat",
+      "kind": "prop",
+      "state": "Street wear",
+      "appearance": "Shallow brown felt hat with narrow brim and a plain steel hatpin.",
+      "scenes": [
+        "E01-S02",
+        "E01-S03",
+        "E02-S01",
+        "E02-S02"
+      ]
+    },
+    {
+      "id": "chain",
+      "subject": "Chain",
+      "kind": "prop",
+      "state": "Gift",
+      "appearance": "Plain platinum fob chain, small oval links and a thumb-operated spring clasp.",
+      "scenes": [
+        "E02-S01",
+        "E02-S02",
+        "E03-S02",
+        "E03-S03"
+      ]
+    },
+    {
+      "id": "parcel",
+      "subject": "Jim’s parcel",
+      "kind": "prop",
+      "state": "Wrapped",
+      "appearance": "Small brown-paper parcel tied with unpainted cotton string.",
+      "scenes": [
+        "E02-S03",
+        "E03-S01"
+      ]
+    },
+    {
+      "id": "combs",
+      "subject": "Hair combs",
+      "kind": "prop",
+      "state": "Unwrapped",
+      "appearance": "Graduated tortoiseshell combs with jeweled spines on white tissue.",
+      "scenes": [
+        "E03-S01",
+        "E03-S02",
+        "E03-S03"
+      ]
+    }
+  ],
+  "plans": {
+    "E01-S01": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "portrait"
+          ],
+          "framing": "Front-on insert, left window light.",
+          "opening": "The wedding print leans on a dented tin.",
+          "movement": "Della’s left ring finger passes the bride’s matching ring in the frame and braces the tin.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della’s left ring finger passes the bride’s matching ring in the frame and braces the tin.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "Her band catches a narrow line of light.",
+          "cut_reason": "Cut on the landing: Her band catches a narrow line of light.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            1,
+            2
+          ],
+          "references": [],
+          "framing": "Tabletop insert of purse mouth and tin.",
+          "opening": "A worn purse tilts above bare pine beside the tin.",
+          "movement": "Silver and copper drop; the last penny ricochets off the tin.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Silver and copper drop; the last penny ricochets off the tin.",
+              "script_beats": [
+                1,
+                2
+              ]
+            }
+          ],
+          "ending": "The penny falls flat.",
+          "cut_reason": "Cut on the landing: The penny falls flat.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0.85,
+              "end": 1.25,
+              "delivery": "One bright close tap."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            3
+          ],
+          "references": [],
+          "framing": "Overhead hand insert.",
+          "opening": "Silver and loose pennies lie mixed.",
+          "movement": "Her fingertip sweeps the silver into a row and pushes the pennies tight beside it.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Her fingertip sweeps the silver into a row and pushes the pennies tight beside it.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "Two short rows meet.",
+          "cut_reason": "Cut on the landing: Two short rows meet.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            4
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Close on Della, window left, eyes angled down.",
+          "opening": "Her eyes trace the row below frame.",
+          "movement": "Her gaze stops on the last coin; her lips finish the count.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "Her gaze stops on the last coin; her lips finish the count.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "Her lips close on the final consonant.",
+          "cut_reason": "Cut on the landing: Her lips close on the final consonant.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [
+            {
+              "beat": 4,
+              "start": 0,
+              "end": 2.5,
+              "delivery": "Count low and plainly; tiny break after dollar."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            5
+          ],
+          "references": [],
+          "framing": "Tight overhead insert of the holly-tied box.",
+          "opening": "Della’s thumb rests under the lid.",
+          "movement": "She tips the lid off. The sprig catches in the ribbon and the empty interior fills frame.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She tips the lid off. The sprig catches in the ribbon and the empty interior fills frame.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "The lid clears the box.",
+          "cut_reason": "Cut on the landing: The lid clears the box.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 3,
+          "beats": [
+            6
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Face close-up; box edge below chin.",
+          "opening": "Della looks into the box, mouth closed.",
+          "movement": "Her gaze goes from the box to the wedding photograph beyond it; her lips stay closed.",
+          "performance": [
+            {
+              "until": 3,
+              "visible": "Her gaze goes from the box to the wedding photograph beyond it; her lips stay closed.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her eyes settle on the groom.",
+          "cut_reason": "Cut on the landing: Her eyes settle on the groom.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [
+            {
+              "beat": 6,
+              "start": 0,
+              "end": 3,
+              "delivery": "A private thought; stress tomorrow, finish lightly on Jim."
+            }
+          ],
+          "sustained_reason": "Keep the unbroken private sentence across the change of gaze."
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            7
+          ],
+          "references": [],
+          "framing": "Insert on both hands and the open purse.",
+          "opening": "The empty box has one loose ribbon loop.",
+          "movement": "The ribbon slips free and the coins go back into her purse.",
+          "performance": [
+            {
+              "until": 0.65,
+              "visible": "Della draws the red ribbon free as her right hand opens the purse against the edge of the table.",
+              "script_beats": [
+                7
+              ]
+            },
+            {
+              "until": 2,
+              "visible": "Her left hand sweeps both rows of coins over the lip into the purse; her right thumb snaps it shut.",
+              "script_beats": [
+                7
+              ]
+            }
+          ],
+          "ending": "The purse mouth shuts.",
+          "cut_reason": "Cut on the landing: The purse mouth shuts.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E01-S02": {
+      "shots": [
+        {
+          "seconds": 1.5,
+          "beats": [
+            1
+          ],
+          "references": [
+            "long",
+            "flat"
+          ],
+          "framing": "Waist-up mirror profile, pale afternoon light.",
+          "opening": "A steel pin protrudes from Della’s twist.",
+          "movement": "She slides the pin out; a loop of hair drops over her wrist.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She slides the pin out; a loop of hair drops over her wrist.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The loop touches her cuff.",
+          "cut_reason": "Cut on the landing: The loop touches her cuff.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ flat, narrow mirror, Christmas Eve afternoon."
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            2
+          ],
+          "references": [
+            "jim",
+            "watch"
+          ],
+          "framing": "Warm supper memory, close on the waistcoat and watch.",
+          "opening": "Jim’s thumb hooks the leather watch strap.",
+          "movement": "He draws the gold watch; the leather catches on a brass button and stops it.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "He draws the gold watch; the leather catches on a brass button and stops it.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "The loop stretches against the button.",
+          "cut_reason": "Cut on the landing: The loop stretches against the button.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ supper table, earlier evening, warm lamplight."
+        },
+        {
+          "seconds": 3,
+          "beats": [
+            3
+          ],
+          "references": [
+            "long",
+            "jim"
+          ],
+          "framing": "Warm supper two-shot, Della left, Jim right.",
+          "opening": "The snag draws both faces down toward his vest.",
+          "movement": "Della speaks to Jim; he loosens his grip so she can free the loop.",
+          "performance": [
+            {
+              "until": 3,
+              "visible": "Della speaks to Jim; he loosens his grip so she can free the loop.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "His fingers open under the watch.",
+          "cut_reason": "Cut on the landing: His fingers open under the watch.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0,
+              "end": 3,
+              "delivery": "Start close and soft, firmer on dad."
+            }
+          ],
+          "sustained_reason": "Keep the warning and Jim’s answering release together.",
+          "shot_setting": "Youngs’ supper table, earlier evening, warm lamplight."
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "watch"
+          ],
+          "framing": "Hand insert, warm lamplight.",
+          "opening": "The taut loop rides under the brass button.",
+          "movement": "Della lifts the leather over the button and slips it free. A loose fibre stays on her fingertips.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della lifts the leather over the button and slips it free. A loose fibre stays on her fingertips.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "A thin thread crosses her fingertips.",
+          "cut_reason": "Cut on the landing: A thin thread crosses her fingertips.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ supper table, earlier evening, warm lamplight."
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Mirror insert, cool daylight, tight on thumb and chin.",
+          "opening": "Back at the mirror, a brown lock crosses the same two fingertips.",
+          "movement": "She raises the ends to her jaw. The line of her chin appears below the hair.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She raises the ends to her jaw. The line of her chin appears below the hair.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "The ends brush her jaw.",
+          "cut_reason": "Cut on the landing: The ends brush her jaw.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ flat, narrow mirror, Christmas Eve afternoon."
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Full-length mirror, frame wide enough for knees.",
+          "opening": "Della holds the folded length beside her cheek.",
+          "movement": "She lets go; the long hair drops to her knees.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She lets go; the long hair drops to her knees.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "The tips swing once at her knee.",
+          "cut_reason": "Cut on the landing: The tips swing once at her knee.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ flat, narrow mirror, Christmas Eve afternoon."
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            6
+          ],
+          "references": [
+            "long",
+            "hat"
+          ],
+          "framing": "Rear close-up on nape and brim.",
+          "opening": "Her long hair hangs loose down her back; Della lifts it in both hands.",
+          "movement": "Gather the length, twist, tuck and fasten.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Della sweeps the loose hair up and winds it into one broad coil at her nape.",
+              "script_beats": [
+                6
+              ]
+            },
+            {
+              "until": 2.5,
+              "visible": "Her left hand seats the hat over the coil; her right pushes the pin home.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "The pin seats flush.",
+          "cut_reason": "Cut on the landing: The pin seats flush.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Youngs’ flat, by the mirror, Christmas Eve afternoon."
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            6
+          ],
+          "references": [
+            "hat"
+          ],
+          "framing": "Low angle on stair treads; hat brim crosses high in frame.",
+          "opening": "Della steps out onto the landing, hat secure.",
+          "movement": "She takes the stairs two at a time; her hand skims the rail.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She takes the stairs two at a time; her hand skims the rail.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her hand releases the rail.",
+          "cut_reason": "Cut on the landing: Her hand releases the rail.",
+          "camera": "Locked camera.",
+          "room_tone": "Muffled winter traffic beyond the closed window.",
+          "cues": [],
+          "sustained_reason": null,
+          "shot_setting": "Apartment stairwell, Christmas Eve afternoon."
+        }
+      ]
+    },
+    "E01-S03": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "long",
+            "hat",
+            "shop"
+          ],
+          "framing": "Customer-side medium, Della left, counter right.",
+          "opening": "Della reaches the counter, hair tucked beneath her hat.",
+          "movement": "Her left hand catches the brim as her right touches the wood.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her left hand catches the brim as her right touches the wood.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "Fingers brace the brim.",
+          "cut_reason": "Cut on the landing: Fingers brace the brim.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            1
+          ],
+          "references": [
+            "dealer"
+          ],
+          "framing": "Close on Sofronie at the counter.",
+          "opening": "A pencil travels down the ledger.",
+          "movement": "The pencil stops at the customer’s shadow. Sofronie sets it aside.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "The pencil stops at the customer’s shadow. Sofronie sets it aside.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "Her palm clears the pencil.",
+          "cut_reason": "Cut on the landing: Her palm clears the pencil.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            2
+          ],
+          "references": [
+            "long",
+            "hat"
+          ],
+          "framing": "Eye-level close-up; dealer offscreen right.",
+          "opening": "Della’s fingers touch the brim.",
+          "movement": "She tips the brim clear of her eyes, looks at Sofronie and asks the question.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "She tips the brim clear of her eyes, looks at Sofronie and asks the question.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "She finishes on hair.",
+          "cut_reason": "Cut on the landing: She finishes on hair.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0,
+              "end": 2.5,
+              "delivery": "Catch one breath at the start; articulate hair."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "dealer"
+          ],
+          "framing": "Reverse close-up; face angled left.",
+          "opening": "Sofronie looks at the brim rather than the counter.",
+          "movement": "She raises an open hand toward the hat as she speaks.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She raises an open hand toward the hat as she speaks.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "Her palm faces up.",
+          "cut_reason": "Cut on the landing: Her palm faces up.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0,
+              "end": 2,
+              "delivery": "Even, practical, four distinct words."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "hat"
+          ],
+          "framing": "Side insert on brim and steel pin.",
+          "opening": "The coil is still tucked beneath the hat.",
+          "movement": "Della pulls the pin with her right hand and lifts the hat with her left.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della pulls the pin with her right hand and lifts the hat with her left.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "The coil slips free.",
+          "cut_reason": "Cut on the landing: The coil slips free.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "long",
+            "dealer"
+          ],
+          "framing": "Side two-shot, customer left, dealer right.",
+          "opening": "The brown twist is dropping from Della’s head.",
+          "movement": "It unwinds over her shoulder. Sofronie catches its weight without tugging.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "It unwinds over her shoulder. Sofronie catches its weight without tugging.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "A thick lock rests on the black sleeve.",
+          "cut_reason": "Cut on the landing: A thick lock rests on the black sleeve.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            5
+          ],
+          "references": [
+            "dealer"
+          ],
+          "framing": "Close on the dealer’s mouth and raised lock.",
+          "opening": "Sofronie has the lock on her palm.",
+          "movement": "She lifts it an inch and glances from its ends to Della.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She lifts it an inch and glances from its ends to Della.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Her eyes meet Della’s.",
+          "cut_reason": "Cut on the landing: Her eyes meet Della’s.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 0,
+              "end": 1.5,
+              "delivery": "Clipped question with a small lift on all."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            6
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Close on Della’s eyes and mouth.",
+          "opening": "Della looks down at the lock.",
+          "movement": "Her eyes snap back to the dealer. She says the two words on one breath.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her eyes snap back to the dealer. She says the two words on one breath.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her jaw sets as the words end.",
+          "cut_reason": "Cut on the landing: Her jaw sets as the words end.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [
+            {
+              "beat": 6,
+              "start": 0.4,
+              "end": 1.7,
+              "delivery": "Clear low voice; release the final t."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            7
+          ],
+          "references": [
+            "long",
+            "hat"
+          ],
+          "framing": "Close on Della’s hands, wood counter below.",
+          "opening": "Her left hand grips the felt; the pin is in her right.",
+          "movement": "She sets down the hat and slips the pin into its crown.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She sets down the hat and slips the pin into its crown.",
+              "script_beats": [
+                7
+              ]
+            }
+          ],
+          "ending": "Both hands leave the felt.",
+          "cut_reason": "Cut on the landing: Both hands leave the felt.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            7,
+            8
+          ],
+          "references": [
+            "long"
+          ],
+          "framing": "Profile close-up, eyes and ear visible.",
+          "opening": "Della’s chin points toward the window; scissors remain offscreen.",
+          "movement": "She lifts her chin and turns her ear clear; her eyelid flinches on the single snip.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She lifts her chin and turns her ear clear; her eyelid flinches on the single snip.",
+              "script_beats": [
+                7,
+                8
+              ]
+            }
+          ],
+          "ending": "The eyelid opens again.",
+          "cut_reason": "Cut on the landing: The eyelid opens again.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [
+            {
+              "beat": 8,
+              "start": 1.2,
+              "end": 1.5,
+              "delivery": "One metallic snip from behind her ear."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            9
+          ],
+          "references": [
+            "dealer",
+            "shop"
+          ],
+          "framing": "Counter insert after an elliptical cut.",
+          "opening": "Later, a severed brown braid lies beside Sofronie’s sleeve.",
+          "movement": "She folds the bills inward behind her cupped hand, edges facing the lens.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She folds the bills inward behind her cupped hand, edges facing the lens.",
+              "script_beats": [
+                9
+              ]
+            }
+          ],
+          "ending": "Only folded edges are visible.",
+          "cut_reason": "Cut on the landing: Only folded edges are visible.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            9
+          ],
+          "references": [],
+          "framing": "Tight on the handoff, customers’ side.",
+          "opening": "The dealer holds an opaque fold edge-first.",
+          "movement": "She places the fold into Della’s open left palm. Della’s fingers curl over it.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She places the fold into Della’s open left palm. Della’s fingers curl over it.",
+              "script_beats": [
+                9
+              ]
+            }
+          ],
+          "ending": "The left fist closes.",
+          "cut_reason": "Cut on the landing: The left fist closes.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            10
+          ],
+          "references": [
+            "short",
+            "hat"
+          ],
+          "framing": "Medium, shop door behind Della; cropped hair now visible.",
+          "opening": "Della’s left fist is closed, the hat sits on the wood.",
+          "movement": "With her right hand she takes the hat and pivots toward the door.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "With her right hand she takes the hat and pivots toward the door.",
+              "script_beats": [
+                10
+              ]
+            }
+          ],
+          "ending": "The felt clears the counter.",
+          "cut_reason": "Cut on the landing: The felt clears the counter.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            10
+          ],
+          "references": [
+            "short",
+            "hat"
+          ],
+          "framing": "Doorway, waist-up side view.",
+          "opening": "Della is carrying the felt in her right hand as she reaches the door.",
+          "movement": "She puts it on with her right hand. The shallow brim exposes the line above her ear.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "She puts it on with her right hand. The shallow brim exposes the line above her ear.",
+              "script_beats": [
+                10
+              ]
+            }
+          ],
+          "ending": "Her fingers come off the brim.",
+          "cut_reason": "Cut on the landing: Her fingers come off the brim.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            10
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Tight profile, bare ear and right fingertips in frame.",
+          "opening": "Her right hand lifts behind the ear with two fingers apart.",
+          "movement": "The fingers close on empty air, then touch the bare skin where the lock used to lie.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "The fingers close on empty air, then touch the bare skin where the lock used to lie.",
+              "script_beats": [
+                10
+              ]
+            }
+          ],
+          "ending": "Cut at the first contact with skin.",
+          "cut_reason": "Cut on the landing: Cut at the first contact with skin.",
+          "camera": "Locked camera.",
+          "room_tone": "Distant cart wheels through the shop window.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E02-S01": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "short",
+            "hat",
+            "store"
+          ],
+          "framing": "Side medium, customer left, glass case right.",
+          "opening": "Della passes ornate chains under the glass.",
+          "movement": "Her hat brim crosses the last tray; her eyes snap back to the plain chain.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her hat brim crosses the last tray; her eyes snap back to the plain chain.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "Her forward step stops.",
+          "cut_reason": "Cut on the landing: Her forward step stops.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Oblique insert through the display glass.",
+          "opening": "The plain platinum chain sits on velvet between bulky chains.",
+          "movement": "Della’s fingertip retraces the glass and taps once above the plain links.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della’s fingertip retraces the glass and taps once above the plain links.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The finger lands over the clasp.",
+          "cut_reason": "Cut on the landing: The finger lands over the clasp.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            2
+          ],
+          "references": [
+            "jeweler",
+            "chain"
+          ],
+          "framing": "Counter insert, clerk’s cuff and customer’s upturned palm.",
+          "opening": "The jeweler lifts the plain chain from its recess.",
+          "movement": "He lays it on her palm with the clasp at her thumbnail.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He lays it on her palm with the clasp at her thumbnail.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "Links settle across her palm.",
+          "cut_reason": "Cut on the landing: Links settle across her palm.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            2,
+            3
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Macro, thumb and spring lever.",
+          "opening": "Her nail rests on the lever.",
+          "movement": "Her nail pushes it open and slips off; the jaws spring shut.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Her nail pushes it open and slips off; the jaws spring shut.",
+              "script_beats": [
+                2,
+                3
+              ]
+            }
+          ],
+          "ending": "The clasp teeth meet.",
+          "cut_reason": "Cut on the landing: The clasp teeth meet.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0.9,
+              "end": 1.3,
+              "delivery": "One bright click synchronized with closure."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "jeweler",
+            "chain"
+          ],
+          "framing": "Counter-level two-shot on the jeweler’s mouth and Della’s near hand.",
+          "opening": "The chain rests in Della’s palm above the velvet.",
+          "movement": "As he names the price, she slips the chain onto the velvet beside her purse.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "As he names the price, she slips the chain onto the velvet beside her purse.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "The loose links settle on the velvet.",
+          "cut_reason": "Cut as the links settle beside the purse.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [
+            {
+              "beat": 4,
+              "start": 0,
+              "end": 1.9,
+              "delivery": "Plain shop voice, precise on the price."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            5
+          ],
+          "references": [],
+          "framing": "Overhead insert of folded bills on dark counter.",
+          "opening": "A small fold of paper money sits beneath Della’s left thumb.",
+          "movement": "Her thumb turns it open; two ten-dollar bills fan face up with both denominations unobstructed.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "Her thumb turns it open; two ten-dollar bills fan face up with both denominations unobstructed.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Both tens are visible beside each other.",
+          "cut_reason": "Cut on the landing: Both tens are visible beside each other.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [],
+          "framing": "Low insert along the edge of the money.",
+          "opening": "The two ten-dollar bills lie on the wood.",
+          "movement": "Della tips a dollar in coins from her purse and pushes bills and coins toward the shopkeeper.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della tips a dollar in coins from her purse and pushes bills and coins toward the shopkeeper.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "His cuff reaches the payment.",
+          "cut_reason": "Cut on the landing: His cuff reaches the payment.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Waist insert on purse and pocket; only the brown dress sleeve is visible.",
+          "opening": "The remaining eighty-seven cents sit in her right hand.",
+          "movement": "She slides the remaining coins back into her purse and pockets it.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She slides the remaining coins back into her purse and pockets it.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "The purse clears the pocket opening.",
+          "cut_reason": "Cut on the landing: The purse clears the pocket opening.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            6
+          ],
+          "references": [
+            "short",
+            "hat"
+          ],
+          "framing": "Close on Della, rim of tray below.",
+          "opening": "The clerk’s cuff hovers beside the other chains.",
+          "movement": "Della shakes her head once and points to the plain one already on the counter.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della shakes her head once and points to the plain one already on the counter.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her fingertip rests beside her purchase.",
+          "cut_reason": "Cut on the landing: Her fingertip rests beside her purchase.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [
+            {
+              "beat": 6,
+              "start": 0,
+              "end": 1.8,
+              "delivery": "Short, settled answer."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            7
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Static insert across counter.",
+          "opening": "A clean tissue square waits beside the chain.",
+          "movement": "The jeweler slides the chain across the tissue to Della.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "The jeweler slides the chain across the tissue to Della.",
+              "script_beats": [
+                7
+              ]
+            }
+          ],
+          "ending": "The clasp meets her thumb.",
+          "cut_reason": "Cut on the landing: The clasp meets her thumb.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            7
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Top-down detail.",
+          "opening": "The chain lies across the centre of a tissue square.",
+          "movement": "Della folds one corner over the clasp and draws the opposite corner across.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Della folds one corner over the clasp and draws the opposite corner across.",
+              "script_beats": [
+                7
+              ]
+            }
+          ],
+          "ending": "The chain disappears beneath the tissue.",
+          "cut_reason": "Cut on the landing: The chain disappears beneath the tissue.",
+          "camera": "Locked camera.",
+          "room_tone": "Soft street noise outside the jeweler’s door.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E02-S02": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "short",
+            "hat",
+            "flat"
+          ],
+          "framing": "Mirror profile, close enough to see her ear.",
+          "opening": "Della faces the glass wearing the felt hat.",
+          "movement": "She lifts it clear; the cropped ends spring free at her temple.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She lifts it clear; the cropped ends spring free at her temple.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The ear comes into view.",
+          "cut_reason": "Cut on the landing: The ear comes into view.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Mirror insert at the brow, iron visible.",
+          "opening": "A short lock sticks out above her brow.",
+          "movement": "She catches it in the curling iron, rolls once and releases the curl.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She catches it in the curling iron, rolls once and releases the curl.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The curl bounces back.",
+          "cut_reason": "Cut on the landing: The curl bounces back.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            2
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Tight mirror close-up.",
+          "opening": "Her nose angles toward the mirror’s left edge, lips closed.",
+          "movement": "Her eyes follow the curl as her chin tilts toward the more covered side.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "Her eyes follow the curl as her chin tilts toward the more covered side.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "One ear slips out of view.",
+          "cut_reason": "Cut on the landing: One ear slips out of view.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0,
+              "end": 2.3,
+              "delivery": "Inner voice, a small upward inflection. Lips stay closed."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            3
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Reverse over her shoulder into the narrow glass.",
+          "opening": "One ear is hidden by the angle of her head.",
+          "movement": "She turns back until both the curl and the bare ear can be seen.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She turns back until both the curl and the bare ear can be seen.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "Her reflection faces her squarely.",
+          "cut_reason": "Cut on the landing: Her reflection faces her squarely.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "flat"
+          ],
+          "framing": "Insert at the stove top.",
+          "opening": "Coffee bubbles beside the empty burner.",
+          "movement": "Della sets the pan squarely on the burner; its handle stops beside the pot.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della sets the pan squarely on the burner; its handle stops beside the pot.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "Pan settles on iron.",
+          "cut_reason": "Cut on the landing: Pan settles on iron.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Hand insert at the table.",
+          "opening": "A folded tissue packet sits by her waiting left hand.",
+          "movement": "Her right thumb peels the tissue back; the plain chain slips into her left palm.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her right thumb peels the tissue back; the plain chain slips into her left palm.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "The clasp touches her wedding band.",
+          "cut_reason": "Cut on the landing: The clasp touches her wedding band.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4,
+            5
+          ],
+          "references": [
+            "short",
+            "chain"
+          ],
+          "framing": "Waist close-up, table edge left, door right.",
+          "opening": "The chain lies in her left palm; the door is closed.",
+          "movement": "Her fingers fold over the links as the step sounds outside.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her fingers fold over the links as the step sounds outside.",
+              "script_beats": [
+                4,
+                5
+              ]
+            }
+          ],
+          "ending": "A closed fist rests at her waist.",
+          "cut_reason": "Cut on the landing: A closed fist rests at her waist.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 1,
+              "end": 1.8,
+              "delivery": "A step landing on the wooden floor outside the door."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1,
+          "beats": [
+            6
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Extreme close-up on the thumb.",
+          "opening": "Her thumb rests beside the closed fingers.",
+          "movement": "The thumb presses the hidden clasp deeper into her palm.",
+          "performance": [
+            {
+              "until": 1,
+              "visible": "The thumb presses the hidden clasp deeper into her palm.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "The knuckle whitens.",
+          "cut_reason": "Cut on the landing: The knuckle whitens.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            6
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Eye-level close-up, doorway to frame right.",
+          "opening": "Her chin remains angled toward the mirror.",
+          "movement": "Her eyes dart to the door first; her face follows the sound.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her eyes dart to the door first; her face follows the sound.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her gaze arrives at the latch.",
+          "cut_reason": "Cut on the landing: Her gaze arrives at the latch.",
+          "camera": "Locked camera.",
+          "room_tone": "Coffee and low stove hiss in the flat.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E02-S03": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "jim",
+            "flat"
+          ],
+          "framing": "Medium doorway view, room at camera left.",
+          "opening": "Jim’s shoulder appears in the opening.",
+          "movement": "He steps in and pulls the door closed, fingers remaining on its knob.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He steps in and pulls the door closed, fingers remaining on its knob.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The latch meets the jamb.",
+          "cut_reason": "Cut on the landing: The latch meets the jamb.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            1
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Jim’s eye line toward Della, temple close-up.",
+          "opening": "A curl touches Della’s brow, ear exposed beside it.",
+          "movement": "She steps into the strip of doorway light; the bare ear comes into focus.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "She steps into the strip of doorway light; the bare ear comes into focus.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "Light reaches the cropped edge.",
+          "cut_reason": "Cut on the landing: Light reaches the cropped edge.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            1,
+            2
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Reverse close-up on Jim at the door.",
+          "opening": "His gaze is fixed on her ear.",
+          "movement": "His fingers stop moving on the knob; his lips part for the question.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "His fingers stop moving on the knob; his lips part for the question.",
+              "script_beats": [
+                1,
+                2
+              ]
+            }
+          ],
+          "ending": "His mouth closes.",
+          "cut_reason": "Cut on the landing: His mouth closes.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0.1,
+              "end": 1.4,
+              "delivery": "Quiet, with air on the last consonant."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 3.5,
+          "beats": [
+            3
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Close on Della at his eye level.",
+          "opening": "Della looks at the hand still on the knob.",
+          "movement": "She meets his gaze as she answers; her mouth tightens briefly on sold and releases on present.",
+          "performance": [
+            {
+              "until": 3.5,
+              "visible": "She meets his gaze as she answers; her mouth tightens briefly on sold and releases on present.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "Her lower lip releases.",
+          "cut_reason": "Cut on the landing: Her lower lip releases.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [
+            {
+              "beat": 3,
+              "start": 0,
+              "end": 3.4,
+              "delivery": "One clipped word, then a softer explanation."
+            }
+          ],
+          "sustained_reason": "The pause between her admission and explanation belongs to one breath."
+        },
+        {
+          "seconds": 1.75,
+          "beats": [
+            4
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Waist-up Della, left fist and chin visible.",
+          "opening": "Her left fist is closed against the dress.",
+          "movement": "She draws it against her hip and lifts her face toward him.",
+          "performance": [
+            {
+              "until": 1.75,
+              "visible": "She draws it against her hip and lifts her face toward him.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "Chin up, left fist hidden at the hip.",
+          "cut_reason": "Cut on the landing: Chin up, left fist hidden at the hip.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.75,
+          "beats": [
+            5
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Close on her mouth and eyes.",
+          "opening": "Della’s chin is raised toward Jim.",
+          "movement": "She tries the short appeal, eyes steady on him as her lips meet on his name.",
+          "performance": [
+            {
+              "until": 1.75,
+              "visible": "She tries the short appeal, eyes steady on him as her lips meet on his name.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Her lips meet.",
+          "cut_reason": "Cut on the landing: Her lips meet.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 0,
+              "end": 1.75,
+              "delivery": "Drop the volume on Jim."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            6
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Door-side medium close, Jim’s face and hand.",
+          "opening": "Jim still touches the knob with his right hand.",
+          "movement": "He releases it and brings the same hand to Della’s cheek.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He releases it and brings the same hand to Della’s cheek.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "His palm reaches her cheek.",
+          "cut_reason": "Cut on the landing: His palm reaches her cheek.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            6
+          ],
+          "references": [
+            "jim",
+            "short"
+          ],
+          "framing": "Two-shot from the room, camera stays on the same side.",
+          "opening": "His palm cradles Della’s cheek.",
+          "movement": "He draws her against his coat. Her left hand stays closed at her hip.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He draws her against his coat. Her left hand stays closed at her hip.",
+              "script_beats": [
+                6
+              ]
+            }
+          ],
+          "ending": "Her temple touches the lapel.",
+          "cut_reason": "Cut on the landing: Her temple touches the lapel.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            7
+          ],
+          "references": [
+            "jim",
+            "parcel"
+          ],
+          "framing": "Coat pocket insert.",
+          "opening": "His free hand is tucked inside his overcoat.",
+          "movement": "He draws the wrapped parcel out by the string and sets it between them.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He draws the wrapped parcel out by the string and sets it between them.",
+              "script_beats": [
+                7
+              ]
+            }
+          ],
+          "ending": "The brown paper touches the tabletop.",
+          "cut_reason": "Cut on the landing: The brown paper touches the tabletop.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            8
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Medium close-up over Della’s shoulder.",
+          "opening": "Jim lowers his gaze from Della to the parcel.",
+          "movement": "He nods toward the parcel while speaking, then steps his fingers clear of the string.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He nods toward the parcel while speaking, then steps his fingers clear of the string.",
+              "script_beats": [
+                8
+              ]
+            }
+          ],
+          "ending": "The string lies free.",
+          "cut_reason": "Cut on the landing: The string lies free.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [
+            {
+              "beat": 8,
+              "start": 0.15,
+              "end": 1.95,
+              "delivery": "Gentle invitation, one clear phrase."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            9
+          ],
+          "references": [
+            "parcel"
+          ],
+          "framing": "Macro on the knotted cotton cord.",
+          "opening": "Della’s right thumbnail enters under the tight loop.",
+          "movement": "She hooks the crossing strand and tilts the knot upright without opening the paper.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She hooks the crossing strand and tilts the knot upright without opening the paper.",
+              "script_beats": [
+                9
+              ]
+            }
+          ],
+          "ending": "The upright knot fills frame.",
+          "cut_reason": "Cut on the landing: The upright knot fills frame.",
+          "camera": "Locked camera.",
+          "room_tone": "Low stove hiss carries across the doorway cuts.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E03-S01": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "parcel"
+          ],
+          "framing": "Tabletop insert in warm lamplight.",
+          "opening": "Jim’s hand rests beside the parcel; Della’s nail is under the standing loop.",
+          "movement": "He steadies the paper while her nail draws the loop through the knot.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "He steadies the paper while her nail draws the loop through the knot.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The loop comes free.",
+          "cut_reason": "Cut on the landing: The loop comes free.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "parcel"
+          ],
+          "framing": "Close on the paper at table level.",
+          "opening": "The cotton string lies loose across folded paper.",
+          "movement": "Della slips the string off and peels the brown paper back with her right hand.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della slips the string off and peels the brown paper back with her right hand.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "White tissue lifts into view.",
+          "cut_reason": "Cut on the landing: White tissue lifts into view.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "combs"
+          ],
+          "framing": "Top-down insert inside the open parcel.",
+          "opening": "A corner of white tissue covers the contents.",
+          "movement": "The lifted tissue falls aside. Dark tortoiseshell and jeweled spines catch the light.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "The lifted tissue falls aside. Dark tortoiseshell and jeweled spines catch the light.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The whole set is visible.",
+          "cut_reason": "Cut on the landing: The whole set is visible.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            2
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Face close-up, eye line down toward the parcel.",
+          "opening": "Della’s eyes follow the moving tissue.",
+          "movement": "Her lips part and the corners of her mouth lift as she names the window.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her lips part and the corners of her mouth lift as she names the window.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "Her gaze moves to the smallest comb.",
+          "cut_reason": "Cut on the landing: Her gaze moves to the smallest comb.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0,
+              "end": 2,
+              "delivery": "One small intake; name Broadway as a recognition."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "combs"
+          ],
+          "framing": "Hand insert, high side light on teeth and spine.",
+          "opening": "Della’s right fingertips touch the smallest spine.",
+          "movement": "She takes the comb by its smooth back and lifts it clear of the set.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She takes the comb by its smooth back and lifts it clear of the set.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The teeth point toward her temple.",
+          "cut_reason": "Cut on the landing: The teeth point toward her temple.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            3
+          ],
+          "references": [
+            "short",
+            "combs"
+          ],
+          "framing": "Tight profile; comb, ear and curl share the plane of focus.",
+          "opening": "Her cropped curl hangs above the comb.",
+          "movement": "She slides the teeth into the curl, loosens her fingers and the comb slips downward.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "She slides the teeth into the curl, loosens her fingers and the comb slips downward.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The spine clears her fingertips.",
+          "cut_reason": "Cut on the landing: The spine clears her fingertips.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "jim",
+            "combs"
+          ],
+          "framing": "Low insert just below her right shoulder.",
+          "opening": "The comb is falling spine first toward Jim’s hand.",
+          "movement": "Jim catches the falling spine immediately, then lifts the comb back to Della.",
+          "performance": [
+            {
+              "until": 0.25,
+              "visible": "Jim catches the falling spine above the table.",
+              "script_beats": [
+                3
+              ]
+            },
+            {
+              "until": 2,
+              "visible": "His wrist absorbs the drop and he lifts the caught comb back within reach of Della’s right hand.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The comb rests in his upturned palm beside her right hand.",
+          "cut_reason": "Cut as his palm reaches her hand.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "short",
+            "jim"
+          ],
+          "framing": "Two hands in close-up above white tissue.",
+          "opening": "Jim’s fingers cup the smallest comb.",
+          "movement": "Della lays her right hand across his and folds her fingers around his knuckles.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della lays her right hand across his and folds her fingers around his knuckles.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "Their hands close around the comb.",
+          "cut_reason": "Cut on the landing: Their hands close around the comb.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Close-up of Della inclined toward Jim.",
+          "opening": "Her eyes are still fixed on their hands.",
+          "movement": "She looks up at him, pulling one corner of her mouth into a smile as she speaks.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She looks up at him, pulling one corner of her mouth into a smile as she speaks.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Her gaze lands on his face.",
+          "cut_reason": "Cut on the landing: Her gaze lands on his face.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 5,
+              "start": 0,
+              "end": 2,
+              "delivery": "Soft start; a small lift on fast."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            5
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Reverse close-up on Jim, Della just off camera.",
+          "opening": "Jim is looking at her hand over his.",
+          "movement": "After she finishes speaking, his eyes lift to hers and his mouth softens.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "After she finishes speaking, his eyes lift to hers and his mouth softens.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "His eyes settle on hers.",
+          "cut_reason": "Cut on the landing: His eyes settle on hers.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E03-S02": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "short",
+            "jim"
+          ],
+          "framing": "Medium two-shot, table behind their hands.",
+          "opening": "Her right hand rests over his; her left fist is against her hip.",
+          "movement": "Della releases his knuckles with the right and brings her closed left fist between them.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della releases his knuckles with the right and brings her closed left fist between them.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The left fist reaches his eye line.",
+          "cut_reason": "Cut on the landing: The left fist reaches his eye line.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Insert square to her left palm.",
+          "opening": "Her thumb holds the links beneath her curled fingers.",
+          "movement": "Her fingers open in sequence and the chain runs across her wedding band.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her fingers open in sequence and the chain runs across her wedding band.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The clasp lands at the heel of her palm.",
+          "cut_reason": "Cut on the landing: The clasp lands at the heel of her palm.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            2
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Close-up on Della in lamplight.",
+          "opening": "Her eyes follow his gaze to her open hand.",
+          "movement": "She nods to the clasp while speaking and tips her left palm toward him.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She nods to the clasp while speaking and tips her left palm toward him.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "The palm angles toward Jim.",
+          "cut_reason": "Cut on the landing: The palm angles toward Jim.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0.05,
+              "end": 1.85,
+              "delivery": "Inviting, stress clasp."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Macro side view of spring lever, cuff behind.",
+          "opening": "Della’s right thumbnail slips under the lever.",
+          "movement": "She depresses the tiny spring; a narrow gap opens between jaw and ring.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She depresses the tiny spring; a narrow gap opens between jaw and ring.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The clasp stays open.",
+          "cut_reason": "Cut on the landing: The clasp stays open.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "chain",
+            "jim"
+          ],
+          "framing": "Pocket-height insert, clasp left and pocket right.",
+          "opening": "Della holds the open clasp in front of Jim’s vest.",
+          "movement": "She turns its opening toward the vest pocket. The chain settles against her steady left palm.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She turns its opening toward the vest pocket. The chain settles against her steady left palm.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The opening points at the seam.",
+          "cut_reason": "Cut on the landing: The opening points at the seam.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            4
+          ],
+          "references": [
+            "short"
+          ],
+          "framing": "Face close-up, Jim’s lapel at frame edge.",
+          "opening": "She looks from the pocket to his eyes.",
+          "movement": "Della asks for the watch; her gaze returns to the open clasp.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Della asks for the watch; her gaze returns to the open clasp.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "Her mouth closes on watch.",
+          "cut_reason": "Cut on the landing: Her mouth closes on watch.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 4,
+              "start": 0,
+              "end": 2,
+              "delivery": "Matter-of-fact; one clear request."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Chest insert, right thumb beside the dark vest pocket.",
+          "opening": "Jim’s right thumb hovers above the pocket seam.",
+          "movement": "The pad of his thumb catches the raised seam and runs along its edge.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "The pad of his thumb catches the raised seam and runs along its edge.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "His thumb stops short of the opening.",
+          "cut_reason": "Cut on the landing: His thumb stops short of the opening.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "jim",
+            "chain"
+          ],
+          "framing": "Waist-high side view across the space between them.",
+          "opening": "His fingers lie outside the seam; Della keeps the clasp offered.",
+          "movement": "Jim withdraws his hand along the outside of the vest. The pocket mouth stays shut.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Jim withdraws his hand along the outside of the vest. The pocket mouth stays shut.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "His empty fingers clear the pocket.",
+          "cut_reason": "Cut on the landing: His empty fingers clear the pocket.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "short",
+            "jim"
+          ],
+          "framing": "Two-shot from table height.",
+          "opening": "Della watches his lowering empty hand.",
+          "movement": "Her eyes follow the hand down and return to his face; the offered chain stays in her palm.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her eyes follow the hand down and return to his face; the offered chain stays in her palm.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Their eyes meet across the chain.",
+          "cut_reason": "Cut on the landing: Their eyes meet across the chain.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    },
+    "E03-S03": {
+      "shots": [
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "chain",
+            "combs"
+          ],
+          "framing": "Macro across the edge of the tissue.",
+          "opening": "The open clasp extends above Della’s palm. Jim carries the smallest comb in his other hand.",
+          "movement": "Jim brings it beside the chain; its spine meets the white tissue.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Jim brings it beside the chain; its spine meets the white tissue.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "The spine touches the tissue.",
+          "cut_reason": "Cut on the landing: The spine touches the tissue.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            1
+          ],
+          "references": [
+            "jim",
+            "combs"
+          ],
+          "framing": "Medium from Della’s shoulder, hands at lower edge.",
+          "opening": "Jim’s fingers still touch the comb he has set down.",
+          "movement": "His fingers let go one by one; he lifts his gaze from the comb to Della.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "His fingers let go one by one; he lifts his gaze from the comb to Della.",
+              "script_beats": [
+                1
+              ]
+            }
+          ],
+          "ending": "He looks directly at her.",
+          "cut_reason": "Cut on the landing: He looks directly at her.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 3.5,
+          "beats": [
+            2
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Still close-up on Jim, warm lamp from the left.",
+          "opening": "His chin is down just enough for Della to see his eyes.",
+          "movement": "He takes one breath, meets her eyes and speaks. The tight corner of his mouth releases on combs.",
+          "performance": [
+            {
+              "until": 3.5,
+              "visible": "He takes one breath, meets her eyes and speaks. The tight corner of his mouth releases on combs.",
+              "script_beats": [
+                2
+              ]
+            }
+          ],
+          "ending": "His lips close on the last word.",
+          "cut_reason": "Cut on the landing: His lips close on the last word.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 2,
+              "start": 0,
+              "end": 3.45,
+              "delivery": "Quiet and direct; keep the last two words together."
+            }
+          ],
+          "sustained_reason": "The disclosure is one complete sentence and its last word answers her offer."
+        },
+        {
+          "seconds": 1.5,
+          "beats": [
+            3
+          ],
+          "references": [
+            "chain"
+          ],
+          "framing": "Extreme close-up of the spring lever in her right hand.",
+          "opening": "Her nail holds the clasp open.",
+          "movement": "Della lifts her thumb off; the lever springs shut.",
+          "performance": [
+            {
+              "until": 1.5,
+              "visible": "Della lifts her thumb off; the lever springs shut.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The jaws meet.",
+          "cut_reason": "Cut on the landing: The jaws meet.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "chain",
+            "combs"
+          ],
+          "framing": "Top-down insert, white tissue beneath both gifts.",
+          "opening": "The closed chain lies partly across Della’s palm.",
+          "movement": "She guides it down around the combs, curving it along their jeweled spines.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "She guides it down around the combs, curving it along their jeweled spines.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "The clasp lies beside the smallest comb.",
+          "cut_reason": "Cut on the landing: The clasp lies beside the smallest comb.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            3
+          ],
+          "references": [
+            "combs",
+            "chain"
+          ],
+          "framing": "Tabletop insert, her hands at opposite tissue corners.",
+          "opening": "The two gifts lie together in their tissue.",
+          "movement": "Her left hand folds the near flap over them; her right crosses the far flap and presses it flat.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Her left hand folds the near flap over them; her right crosses the far flap and presses it flat.",
+              "script_beats": [
+                3
+              ]
+            }
+          ],
+          "ending": "Both gifts are covered.",
+          "cut_reason": "Cut on the landing: Both gifts are covered.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            4
+          ],
+          "references": [
+            "jim"
+          ],
+          "framing": "Jim in medium close-up, stove at frame left.",
+          "opening": "Jim looks at the folded tissue.",
+          "movement": "His eyes travel toward the stove; he speaks with a slight upward turn of the mouth.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "His eyes travel toward the stove; he speaks with a slight upward turn of the mouth.",
+              "script_beats": [
+                4
+              ]
+            }
+          ],
+          "ending": "He turns his shoulder toward the plates.",
+          "cut_reason": "Cut on the landing: He turns his shoulder toward the plates.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [
+            {
+              "beat": 4,
+              "start": 0.1,
+              "end": 2.4,
+              "delivery": "Gentle question, a lift at the end."
+            }
+          ],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "jim",
+            "flat"
+          ],
+          "framing": "Medium insert at the shelf by the stove.",
+          "opening": "His hand reaches toward a stack of plates.",
+          "movement": "Jim lifts two plates together and separates the top one into his other hand.",
+          "performance": [
+            {
+              "until": 2,
+              "visible": "Jim lifts two plates together and separates the top one into his other hand.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "He carries a plate in each hand.",
+          "cut_reason": "Cut on the landing: He carries a plate in each hand.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2,
+          "beats": [
+            5
+          ],
+          "references": [
+            "short",
+            "flat"
+          ],
+          "framing": "Waist-up beside the stove, parcel beside the pan.",
+          "opening": "At the table edge beside the stove, her left fingertips touch the parcel; her right hand already holds the fork.",
+          "movement": "She slides the parcel clear with her left hand and turns the chops with the fork in her right.",
+          "performance": [
+            {
+              "until": 0.7,
+              "visible": "With the left hand she slides the parcel clear along the table.",
+              "script_beats": [
+                5
+              ]
+            },
+            {
+              "until": 2,
+              "visible": "Her right wrist turns the fork under a chop; its browned side rolls up.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "The browned surface rolls upward.",
+          "cut_reason": "Cut on the landing: The browned surface rolls upward.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        },
+        {
+          "seconds": 2.5,
+          "beats": [
+            5
+          ],
+          "references": [
+            "flat"
+          ],
+          "framing": "Overhead on the table, safe folded parcel to one side.",
+          "opening": "A clear space lies beside the folded gifts.",
+          "movement": "Jim sets down one plate and then the other beside it. Their rims come to rest side by side.",
+          "performance": [
+            {
+              "until": 2.5,
+              "visible": "Jim sets down one plate and then the other beside it. Their rims come to rest side by side.",
+              "script_beats": [
+                5
+              ]
+            }
+          ],
+          "ending": "Cut as the second rim comes to rest beside the first.",
+          "cut_reason": "Cut on the landing: Cut as the second rim comes to rest beside the first.",
+          "camera": "Locked camera.",
+          "room_tone": "Quiet stove hiss from frame left; the apartment door is shut.",
+          "cues": [],
+          "sustained_reason": null
+        }
+      ]
+    }
+  },
+  "review_repairs": [
+    {
+      "scene": "E01-S01",
+      "notes": [
+        "SH07 gives ribbon release plus collecting two rows of coins and closing a purse only one second. Reallocate a second from the drop and lid inserts, retain both actions and give their contacts distinct times."
+      ]
+    },
+    {
+      "scene": "E01-S02",
+      "notes": [
+        "SH06 ends hair loose; SH07 opens hair already coiled. Show Della actually gathering and twisting before seating the pin; redistribute time within this scene."
+      ]
+    },
+    {
+      "scene": "E02-S01",
+      "notes": [
+        "Show the chain leaving Della’s palm and returning to the counter before she unfolds the price; SH09 currently teleports the prop."
+      ]
+    },
+    {
+      "scene": "E03-S01",
+      "notes": [
+        "SH07 starts with a falling comb. Show contact within the first fraction of a second at normal gravity; use the rest for Jim lifting the caught comb back to her. Keep the starting and ending hand available for the next shot."
+      ]
+    },
+    {
+      "scene": "E03-S03",
+      "notes": [
+        "SH09 makes three hand contacts in two seconds. Keep the parcel on the table near the stove after SH06. Start her right hand with the fork ready, slide with her left, then turn the chops; show the separate times. In SH10 stay on the two plates so that the fork and pan need no offscreen hand change."
+      ]
+    }
+  ]
+}

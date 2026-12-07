@@ -1,0 +1,526 @@
+[
+  {
+    "instruction": "First show the hair-sale price in episode two when Della pays for the chain. Conceal it during the sale in episode one. Lock the final scene.",
+    "locked_scenes": [
+      "E03-S03"
+    ],
+    "replace_scenes": [
+      {
+        "id": "E01-S03",
+        "setting": "INT. HAIR DEALER'S SHOP — AFTERNOON",
+        "seconds": 31,
+        "sources": [
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021"
+        ],
+        "requires": [
+          {
+            "who": "Audience",
+            "fact": "hair"
+          },
+          {
+            "who": "Della",
+            "fact": "hair"
+          },
+          {
+            "who": "Della",
+            "fact": "savings"
+          }
+        ],
+        "learns": [
+          {
+            "who": "Della",
+            "fact": "sale"
+          },
+          {
+            "who": "Madame Sofronie",
+            "fact": "sale"
+          },
+          {
+            "who": "Audience",
+            "fact": "sale"
+          },
+          {
+            "who": "Della",
+            "fact": "price"
+          },
+          {
+            "who": "Madame Sofronie",
+            "fact": "price"
+          }
+        ],
+        "beats": [
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "Do you buy hair?"
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Madame Sofronie",
+            "text": "Take off your hat. Let me see."
+          },
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Madame Sofronie",
+            "text": "I do. Are you sure?"
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "Please cut it."
+          },
+          {
+            "kind": "sfx",
+            "speaker": "",
+            "text": "Scissors close."
+          },
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "Madame folds the bills before passing them across the counter. Della grips them and tries to tuck her hair behind her ear. Her fingers find bare skin."
+          }
+        ],
+        "takeaway": "Della has sold her hair. The folded bills conceal the amount."
+      },
+      {
+        "id": "E02-S01",
+        "setting": "INT. JEWELER'S SHOP — LATE AFTERNOON",
+        "seconds": 22,
+        "sources": [
+          "P022",
+          "P023",
+          "P024"
+        ],
+        "requires": [
+          {
+            "who": "Della",
+            "fact": "watch"
+          },
+          {
+            "who": "Audience",
+            "fact": "watch"
+          },
+          {
+            "who": "Della",
+            "fact": "price"
+          }
+        ],
+        "learns": [
+          {
+            "who": "Della",
+            "fact": "chain"
+          },
+          {
+            "who": "Audience",
+            "fact": "chain"
+          },
+          {
+            "who": "Audience",
+            "fact": "price"
+          }
+        ],
+        "beats": [
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "Della passes over the glittering chains. At the bottom of the case lies a plain platinum chain. She points."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "May I try the clasp?"
+          },
+          {
+            "kind": "sfx",
+            "speaker": "",
+            "text": "The clasp clicks shut."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Clerk",
+            "text": "Twenty-one dollars."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "One more dollar. Here."
+          },
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "She unfolds two ten-dollar bills from the hair shop, then counts out one dollar in coins. Eighty-seven cents go back into her pocket."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "This one. He'll take it out where people can see it."
+          }
+        ],
+        "takeaway": "Della received twenty dollars for her hair and adds one dollar to buy the chain. She has eighty-seven cents left."
+      }
+    ],
+    "episode_fields": [
+      {
+        "number": 1,
+        "fields": {
+          "ending": "Payment changes hands. Della reaches behind her ear for hair that is gone."
+        }
+      }
+    ],
+    "review": {
+      "action": "review",
+      "decision": "accept",
+      "findings": [],
+      "rationale": "The sale is visible in episode one. Its price is first visible at the jewelry counter in episode two. The final scene is locked.",
+      "audits": [
+        {
+          "category": "continuity",
+          "assessment": "The hat is on Della's head when she is asked to remove it and comes off on camera.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 1,
+              "quote": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 3,
+              "quote": "Take off your hat. Let me see."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 4,
+              "quote": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+            }
+          ]
+        },
+        {
+          "category": "request",
+          "assessment": "The bills are folded at the sale; two tens become visible when the chain is bought.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 8,
+              "quote": "Madame folds the bills before passing them across the counter. Della grips them and tries to tuck her hair behind her ear. Her fingers find bare skin."
+            },
+            {
+              "scene": "E02-S01",
+              "beat": 6,
+              "quote": "She unfolds two ten-dollar bills from the hair shop, then counts out one dollar in coins. Eighty-seven cents go back into her pocket."
+            }
+          ]
+        },
+        {
+          "category": "dialogue",
+          "assessment": "The request to see the watch gives Jim a reason to admit the sale. His short reply leaves space for her reaction.",
+          "evidence": [
+            {
+              "scene": "E03-S02",
+              "beat": 2,
+              "quote": "Give me your watch. I want to see them together."
+            },
+            {
+              "scene": "E03-S03",
+              "beat": 1,
+              "quote": "I sold the watch, Dell."
+            }
+          ]
+        },
+        {
+          "category": "pacing",
+          "assessment": "The shop gets the longest budget in episode one. The yes to cutting her hair has room to land before the scissors close.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 6,
+              "quote": "Please cut it."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 7,
+              "quote": "Scissors close."
+            }
+          ]
+        }
+      ],
+      "line_readings": [
+        {
+          "at": {
+            "scene": "E03-S02",
+            "beat": 2,
+            "quote": "Give me your watch. I want to see them together."
+          },
+          "listener": "Jim",
+          "intention": "Della wants to see her gift on his watch.",
+          "effect_if_cut": "Jim loses the immediate reason to admit the watch is gone.",
+          "decision": "keep"
+        }
+      ]
+    },
+    "reveals": [
+      {
+        "name": "Hair-sale proceeds",
+        "episode": 2,
+        "forms": [
+          "twenty dollars",
+          "$20",
+          "two ten-dollar bills",
+          "two ten-dollar notes",
+          "two $10 bills",
+          "two tens"
+        ]
+      }
+    ],
+    "plan": [
+      {
+        "number": 1,
+        "goal": "Buy Jim a gift",
+        "choice": "Please cut it.",
+        "choice_scene": "E01-S03",
+        "choice_beat": 6,
+        "consequence": "She loses her hair",
+        "ending": "Della takes twenty dollars and reaches for a strand of hair that is gone.",
+        "sources": [
+          "P015",
+          "P016",
+          "P017",
+          "P018",
+          "P019",
+          "P020",
+          "P021"
+        ]
+      },
+      {
+        "number": 2,
+        "goal": "Find a chain for Jim",
+        "choice": "This one. He'll take it out where people can see it.",
+        "choice_scene": "E02-S01",
+        "choice_beat": 7,
+        "consequence": "She spends her savings",
+        "ending": "Jim brings out a paper parcel and waits for Della to open it.",
+        "sources": [
+          "P022",
+          "P023",
+          "P024"
+        ]
+      },
+      {
+        "number": 3,
+        "goal": "Offer comfort after the double reveal",
+        "choice": "Let's put them away. Those chops won't keep till next Christmas.",
+        "choice_scene": "E03-S03",
+        "choice_beat": 3,
+        "consequence": "They cook dinner together",
+        "ending": "They put the gifts away together and turn to supper.",
+        "sources": [
+          "P048",
+          "P049",
+          "P050",
+          "P051"
+        ]
+      }
+    ]
+  },
+  {
+    "instruction": "Add the source for the hair-sale amount shown in E02-S01. Change only the source reference.",
+    "locked_scenes": [
+      "E03-S03"
+    ],
+    "replace_scenes": [
+      {
+        "id": "E02-S01",
+        "setting": "INT. JEWELER'S SHOP — LATE AFTERNOON",
+        "seconds": 22,
+        "sources": [
+          "P020",
+          "P022",
+          "P023",
+          "P024"
+        ],
+        "requires": [
+          {
+            "who": "Della",
+            "fact": "watch"
+          },
+          {
+            "who": "Audience",
+            "fact": "watch"
+          },
+          {
+            "who": "Della",
+            "fact": "price"
+          }
+        ],
+        "learns": [
+          {
+            "who": "Della",
+            "fact": "chain"
+          },
+          {
+            "who": "Audience",
+            "fact": "chain"
+          },
+          {
+            "who": "Audience",
+            "fact": "price"
+          }
+        ],
+        "beats": [
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "Della passes over the glittering chains. At the bottom of the case lies a plain platinum chain. She points."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "May I try the clasp?"
+          },
+          {
+            "kind": "sfx",
+            "speaker": "",
+            "text": "The clasp clicks shut."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Clerk",
+            "text": "Twenty-one dollars."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "One more dollar. Here."
+          },
+          {
+            "kind": "action",
+            "speaker": "",
+            "text": "She unfolds two ten-dollar bills from the hair shop, then counts out one dollar in coins. Eighty-seven cents go back into her pocket."
+          },
+          {
+            "kind": "dialogue",
+            "speaker": "Della",
+            "text": "This one. He'll take it out where people can see it."
+          }
+        ],
+        "takeaway": "Della received twenty dollars for her hair and adds one dollar to buy the chain. She has eighty-seven cents left."
+      }
+    ],
+    "episode_fields": [],
+    "rehearsals": {
+      "E02-S01": [
+        {
+          "shot": 2,
+          "framing": "Close-up",
+          "focus": "The folded bills and the coins Della adds.",
+          "performance": "She smooths the bills, counts out the difference and closes her hand around the change."
+        }
+      ]
+    },
+    "review": {
+      "action": "review",
+      "decision": "accept",
+      "findings": [],
+      "rationale": "P020 supplies the sale price and P024 the chain price. Both appear in the counter scene.",
+      "audits": [
+        {
+          "category": "continuity",
+          "assessment": "The hat is on Della's head when she is asked to remove it and comes off on camera.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 1,
+              "quote": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 3,
+              "quote": "Take off your hat. Let me see."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 4,
+              "quote": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+            }
+          ]
+        },
+        {
+          "category": "request",
+          "assessment": "The bills are folded at the sale; two tens become visible when the chain is bought.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 8,
+              "quote": "Madame folds the bills before passing them across the counter. Della grips them and tries to tuck her hair behind her ear. Her fingers find bare skin."
+            },
+            {
+              "scene": "E02-S01",
+              "beat": 6,
+              "quote": "She unfolds two ten-dollar bills from the hair shop, then counts out one dollar in coins. Eighty-seven cents go back into her pocket."
+            }
+          ]
+        },
+        {
+          "category": "dialogue",
+          "assessment": "The request to see the watch gives Jim a reason to admit the sale. His short reply leaves space for her reaction.",
+          "evidence": [
+            {
+              "scene": "E03-S02",
+              "beat": 2,
+              "quote": "Give me your watch. I want to see them together."
+            },
+            {
+              "scene": "E03-S03",
+              "beat": 1,
+              "quote": "I sold the watch, Dell."
+            }
+          ]
+        },
+        {
+          "category": "pacing",
+          "assessment": "The shop gets the longest budget in episode one. The yes to cutting her hair has room to land before the scissors close.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 6,
+              "quote": "Please cut it."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 7,
+              "quote": "Scissors close."
+            }
+          ]
+        }
+      ],
+      "line_readings": [
+        {
+          "at": {
+            "scene": "E03-S02",
+            "beat": 2,
+            "quote": "Give me your watch. I want to see them together."
+          },
+          "listener": "Jim",
+          "intention": "Della wants to see her gift on his watch.",
+          "effect_if_cut": "Jim loses the immediate reason to admit the watch is gone.",
+          "decision": "keep"
+        }
+      ]
+    }
+  }
+]

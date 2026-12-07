@@ -1,0 +1,1032 @@
+{
+  "source_sha256": "6cb8e73db5b670d64bf0d90e21b331c5f42af867bd098c8ec1321cc04376f1c1",
+  "settings": {
+    "episodes": 3,
+    "seconds": 60
+  },
+  "instruction": "Write three English episodes without an omniscient narrator. Save the double gift reveal for episode three and end with dinner.",
+  "created_with": "ChatGPT in the development conversation, writer and reviewer roles, via the backend step interface.",
+  "actions": [
+    {
+      "action": "read_source",
+      "passages": [
+        "P012",
+        "P023",
+        "P043",
+        "P049"
+      ]
+    },
+    {
+      "action": "plan_season",
+      "episodes": [
+        {
+          "number": 1,
+          "goal": "Buy Jim a gift",
+          "choice": "All right. Quickly, please.",
+          "choice_scene": "E01-S03",
+          "choice_beat": 6,
+          "consequence": "She loses her hair",
+          "ending": "Della takes twenty dollars and reaches for a strand of hair that is gone.",
+          "sources": [
+            "P015",
+            "P016",
+            "P017",
+            "P018",
+            "P019",
+            "P020",
+            "P021"
+          ]
+        },
+        {
+          "number": 2,
+          "goal": "Find a chain for Jim",
+          "choice": "This one. He'll take it out where people can see it.",
+          "choice_scene": "E02-S01",
+          "choice_beat": 6,
+          "consequence": "She spends her savings",
+          "ending": "Jim brings out a paper parcel and waits for Della to open it.",
+          "sources": [
+            "P022",
+            "P023",
+            "P024"
+          ]
+        },
+        {
+          "number": 3,
+          "goal": "Offer comfort after the double reveal",
+          "choice": "Let's put them away. Those chops won't keep till next Christmas.",
+          "choice_scene": "E03-S03",
+          "choice_beat": 3,
+          "consequence": "They cook dinner together",
+          "ending": "They put the gifts away together and turn to supper.",
+          "sources": [
+            "P048",
+            "P049",
+            "P050",
+            "P051"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "propose",
+      "season": {
+        "title": "The Gift of the Magi",
+        "characters": [
+          "Della",
+          "Jim",
+          "Madame Sofronie",
+          "Clerk"
+        ],
+        "facts": [
+          {
+            "id": "savings",
+            "meaning": "On Christmas Eve Della has saved only one dollar and eighty-seven cents.",
+            "sources": [
+              "P003",
+              "P008"
+            ]
+          },
+          {
+            "id": "watch",
+            "meaning": "Jim prizes the gold watch passed down by his grandfather and father. It hangs from an old leather strap.",
+            "sources": [
+              "P012",
+              "P024"
+            ]
+          },
+          {
+            "id": "hair",
+            "meaning": "Della's brown hair falls below her knees. Both of them treasure it.",
+            "sources": [
+              "P012",
+              "P014"
+            ]
+          },
+          {
+            "id": "sale",
+            "meaning": "Della sells her hair to buy Jim a Christmas present.",
+            "sources": [
+              "P017",
+              "P019",
+              "P020",
+              "P021",
+              "P033"
+            ]
+          },
+          {
+            "id": "price",
+            "meaning": "Madame Sofronie pays twenty dollars for Della's hair.",
+            "sources": [
+              "P020",
+              "P021"
+            ]
+          },
+          {
+            "id": "chain",
+            "meaning": "Della pays twenty-one dollars for a platinum chain and has eighty-seven cents left.",
+            "sources": [
+              "P023",
+              "P024"
+            ]
+          },
+          {
+            "id": "combs",
+            "meaning": "Jim buys the combs Della admired in a Broadway window.",
+            "sources": [
+              "P040",
+              "P042",
+              "P043",
+              "P049"
+            ]
+          },
+          {
+            "id": "sale_watch",
+            "meaning": "Jim sells his watch to pay for the combs.",
+            "sources": [
+              "P048",
+              "P049"
+            ]
+          }
+        ],
+        "opening_knowledge": [
+          {
+            "who": "Della",
+            "fact": "watch"
+          },
+          {
+            "who": "Jim",
+            "fact": "watch"
+          },
+          {
+            "who": "Della",
+            "fact": "hair"
+          },
+          {
+            "who": "Jim",
+            "fact": "hair"
+          }
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "title": "One Dollar and Eighty-Seven Cents",
+            "conflict": "Christmas is tomorrow. Della counts her money for the third time. The pile does not grow.",
+            "ending": "Della takes twenty dollars and reaches for a strand of hair that is gone.",
+            "scenes": [
+              {
+                "id": "E01-S01",
+                "setting": "INT. FLAT — TABLE — CHRISTMAS EVE AFTERNOON",
+                "seconds": 12,
+                "sources": [
+                  "P003",
+                  "P005",
+                  "P008",
+                  "P009"
+                ],
+                "requires": [],
+                "learns": [
+                  {
+                    "who": "Della",
+                    "fact": "savings"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "savings"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Coins settle in the grooves of the table. Della slides the last one into line and runs her finger back along the row."
+                  },
+                  {
+                    "kind": "sfx",
+                    "speaker": "",
+                    "text": "Copper scrapes against wood."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "One dollar ... eighty-seven cents."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She tips the coins into her palm. A square of wrapping paper lies open beside her."
+                  },
+                  {
+                    "kind": "inner_voice",
+                    "speaker": "Della",
+                    "text": "What am I going to put in his hands tomorrow?"
+                  }
+                ],
+                "takeaway": "Della has $1.87 for Jim's Christmas gift."
+              },
+              {
+                "id": "E01-S02",
+                "setting": "INT. FLAT — MIRROR / MEMORY AT THE TABLE — AFTERNOON",
+                "seconds": 17,
+                "sources": [
+                  "P010",
+                  "P011",
+                  "P012",
+                  "P014",
+                  "P024"
+                ],
+                "requires": [
+                  {
+                    "who": "Della",
+                    "fact": "savings"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Audience",
+                    "fact": "watch"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "hair"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Della winds a strand of her knee-length brown hair around her finger."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "At supper in her memory, Jim draws out his gold watch. The old leather strap catches on a button. Della frees it."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "Easy. Your dad left you that."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Back at the mirror, she lifts her hair to her chin. Then she lets it fall, takes her hat and walks out."
+                  }
+                ],
+                "takeaway": "Della knows what Jim needs and sees what she could sell."
+              },
+              {
+                "id": "E01-S03",
+                "setting": "INT. HAIR DEALER'S SHOP — AFTERNOON",
+                "seconds": 31,
+                "sources": [
+                  "P015",
+                  "P016",
+                  "P017",
+                  "P018",
+                  "P019",
+                  "P020",
+                  "P021"
+                ],
+                "requires": [
+                  {
+                    "who": "Audience",
+                    "fact": "hair"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "hair"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "savings"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Della",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Madame Sofronie",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "price"
+                  },
+                  {
+                    "who": "Madame Sofronie",
+                    "fact": "price"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "price"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Della stops at the counter, holding her hat against her chest."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "Do you buy hair?"
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Madame Sofronie",
+                    "text": "Take off your hat. Let me see."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Madame Sofronie",
+                    "text": "Twenty dollars."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "All right. Quickly, please."
+                  },
+                  {
+                    "kind": "sfx",
+                    "speaker": "",
+                    "text": "Scissors close."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Bills cross the counter in one direction, a length of hair in the other. Della takes the money. Her free hand goes to tuck a strand behind her ear. There is nothing there."
+                  }
+                ],
+                "takeaway": "Della has sold her hair for twenty dollars."
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "title": "The Chain in Her Palm",
+            "conflict": "Della finds a gift worthy of Jim's watch. At home she begins to dread the look on his face.",
+            "ending": "Jim brings out a paper parcel and waits for Della to open it.",
+            "scenes": [
+              {
+                "id": "E02-S01",
+                "setting": "INT. JEWELER'S SHOP — LATE AFTERNOON",
+                "seconds": 22,
+                "sources": [
+                  "P022",
+                  "P023",
+                  "P024"
+                ],
+                "requires": [
+                  {
+                    "who": "Della",
+                    "fact": "watch"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "watch"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "price"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Della",
+                    "fact": "chain"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "chain"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Della passes over the glittering chains. At the bottom of the case lies a plain platinum chain. She points."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "May I try the clasp?"
+                  },
+                  {
+                    "kind": "sfx",
+                    "speaker": "",
+                    "text": "The clasp clicks shut."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Clerk",
+                    "text": "Twenty-one dollars."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She smooths out the folded bills and counts out one more dollar in coins. Eighty-seven cents go back into her pocket."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "This one. He'll take it out where people can see it."
+                  }
+                ],
+                "takeaway": "Della buys the platinum chain for twenty-one dollars, leaving eighty-seven cents."
+              },
+              {
+                "id": "E02-S02",
+                "setting": "INT. FLAT — MIRROR AND STOVE — SEVEN O'CLOCK",
+                "seconds": 19,
+                "sources": [
+                  "P025",
+                  "P026",
+                  "P027",
+                  "P028",
+                  "P029"
+                ],
+                "requires": [
+                  {
+                    "who": "Della",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "chain"
+                  }
+                ],
+                "learns": [],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Steam fogs the edge of the mirror. Della releases the curling iron. One short curl springs across her forehead."
+                  },
+                  {
+                    "kind": "sfx",
+                    "speaker": "",
+                    "text": "Coffee stirs on the stove."
+                  },
+                  {
+                    "kind": "inner_voice",
+                    "speaker": "Della",
+                    "text": "Please let him look at me the same way."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She wraps the chain in her palm and perches on the table. A familiar tread outside. Her fist tightens."
+                  }
+                ],
+                "takeaway": "Della has the gift ready and fears Jim's reaction."
+              },
+              {
+                "id": "E02-S03",
+                "setting": "INT. FLAT — DOORWAY — NIGHT",
+                "seconds": 19,
+                "sources": [
+                  "P030",
+                  "P031",
+                  "P033",
+                  "P034",
+                  "P038",
+                  "P039",
+                  "P040",
+                  "P041"
+                ],
+                "requires": [
+                  {
+                    "who": "Della",
+                    "fact": "sale"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Jim",
+                    "fact": "sale"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Jim closes the door. His gaze settles on her bare ears. His hand stays on the knob."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "I sold it. My hair. I couldn't let Christmas come with nothing for you."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Jim",
+                    "text": "All that hair ... gone?"
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She nods. He puts his arm around her, then reaches into his worn coat for a paper parcel."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Jim",
+                    "text": "Open it, Dell."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She hooks a finger under the knot and looks up at him."
+                  }
+                ],
+                "takeaway": "Jim knows why her hair is gone. Della and the audience have yet to see his gift."
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "title": "Put Them Away",
+            "conflict": "Inside Jim's parcel is the gift Della wanted. She opens her own hand, still hoping to see the chain on his watch.",
+            "ending": "They put the gifts away together and turn to supper.",
+            "scenes": [
+              {
+                "id": "E03-S01",
+                "setting": "INT. FLAT — TABLE — NIGHT",
+                "seconds": 23,
+                "sources": [
+                  "P039",
+                  "P040",
+                  "P041",
+                  "P042",
+                  "P043",
+                  "P044"
+                ],
+                "requires": [
+                  {
+                    "who": "Audience",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Jim",
+                    "fact": "sale"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "sale"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Della",
+                    "fact": "combs"
+                  },
+                  {
+                    "who": "Jim",
+                    "fact": "combs"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "combs"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Jim steadies the parcel. Della slips the knot free. Jeweled tortoiseshell combs lie on the tissue. She lifts the smallest one."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "The ones on Broadway ... I used to stand outside that window."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She lifts the comb behind her ear. Its teeth slide free of the short curl. Jim catches it. She draws his hand to her cheek."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "Keep it for me? My hair grows fast."
+                  }
+                ],
+                "takeaway": "Jim bought the combs Della longed for. Her short hair cannot hold them."
+              },
+              {
+                "id": "E03-S02",
+                "setting": "INT. FLAT — ACROSS THE TABLE — NIGHT",
+                "seconds": 17,
+                "sources": [
+                  "P045",
+                  "P046",
+                  "P047",
+                  "P048"
+                ],
+                "requires": [
+                  {
+                    "who": "Della",
+                    "fact": "chain"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "chain"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "watch"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Jim",
+                    "fact": "chain"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "Della uncurls her other hand. The platinum chain has left a mark in her palm. She holds it up for Jim."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Della",
+                    "text": "Give me your watch. I want to see them together."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She opens the clasp and waits. Jim sinks onto the sofa. His hand drops from the empty watch pocket."
+                  }
+                ],
+                "takeaway": "Jim sees the chain. Della still expects him to produce the watch."
+              },
+              {
+                "id": "E03-S03",
+                "setting": "INT. FLAT — SOFA TO STOVE — NIGHT",
+                "seconds": 20,
+                "sources": [
+                  "P048",
+                  "P049",
+                  "P050",
+                  "P051"
+                ],
+                "requires": [
+                  {
+                    "who": "Jim",
+                    "fact": "chain"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "chain"
+                  },
+                  {
+                    "who": "Jim",
+                    "fact": "combs"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "combs"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "combs"
+                  }
+                ],
+                "learns": [
+                  {
+                    "who": "Jim",
+                    "fact": "sale_watch"
+                  },
+                  {
+                    "who": "Della",
+                    "fact": "sale_watch"
+                  },
+                  {
+                    "who": "Audience",
+                    "fact": "sale_watch"
+                  }
+                ],
+                "beats": [
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Jim",
+                    "text": "I sold the watch, Dell."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "The clasp closes slowly. Della lays the chain in a circle beside the combs. They sit looking at them."
+                  },
+                  {
+                    "kind": "dialogue",
+                    "speaker": "Jim",
+                    "text": "Let's put them away. Those chops won't keep till next Christmas."
+                  },
+                  {
+                    "kind": "action",
+                    "speaker": "",
+                    "text": "She folds the tissue over. Jim passes a plate. Della lifts the lid."
+                  },
+                  {
+                    "kind": "sfx",
+                    "speaker": "",
+                    "text": "The chops hit the hot pan with a hiss."
+                  }
+                ],
+                "takeaway": "Della and the audience learn how Jim paid for the combs. The couple cook supper together."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "action": "trace_prop",
+      "prop": "Della's hat",
+      "events": [
+        {
+          "at": {
+            "scene": "E01-S03",
+            "beat": 1,
+            "quote": "Della stops at the counter, holding her hat against her chest."
+          },
+          "requires": null,
+          "leaves": "held"
+        },
+        {
+          "at": {
+            "scene": "E01-S03",
+            "beat": 3,
+            "quote": "Take off your hat. Let me see."
+          },
+          "requires": "worn",
+          "leaves": "worn"
+        }
+      ]
+    },
+    {
+      "action": "review",
+      "decision": "revise",
+      "findings": [
+        {
+          "scene": "E01-S03",
+          "sources": [
+            "P015",
+            "P016",
+            "P017",
+            "P018",
+            "P019",
+            "P020",
+            "P021"
+          ],
+          "category": "continuity",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 1,
+              "quote": "Della stops at the counter, holding her hat against her chest."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 3,
+              "quote": "Take off your hat. Let me see."
+            }
+          ],
+          "problem": "The hat is already off when Madame asks Della to remove it.",
+          "repair": "Keep it on until Madame speaks."
+        }
+      ],
+      "rationale": "The two beats give the actor incompatible instructions."
+    },
+    {
+      "action": "rewrite_scenes",
+      "scenes": [
+        {
+          "id": "E01-S03",
+          "setting": "INT. HAIR DEALER'S SHOP — AFTERNOON",
+          "seconds": 31,
+          "sources": [
+            "P015",
+            "P016",
+            "P017",
+            "P018",
+            "P019",
+            "P020",
+            "P021"
+          ],
+          "requires": [
+            {
+              "who": "Audience",
+              "fact": "hair"
+            },
+            {
+              "who": "Della",
+              "fact": "hair"
+            },
+            {
+              "who": "Della",
+              "fact": "savings"
+            }
+          ],
+          "learns": [
+            {
+              "who": "Della",
+              "fact": "sale"
+            },
+            {
+              "who": "Madame Sofronie",
+              "fact": "sale"
+            },
+            {
+              "who": "Audience",
+              "fact": "sale"
+            },
+            {
+              "who": "Della",
+              "fact": "price"
+            },
+            {
+              "who": "Madame Sofronie",
+              "fact": "price"
+            },
+            {
+              "who": "Audience",
+              "fact": "price"
+            }
+          ],
+          "beats": [
+            {
+              "kind": "action",
+              "speaker": "",
+              "text": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+            },
+            {
+              "kind": "dialogue",
+              "speaker": "Della",
+              "text": "Do you buy hair?"
+            },
+            {
+              "kind": "dialogue",
+              "speaker": "Madame Sofronie",
+              "text": "Take off your hat. Let me see."
+            },
+            {
+              "kind": "action",
+              "speaker": "",
+              "text": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+            },
+            {
+              "kind": "dialogue",
+              "speaker": "Madame Sofronie",
+              "text": "Twenty dollars."
+            },
+            {
+              "kind": "dialogue",
+              "speaker": "Della",
+              "text": "All right. Quickly, please."
+            },
+            {
+              "kind": "sfx",
+              "speaker": "",
+              "text": "Scissors close."
+            },
+            {
+              "kind": "action",
+              "speaker": "",
+              "text": "Bills cross the counter in one direction, a length of hair in the other. Della takes the money. Her free hand goes to tuck a strand behind her ear. There is nothing there."
+            }
+          ],
+          "takeaway": "Della has sold her hair for twenty dollars."
+        }
+      ]
+    },
+    {
+      "action": "trace_prop",
+      "prop": "Della's hat",
+      "events": [
+        {
+          "at": {
+            "scene": "E01-S03",
+            "beat": 1,
+            "quote": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+          },
+          "requires": null,
+          "leaves": "worn"
+        },
+        {
+          "at": {
+            "scene": "E01-S03",
+            "beat": 3,
+            "quote": "Take off your hat. Let me see."
+          },
+          "requires": "worn",
+          "leaves": "worn"
+        }
+      ]
+    },
+    {
+      "action": "review",
+      "decision": "accept",
+      "findings": [],
+      "rationale": "The gift exchange follows P040, P046 and P049. Only Jim unwraps a parcel for Della. Their gifts give way to supper.",
+      "audits": [
+        {
+          "category": "continuity",
+          "assessment": "The hat is on Della's head when she is asked to remove it and comes off on camera.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 1,
+              "quote": "Della pauses on the stairs to catch her breath. At the counter her hand rests on the brim of the hat she is wearing."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 3,
+              "quote": "Take off your hat. Let me see."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 4,
+              "quote": "Della lifts the hat. Brown hair spills out. Madame raises a handful to feel its weight."
+            }
+          ]
+        },
+        {
+          "category": "request",
+          "assessment": "The watch sale is spoken only after Della offers the chain. Dinner closes the episode.",
+          "evidence": [
+            {
+              "scene": "E03-S03",
+              "beat": 1,
+              "quote": "I sold the watch, Dell."
+            },
+            {
+              "scene": "E03-S03",
+              "beat": 5,
+              "quote": "The chops hit the hot pan with a hiss."
+            }
+          ]
+        },
+        {
+          "category": "dialogue",
+          "assessment": "The request to see the watch gives Jim a reason to admit the sale. His short reply leaves space for her reaction.",
+          "evidence": [
+            {
+              "scene": "E03-S02",
+              "beat": 2,
+              "quote": "Give me your watch. I want to see them together."
+            },
+            {
+              "scene": "E03-S03",
+              "beat": 1,
+              "quote": "I sold the watch, Dell."
+            }
+          ]
+        },
+        {
+          "category": "pacing",
+          "assessment": "The shop gets the longest budget in episode one. The yes to cutting her hair has room to land before the scissors close.",
+          "evidence": [
+            {
+              "scene": "E01-S03",
+              "beat": 6,
+              "quote": "All right. Quickly, please."
+            },
+            {
+              "scene": "E01-S03",
+              "beat": 7,
+              "quote": "Scissors close."
+            }
+          ]
+        }
+      ],
+      "line_readings": [
+        {
+          "at": {
+            "scene": "E03-S02",
+            "beat": 2,
+            "quote": "Give me your watch. I want to see them together."
+          },
+          "listener": "Jim",
+          "intention": "Della wants to see her gift on his watch.",
+          "effect_if_cut": "Jim loses the immediate reason to admit the watch is gone.",
+          "decision": "keep"
+        }
+      ]
+    }
+  ]
+}

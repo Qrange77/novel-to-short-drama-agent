@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Novel to Short Drama</title>
+<link rel="stylesheet" href="/studio-assets/studio.css">
+</head><body class="app-shell">
+<aside class="sidebar" id="sidebar" aria-label="Project history">
+<div class="sidebar-brand"><span class="brand-mark" aria-hidden="true">▤</span><div class="brand-name">DRAMA <strong>LAB</strong></div></div>
+<div class="sidebar-actions"><a class="new-chat" href="/">＋ &nbsp; New adaptation <span class="new-chat-symbol">↗</span></a>
+<label class="history-search"><span aria-hidden="true">⌕</span><input type="search" id="history-search" placeholder="Search projects" aria-label="Search projects"></label></div>
+<div class="history-heading">YOUR PROJECTS <span id="history-count" class="history-count">0</span></div>
+<nav class="history-scroll" id="history" aria-label="Saved adaptations"></nav></aside>
+<main class="main-panel"><header class="conversation-header"><button class="icon-button mobile-menu" id="menu" aria-label="Toggle project history" aria-controls="sidebar" aria-expanded="false">☰</button>
+<div class="conversation-heading"><div class="section-kicker">DRAMA LAB</div><h1 id="workspace-title">Adaptation studio</h1></div>
+<button id="theme" class="icon-button" aria-label="Switch color theme">◐</button></header>
+<div class="conversation-scroll"><div class="welcome">
+<div id="introduction"><div class="welcome-eyebrow"><span class="tiny-line"></span> SCREENPLAY STUDIO</div>
+<h2>From page to <span>screen.</span></h2>
+<p class="welcome-description">Adapt a story, review the screenplay and direct it shot by shot.</p></div>
+<form id="form"><label id="file-type" for="choose-file">Upload a PDF or TXT file</label>
+<input type="file" id="story-file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+<div class="file-picker"><button type="button" id="choose-file" class="secondary" aria-label="Choose file" aria-describedby="file-type file-name">Choose file</button>
+<span id="file-name" role="status">No file selected</span>
+<button type="button" id="clear-file" class="secondary" hidden>Clear file</button></div>
+<label for="source">Or paste the novel text</label>
+<textarea id="source" placeholder="Paste your story here…"></textarea>
+<div class="format-controls"><label>Story format<select id="story-format"><option value="film">Continuous short film</option><option value="series">Episodic series</option></select></label>
+<span id="runtime-mode">Story runtime estimated from source</span>
+<label id="episode-field" hidden>Episodes<input id="episode-count" type="number" min="1" max="8" value="3"></label>
+<label id="seconds-field" hidden>Seconds per episode<input id="episode-seconds" type="number" min="20" max="180" value="60"></label></div>
+<div class="actions"><button id="submit">Generate screenplay</button>
+<button type="button" id="sample" class="secondary">Open sample episode</button></div></form>
+<p role="status" id="status"></p>
+<section id="activity" aria-labelledby="activity-title" hidden>
+<h2 id="activity-title">Agent activity</h2><p id="activity-source"></p><span id="activity-elapsed" class="step-time"></span>
+<div id="writing-flow"></div><details class="activity-record"><summary>Editorial decisions</summary><ol id="activity-log"></ol></details><div id="runtime-estimate"></div><p role="status" id="activity-now"></p>
+<button type="button" id="retry" hidden>Resume from last step</button></section>
+<section id="result" hidden><details><summary>Approved screenplay</summary><pre id="script"></pre></details>
+<details><summary>Request a revision</summary>
+<form id="revision"><label for="revision-note">Changes for the writer</label>
+<textarea id="revision-note" required maxlength="2400"></textarea>
+<button id="revise">Revise screenplay</button></form></details></section>
+<section id="production" hidden><h2>Video prompts</h2>
+<fieldset id="settings"><legend id="project-title"></legend><div class="controls">
+<div><label id="episode-label" for="episode">Episode</label><select id="episode"></select></div>
+<div><label for="target">Video model</label><select id="target"><option value="generic">Generic</option><option value="minimax-h3">MiniMax H3</option></select></div>
+<div><label for="aspect">Frame</label><select id="aspect"><option>16:9</option><option>9:16</option></select></div>
+<button id="direct">Generate video prompts</button></div></fieldset>
+<div id="video-history"></div><div id="video-flow"></div><div id="pack" hidden><h3 id="episode-title"></h3><p id="totals"></p>
+<div><label for="images">Prompt inputs</label><select id="images"><option value="reference">With reference images</option><option value="text">Text only</option></select></div>
+<div class="actions"><button id="markdown" class="secondary">Download Markdown</button>
+<button id="json" class="secondary">Download JSON</button></div><div id="shots"></div></div></section>
+</div></div></main><script src="/studio-assets/flow.js"></script><script src="/studio.js?v=studio-3"></script></body></html>
