@@ -2,7 +2,7 @@
 
 Turn a short story into an English screenplay for a continuous film or an episodic series. A writer adapts the source into scenes and dialogue. A critic checks continuity and asks for specific rewrites before approval. The approved script can also be exported as shot-by-shot video prompts.
 
-**Deployed agent (Google Cloud Run):** Pending deployment.
+[Open the deployed agent on Google Cloud Run](https://novel-to-short-drama-agent-git-628915994859.europe-west1.run.app)
 
 ## Three tasks for the grader
 
