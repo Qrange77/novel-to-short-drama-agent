@@ -57,14 +57,14 @@ def approve(c, run, turn):
     return step(c, run, turn, "review", decision="accept", findings=[], line_readings=readings, audits=audits, rationale="Checked the source and the staged beats.")
 
 
-def test_legacy_imports_share_the_canonical_modules():
-    import magi.api
-    import magi.models
+def test_public_imports_share_the_backend_modules():
+    import backend.api
+    import backend.models
     import novel_to_drama.api
     import novel_to_drama.models
 
-    assert magi.api is novel_to_drama.api
-    assert magi.models is novel_to_drama.models
+    assert novel_to_drama.api is backend.api
+    assert novel_to_drama.models is backend.models
 
 
 def test_renamed_project_reopens_existing_database(tmp_path, monkeypatch):

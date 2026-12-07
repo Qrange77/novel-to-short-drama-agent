@@ -84,13 +84,13 @@ The rule means that the first matching beat must occur in episode two. It applie
 | `data/examples/` | English source, replay fixtures and source-specific gold cases for the Magi example; independent ferry example |
 | `data/reviewed/` | Approved Magi screenplay, outline, voice cues, storyboard and structured season |
 | `test/` | Behavioral tests, including independent stories, failure cases, version conflicts, and locked-scene repairs |
-| `novel_to_drama/`, `magi/` | Compatibility imports and earlier command names |
+| `novel_to_drama/` | Public Python imports and the `python -m novel_to_drama` command |
 | `pyproject.toml`, `uv.lock` | Project dependencies and tested resolution |
 | `submission.json` | Submission metadata. Fill the approved course track and deployed URL before submission. |
 
 Start the HTTP service with `uv run uvicorn app:app --host 127.0.0.1 --port 8000 --reload --reload-dir backend`. Its OpenAPI schema is available at `http://127.0.0.1:8000/openapi.json`. Upload at `POST /projects`, create a run at `POST /projects/{id}/runs`, read `GET /runs/{id}/packet` and submit actions to `POST /runs/{id}/steps`. Read approved episodes, changes and exports under `/projects/{id}/versions/{n}`.
 
-The CLI supports `--db PATH` before the subcommand. It also reads `NOVEL_TO_DRAMA_DB`, then `MAGI_DB`. A fresh directory uses `.novel-to-drama/local.sqlite`; the original database in `.magi/local.sqlite` is reused if it is the only one present. The old `python -m magi` command remains available.
+Run `python -m novel_to_drama --help` to list the available commands. Pass `--db PATH` before the subcommand to select a database. The CLI also reads `NOVEL_TO_DRAMA_DB`, then `MAGI_DB`. A fresh directory uses `.novel-to-drama/local.sqlite`; the original database in `.magi/local.sqlite` is reused if it is the only one present.
 
 ## Source and method credits
 
