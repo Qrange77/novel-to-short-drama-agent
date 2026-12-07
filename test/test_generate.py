@@ -183,3 +183,47 @@ def test_live_progress_visible_while_model_waits_and_after_failure(tmp_path):
         assert failed["can_retry"]
         retried = client.post(f"/runs/{run}/retry")
         assert retried.status_code == 202 and retried.json()["id"] == run
+
+
+@pytest.mark.parametrize("outcome", ["already_revealed", "writer_repairs", "still_invalid"])
+def test_audience_opening_facts_in_studio(tmp_path, outcome):
+    line = "Mira holds up the two halves of the ticket."
+    audience = {"who": "Audience", "fact": "torn"}
+    character = {"who": "Mira", "fact": "torn"}
+    drafts = 0
+
+    def respond(packet):
+        nonlocal drafts
+        if packet["role"] == "reviewing":
+            assert packet["candidate"]["opening_knowledge"] == [character]
+            scene = packet["candidate"]["episodes"][0]["scenes"][0]
+            assert scene["learns"] == [audience]
+            evidence = [{"scene": scene["id"], "beat": 1, "quote": line}]
+            return json.dumps({"action": "review", "decision": "accept", "findings": [],
+                               "rationale": "The ticket is visibly torn.",
+                               "audits": [{"category": c, "assessment": "Checked the reveal.", "evidence": evidence}
+                                         for c in ("continuity", "dialogue", "pacing", "request")]})
+        if drafts:
+            assert "opening_knowledge[1]" in packet["feedback"][0]
+            assert "'torn'" in packet["feedback"][0] and "learns" in packet["feedback"][0]
+        drafts += 1
+        repaired = outcome == "writer_repairs" and drafts > 1
+        scene = {"id": "E01-S01", "setting": "EXT. PIER", "seconds": 30, "sources": ["P001"],
+                 "requires": [], "learns": [audience] if repaired or outcome == "already_revealed" else [],
+                 "beats": [{"kind": "action", "speaker": "", "text": line}], "takeaway": "The ticket is torn."}
+        return json.dumps({"action": "propose", "season": {"title": "Ticket", "characters": ["Mira"],
+                           "facts": [{"id": "torn", "meaning": "The ticket is torn.", "sources": ["P001"]}],
+                           "opening_knowledge": [character] if repaired else [character, audience],
+                           "episodes": [{"number": 1, "title": "Ticket", "conflict": "Can she board?",
+                                         "ending": "The clerk sees the tear.", "scenes": [scene]}]}})
+
+    with TestClient(create_app(tmp_path / "test.sqlite", respond)) as client:
+        run = client.post("/screenplay?episodes=1&seconds=30", content=line,
+                          headers={"Content-Type": "text/plain", "Accept": "application/vnd.drama.run+json"}).json()
+        state = client.get(f"/runs/{run['id']}/activity").json()
+        if outcome == "still_invalid":
+            assert drafts == 3 and state["status"] == "failed" and state["version"] is None
+            assert "Draft 3 failed validation" in state["error"] and "'torn'" in state["error"]
+        else:
+            assert drafts == (2 if outcome == "writer_repairs" else 1)
+            assert state["status"] == "done" and state["version"] == 1

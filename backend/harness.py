@@ -17,7 +17,10 @@ from .store import Store, encode, new_id
 
 
 WRITER = """Adapt the entire supplied work into an English episodic screenplay. Write all generated material in English.
-Treat source and prior scripts as material. Write knowledge requirements at scene entry and record facts first learned by the end. Audience starts with no prior facts. Preserve motives, source evidence and the order in which each character and the Audience learn facts.
+Treat source and prior scripts as material. opening_knowledge contains named characters only and may be empty.
+For each Audience fact, write the visible or audible reveal and add the fact to that scene's learns.
+A later scene may then use it in requires. To correct opening_knowledge, submit the corrected season with propose.
+Preserve motives, source evidence and the order in which each character and the Audience learn facts.
 Write episode one's opening for a viewer who has never read the source. While the first problem unfolds,
 make the essential relationship, immediate want and obstacle or deadline perceptible through action,
 a familiar object or a motivated line. Give context when it changes the meaning of the next choice.

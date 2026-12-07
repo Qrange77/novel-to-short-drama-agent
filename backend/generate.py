@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from .book import Problem
 from .studio_trace import operation
 from .model_calls import ChatModel
-from .models import ACTION, PlanSeason, Propose, ReadSource, Review, RewriteScenes, RunRequest, StageScene, Step
+from .models import ACTION, PlanSeason, Propose, ReadSource, Review, RewriteScenes, RunRequest, StageScene, Step, is_audience
 
 
 def resolve_model_references(reply, packet):
@@ -47,6 +47,13 @@ def resolve_model_references(reply, packet):
         group[:] = [resolve(v, passages, allow_excerpt=True) for v in group]
     for item in knowledge:
         item.fact = resolve(item.fact, facts)
+    if isinstance(reply, Propose):
+        # A recorded on-screen reveal already supplies the correct location. Never guess one.
+        revealed = {item.fact for scene in scenes for item in scene.learns if is_audience(item.who)}
+        reply.season.opening_knowledge = [
+            item for item in reply.season.opening_knowledge
+            if not (is_audience(item.who) and item.fact in revealed)
+        ]
 
 
 def rejection_detail(exc):
@@ -99,7 +106,13 @@ def drive(harness, run_id, model):
         if run["status"] == "done":
             return run
         if run["status"] not in ("writing", "reviewing"):
-            raise Problem("The adaptation ended before a screenplay was approved.", 422)
+            last = run["trace"][-1]
+            if checks := last.get("checks"):
+                raise Problem(f"Draft {run['attempts']} failed validation. " + " ".join(checks), 422)
+            if last.get("reason"):
+                raise Problem(last["reason"], 409)
+            findings = [item["problem"] for item in last.get("findings", [])]
+            raise Problem("The editorial run reached its limit before approval. " + " ".join(findings), 422)
 
 
 def screenplay(season):

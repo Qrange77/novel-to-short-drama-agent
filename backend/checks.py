@@ -32,10 +32,13 @@ def inspect(season: Season, settings: Settings, passages, base=None, locks=()):
 
     for fact in season.facts:
         sources_exist(fact.id, fact.sources)
-    for item in season.opening_knowledge:
+    for index, item in enumerate(season.opening_knowledge):
+        entry = pair(item, "opening")
         if is_audience(item.who):
-            errors.append("The audience starts without prior knowledge.")
-        known.add(pair(item, "opening"))
+            errors.append(f"Remove Audience fact '{item.fact}' from opening_knowledge[{index}]. "
+                          "Use propose to put it in learns on the scene where viewers first see or hear it.")
+        else:
+            known.add(entry)
 
     for ep in season.episodes:
         if not settings.automatic_runtime and len(ep.scenes) > 12:
@@ -59,8 +62,11 @@ def inspect(season: Season, settings: Settings, passages, base=None, locks=()):
                         errors.append(f"Speaker {beat.speaker} in {scene.id} is undeclared.")
                     spoken.append(beat.text)
             # Keep the established fast-speech floor distinct from the rehearsal estimate.
-            if speech_floor(" ".join(spoken)) > scene.seconds + 1:
-                errors.append(f"Speech exceeds the time budget for {scene.id}.")
+            speech_seconds = speech_floor(" ".join(spoken))
+            if speech_seconds > scene.seconds + 1:
+                errors.append(f"Speech exceeds the time budget for {scene.id}. The lines need about "
+                              f"{speech_seconds:.1f}s and the scene has {scene.seconds}s. "
+                              "Adjust the scene duration or shorten the lines.")
             known.update(pair(item, scene.id) for item in scene.learns)
         state[str(ep.number)] = {who: sorted(fact for person, fact in known if person == who)
                                  for who in sorted(readers)}

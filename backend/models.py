@@ -70,7 +70,10 @@ class Season(Model):
     title: Name
     characters: list[Name] = Field(min_length=1, max_length=40)
     facts: list[Fact] = Field(min_length=1, max_length=150)
-    opening_knowledge: list[Knowledge]
+    opening_knowledge: list[Knowledge] = Field(description=(
+        "Facts named characters know before the first scene. Use [] if none. "
+        "Record Audience knowledge in learns on the scene that first shows or tells the viewer."
+    ))
     episodes: list[Episode] = Field(min_length=1, max_length=8)
 
 
