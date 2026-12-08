@@ -19,7 +19,7 @@ Turn a short story into an English screenplay for a continuous film or an episod
 | --- | --- | --- |
 | Structured output | Validates model replies as typed scene plans, drafts and review decisions. | [models.py](backend/models.py) |
 | Guardrails | Checks source references, episode duration and locked scenes before accepting changes. | [checks.py](backend/checks.py) |
-| RunContext / State | Loads the source, current draft and revision constraints for each turn. SQLite stores runs and approved versions. | [editorial.py](backend/editorial.py), [store.py](backend/store.py) |
+| RunContext / State | Loads the source, current draft and revision constraints for each turn. Each project retains its runs and approved versions. | [editorial.py](backend/editorial.py), [store.py](backend/store.py) |
 | Dynamic instructions | Changes the model’s instructions for an opening plan or a critic’s review. | [model_calls.py](backend/model_calls.py) |
 | Generator/Critic pattern | The writer submits scenes. The critic can return them for repair or approve the version. | [harness.py](backend/harness.py) |
 | Offline evaluation | Checks an exported script against annotated passages and the requested timing of a reveal. | [evaluate.py](backend/evaluate.py), [gold cases](data/examples/magi-gold.json) |
@@ -34,6 +34,8 @@ uv run uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 Open [the local app](http://127.0.0.1:8000/). For live writing and revision, enable Vertex AI in your Google Cloud project, run `gcloud auth application-default login`, and set `VERTEXAI_PROJECT` to your project ID before starting the server.
+
+Cloud Run uses a private Cloud Storage bucket for project history, approved screenplays and video prompts. Set `DRAMA_GCS_BUCKET` to the bucket name and grant the runtime service account Storage Object User on that bucket. Each project is saved as a compressed SQLite snapshot after a successful write. Local development uses the existing SQLite file by default.
 
 To replay the recorded adaptation, score it and run the Python tests:
 

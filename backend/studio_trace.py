@@ -44,9 +44,10 @@ def operation(agent, name, args):
         return
     store, run, parent = context
     key = new_id()
-    with store.session(write=True) as db:
+    def start(db):
         db.execute("INSERT INTO studio_events(id,run,parent,agent,name,started,args) VALUES(?,?,?,?,?,?,?)",
                    (key, run, parent, agent, name, now(), encode(preview(args))))
+    store.update(start, run=run)
     token = _current.set((store, run, key))
     status = "completed"
     try:
@@ -57,9 +58,10 @@ def operation(agent, name, args):
         raise
     finally:
         _current.reset(token)
-        with store.session(write=True) as db:
+        def finish(db):
             db.execute("UPDATE studio_events SET ended=?,status=?,result=? WHERE id=?",
                        (now(), status, encode(preview(output)), key))
+        store.update(finish, run=run)
 
 
 def events(db, run):
@@ -68,18 +70,20 @@ def events(db, run):
 
 
 def start_production(store, project, version, number, profile):
-    run = new_id()
-    with store.session(write=True) as db:
+    run = store.run_id(project)
+
+    def start(db):
         approved = store.version(db, project, version)
         if number < 1 or number > len(approved["season"]["episodes"]):
             raise Problem("Episode not found in this version.", 404)
         db.execute("INSERT INTO video_runs(id,project,version,episode,profile,started,host,pid) VALUES(?,?,?,?,?,?,?,?)",
                    (run, project, version, number, encode(profile.model_dump()), now(), socket.gethostname(), os.getpid()))
+    store.update(start, project=project)
     return run
 
 
 def video_state(store, run, *, include_result=False):
-    with store.session() as db:
+    with store.session(run=run) as db:
         row = db.execute("SELECT id,project,version,episode,profile,started,ended,status,error,host,pid FROM video_runs WHERE id=?", (run,)).fetchone()
         if row is None:
             raise Problem("Video prompt run not found.", 404)
@@ -108,6 +112,7 @@ def run_production(store, run, project, version, number, profile, model):
             pack = build_episode(store, project, version, number, profile, model)
     except Exception as exc:
         error = str(exc) if isinstance(exc, Problem) else type(exc).__name__
-    with store.session(write=True) as db:
+    def finish(db):
         db.execute("UPDATE video_runs SET status=?,ended=?,error=?,result=? WHERE id=?",
                    ("failed" if error else "done", now(), error, encode(pack) if pack else None, run))
+    store.update(finish, run=run)

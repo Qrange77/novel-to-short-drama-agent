@@ -13,7 +13,7 @@ from .models import (
     ReviewDialogue, RewriteScenes, Season, StageScene, Step, TraceProp,
 )
 from .review import check_citation, pacing_report, reveal_checks, trace_prop, verify_review
-from .store import Store, encode, new_id
+from .store import Store, encode
 
 
 WRITER = """Adapt the entire supplied work into an English episodic screenplay. Write all generated material in English.
@@ -159,7 +159,9 @@ class Harness:
         self.store = store
 
     def start(self, project, req, origin):
-        with self.store.session(write=True) as db:
+        run_id = self.store.run_id(project)
+
+        def transaction(db):
             p = self.store.project(db, project)
             if req.base_version != p["head"]:
                 raise Problem("A newer version exists. Start from the current version.", 409)
@@ -168,7 +170,7 @@ class Harness:
             missing = set(req.locked_scenes) - scenes_by_id(base).keys()
             if missing:
                 raise Problem(f"Unknown locked scenes: {sorted(missing)}.")
-            run = {"id": new_id(), "project": project, **req.model_dump(),
+            run = {"id": run_id, "project": project, **req.model_dump(),
                    "status": "writing", "origin": origin, "turn": 0, "attempts": 0,
                    "candidate": None, "feedback": [], "lookup": [], "trace": [], "version": None,
                    "runtime_estimate": parent.get("runtime_estimate"), "plan": None, "editorial_review": None, "tool_result": None, "editorial_calls": 0,
@@ -186,10 +188,11 @@ class Harness:
                        require_audit=True, plan=parent.get("season_plan"),
                        prop_traces=parent.get("prop_traces", {}))
             db.execute("INSERT INTO runs VALUES(?,?,?)", (run["id"], project, encode(run)))
-        return public_run(run)
+            return public_run(run)
+        return self.store.update(transaction, project=project)
 
     def packet(self, run_id):
-        with self.store.session() as db:
+        with self.store.session(run=run_id) as db:
             r = self.store.run(db, run_id)
             p = self.store.project(db, r["project"])
             base = self.store.version(db, p["id"], r["base_version"])["season"] if r["base_version"] else None
@@ -225,7 +228,7 @@ class Harness:
                 "tool_result": r.get("tool_result"), "editorial_review": report}
 
     def step(self, run_id, incoming: Step, via="chat"):
-        with self.store.session(write=True) as db:
+        def transaction(db):
             r = self.store.run(db, run_id)
             if incoming.turn != r["turn"] or r["status"] not in ("writing", "reviewing"):
                 raise Problem("This turn has already been processed or its state changed.", 409)
@@ -332,4 +335,5 @@ class Harness:
             r["trace"].append({"turn": r["turn"], "from": previous, "action": reply.action, "via": via,
                                "to": r["status"], "time": datetime.now(timezone.utc).isoformat(), **detail})
             db.execute("UPDATE runs SET state=? WHERE id=?", (encode(r), run_id))
-        return public_run(r)
+            return public_run(r)
+        return self.store.update(transaction, run=run_id)

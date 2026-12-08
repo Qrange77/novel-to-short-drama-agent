@@ -28,40 +28,43 @@ def default_db_path():
     return current
 
 
+SCHEMA = """
+    CREATE TABLE IF NOT EXISTS projects (
+        id TEXT PRIMARY KEY, book TEXT NOT NULL,
+        settings TEXT NOT NULL, head INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS runs (
+        id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id),
+        state TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS versions (
+        project TEXT NOT NULL REFERENCES projects(id), version INTEGER NOT NULL,
+        run TEXT NOT NULL UNIQUE REFERENCES runs(id), result TEXT NOT NULL,
+        PRIMARY KEY(project, version));
+    CREATE TABLE IF NOT EXISTS studio_events (
+        id TEXT PRIMARY KEY, run TEXT NOT NULL, parent TEXT, agent TEXT, name TEXT,
+        started TEXT, ended TEXT, status TEXT DEFAULT 'running', args TEXT, result TEXT DEFAULT '{}');
+    CREATE INDEX IF NOT EXISTS studio_events_run ON studio_events(run);
+    CREATE TABLE IF NOT EXISTS video_runs (
+        id TEXT PRIMARY KEY, project TEXT NOT NULL, version INTEGER NOT NULL, episode INTEGER NOT NULL,
+        profile TEXT, started TEXT, host TEXT, pid INTEGER, ended TEXT, error TEXT,
+        status TEXT DEFAULT 'running', result TEXT,
+        FOREIGN KEY(project, version) REFERENCES versions(project, version));
+    CREATE TABLE IF NOT EXISTS production_stages (
+        project TEXT NOT NULL, version INTEGER NOT NULL, stage TEXT NOT NULL,
+        owner TEXT, claimed_at REAL, result TEXT,
+        PRIMARY KEY(project, version, stage),
+        FOREIGN KEY(project, version) REFERENCES versions(project, version));
+"""
+
+
 class Store:
     def __init__(self, path=None):
         self.path = Path(path) if path is not None else default_db_path()
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.session() as db:
-            db.executescript("""
-                CREATE TABLE IF NOT EXISTS projects (
-                    id TEXT PRIMARY KEY, book TEXT NOT NULL,
-                    settings TEXT NOT NULL, head INTEGER NOT NULL DEFAULT 0);
-                CREATE TABLE IF NOT EXISTS runs (
-                    id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id),
-                    state TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS versions (
-                    project TEXT NOT NULL REFERENCES projects(id), version INTEGER NOT NULL,
-                    run TEXT NOT NULL UNIQUE REFERENCES runs(id), result TEXT NOT NULL,
-                    PRIMARY KEY(project, version));
-                CREATE TABLE IF NOT EXISTS studio_events (
-                    id TEXT PRIMARY KEY, run TEXT NOT NULL, parent TEXT, agent TEXT, name TEXT,
-                    started TEXT, ended TEXT, status TEXT DEFAULT 'running', args TEXT, result TEXT DEFAULT '{}');
-                CREATE INDEX IF NOT EXISTS studio_events_run ON studio_events(run);
-                CREATE TABLE IF NOT EXISTS video_runs (
-                    id TEXT PRIMARY KEY, project TEXT NOT NULL, version INTEGER NOT NULL, episode INTEGER NOT NULL,
-                    profile TEXT, started TEXT, host TEXT, pid INTEGER, ended TEXT, error TEXT,
-                    status TEXT DEFAULT 'running', result TEXT,
-                    FOREIGN KEY(project, version) REFERENCES versions(project, version));
-                CREATE TABLE IF NOT EXISTS production_stages (
-                    project TEXT NOT NULL, version INTEGER NOT NULL, stage TEXT NOT NULL,
-                    owner TEXT, claimed_at REAL, result TEXT,
-                    PRIMARY KEY(project, version, stage),
-                    FOREIGN KEY(project, version) REFERENCES versions(project, version));
-            """)
+            db.executescript(SCHEMA)
 
     @contextmanager
-    def session(self, write=False):
+    def session(self, write=False, *, project=None, run=None):
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         try:
@@ -74,6 +77,27 @@ class Store:
             raise
         finally:
             db.close()
+
+    def update(self, callback, *, project=None, run=None):
+        with self.session(write=True, project=project, run=run) as db:
+            return callback(db)
+
+    def run_id(self, project):
+        return new_id()
+
+    def history(self):
+        with self.session() as db:
+            return self.history_rows(db)
+
+    @staticmethod
+    def history_rows(db):
+        return [dict(r) for r in db.execute("""
+            SELECT r.id, r.project, json_extract(r.state,'$.started_at') AS started,
+                   json_extract(r.state,'$.status') AS status,
+                   coalesce(json_extract(v.result,'$.season.title'),json_extract(p.book,'$.filename')) AS title
+            FROM runs r JOIN projects p ON p.id=r.project LEFT JOIN versions v ON v.run=r.id
+            WHERE json_extract(r.state,'$.origin')='studio'
+            ORDER BY r.rowid DESC""")]
 
     @staticmethod
     def project(db, project):
@@ -99,9 +123,10 @@ class Store:
 
     def add(self, book, settings):
         project = new_id()
-        with self.session(write=True) as db:
+        def insert(db):
             db.execute("INSERT INTO projects(id,book,settings) VALUES (?,?,?)",
                        (project, encode(book), encode(settings.model_dump())))
+        self.update(insert, project=project)
         return project
 
     def production_stage(self, project, version, stage, build):
@@ -109,7 +134,7 @@ class Store:
         key = (project, version, stage)
         owner = new_id()
         where = "project=? AND version=? AND stage=?"
-        with self.session(write=True) as db:
+        def claim(db):
             row = db.execute("SELECT * FROM production_stages WHERE " + where, key).fetchone()
             if row and row["result"] is not None:
                 return json.loads(row["result"])
@@ -117,15 +142,28 @@ class Store:
             if row and now - row["claimed_at"] < 1800:
                 raise Problem("These prompts are being prepared. Retry after the active request finishes.", 409)
             db.execute("INSERT OR REPLACE INTO production_stages VALUES (?,?,?,?,?,NULL)", (*key, owner, now))
+        cached = self.update(claim, project=project)
+        if cached is not None:
+            return cached
         try:
             value = build()
-            with self.session(write=True) as db:
+            def finish(db):
                 changed = db.execute("UPDATE production_stages SET result=?,owner=NULL WHERE " + where +
                                      " AND owner=?", (encode(value), *key, owner))
                 if not changed.rowcount:
                     raise Problem("Another request recovered this stage. Retry to use its result.", 409)
+            self.update(finish, project=project)
             return value
         except Exception:
-            with self.session(write=True) as db:
-                db.execute("DELETE FROM production_stages WHERE " + where + " AND owner=?", (*key, owner))
+            self.update(lambda db: db.execute("DELETE FROM production_stages WHERE " + where + " AND owner=?",
+                                              (*key, owner)), project=project)
             raise
+
+
+def open_store(path=None):
+    bucket = os.getenv("DRAMA_GCS_BUCKET")
+    if bucket and path is None:
+        from google.cloud import storage
+        from .cloud_store import CloudStore
+        return CloudStore(storage.Client().bucket(bucket))
+    return Store(path)

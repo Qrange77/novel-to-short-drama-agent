@@ -137,7 +137,7 @@ def adapt_version(harness, book, settings, request=None, model=None):
     project = harness.store.add(book, settings)
     run = harness.start(project, request or RunRequest(base_version=0), "model_session")
     approved = drive(harness, run["id"], model)
-    with harness.store.session() as db:
+    with harness.store.session(project=project) as db:
         version = harness.store.version(db, project, approved["version"])
     return project, approved["version"], version["season"]
 

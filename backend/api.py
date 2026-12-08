@@ -16,26 +16,19 @@ from .demo import EXAMPLES, replay
 from .harness import Harness, public_run
 from .models import RunRequest, Settings, Step
 from .render import exports
-from .store import Store
+from .store import open_store
 from .production import Profile, build_episode, prompt_markdown
 
 
 def create_app(db_path=None, model=None):
     app = FastAPI(title=PROJECT_NAME, version="0.1", docs_url=None, redoc_url=None)
-    store = Store(db_path or None)
+    store = open_store(db_path)
     harness = Harness(store)
     app.mount("/studio-assets", StaticFiles(directory=Path(__file__).resolve().parents[1] / "frontend" / "assets"), name="studio-assets")
 
     @app.get("/studio/history")
     def history():
-        with store.session() as db:
-            return [dict(r) for r in db.execute("""
-                SELECT r.id, r.project, json_extract(r.state,'$.started_at') AS started,
-                       json_extract(r.state,'$.status') AS status,
-                       coalesce(json_extract(v.result,'$.season.title'),json_extract(p.book,'$.filename')) AS title
-                FROM runs r JOIN projects p ON p.id=r.project LEFT JOIN versions v ON v.run=r.id
-                WHERE json_extract(r.state,'$.origin')='studio'
-                ORDER BY r.rowid DESC""")]
+        return store.history()
 
     @app.exception_handler(Problem)
     async def on_problem(request, exc):
@@ -113,7 +106,7 @@ def create_app(db_path=None, model=None):
 
     @app.get("/projects/{project}/versions/{n}/video-runs")
     def video_history(project: str, n: int):
-        with store.session() as db:
+        with store.session(project=project) as db:
             return [dict(r) for r in db.execute("SELECT id,episode,status,started FROM video_runs WHERE project=? AND version=? ORDER BY rowid DESC", (project,n))]
 
     @app.get("/sample/video-prompts")
@@ -140,14 +133,14 @@ def create_app(db_path=None, model=None):
 
     @app.get("/projects/{project}")
     def project_info(project: str):
-        with store.session() as db:
+        with store.session(project=project) as db:
             p = store.project(db, project)
         return {"id": p["id"], "head": p["head"], "settings": p["settings"],
                 "source": p["book"]["filename"], "passage_count": len(p["book"]["passages"])}
 
     @app.get("/projects/{project}/passages/{ref}")
     def passage(project: str, ref: str):
-        with store.session() as db:
+        with store.session(project=project) as db:
             book = store.project(db, project)["book"]
         for item in book["passages"]:
             if item["id"] == ref:
@@ -164,7 +157,7 @@ def create_app(db_path=None, model=None):
 
     @app.get("/runs/{run_id}")
     def show_run(run_id: str):
-        with store.session() as db:
+        with store.session(run=run_id) as db:
             return public_run(store.run(db, run_id))
 
     @app.get("/runs/{run_id}/packet")
@@ -177,7 +170,7 @@ def create_app(db_path=None, model=None):
 
     @app.get("/projects/{project}/versions/{n}")
     def version(project: str, n: int):
-        with store.session() as db:
+        with store.session(project=project) as db:
             return store.version(db, project, n)
 
     @app.get("/projects/{project}/versions/{n}/screenplay", response_class=PlainTextResponse)
@@ -203,7 +196,7 @@ def create_app(db_path=None, model=None):
 
     @app.get("/projects/{project}/versions/{n}/export/{name}")
     def export(project: str, n: int, name: str):
-        with store.session() as db:
+        with store.session(project=project) as db:
             result = store.version(db, project, n)
             book = store.project(db, project)["book"]
         files = exports(result, book)

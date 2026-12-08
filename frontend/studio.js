@@ -299,7 +299,7 @@ async function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
   const project = params.get('project'), version = params.get('version');
   const video = params.get('video');
-  if (/^[a-f0-9]{32}$/.test(video)) {
+  if (/^[a-f0-9]{32}(?:-[a-f0-9]{32})?$/.test(video)) {
     busy(true,'Restoring production…');
     try {
       const state = await checked('/video-runs/'+video).then(r=>r.json());
@@ -314,7 +314,7 @@ async function restore() {
     return;
   }
   const run = params.get('run');
-  if (/^[a-f0-9]{32}$/.test(run)) {
+  if (/^[a-f0-9]{32}(?:-[a-f0-9]{32})?$/.test(run)) {
     busy(true, 'Opening agent activity…');
     try { await followRun(run); } catch (error) { busy(false, error.message); }
     return;

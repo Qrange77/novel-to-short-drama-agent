@@ -23,7 +23,7 @@ class RuntimePlan(Model):
 
 
 def estimate_runtime(harness, run_id, model):
-    with harness.store.session() as db:
+    with harness.store.session(run=run_id) as db:
         run = harness.store.run(db, run_id)
         project = harness.store.project(db, run["project"])
     if not project["settings"].get("automatic_runtime") or run.get("runtime_estimate"):
@@ -52,7 +52,8 @@ def estimate_runtime(harness, run_id, model):
         estimate = {"seconds": sum(s["seconds"] for s in sections), "sections": sections,
                     "words_per_minute": 150, "uncertainty": plan.uncertainty}
         output.update(seconds=estimate["seconds"], sections=len(sections), uncertainty=plan.uncertainty)
-        with harness.store.session(write=True) as db:
+        def save(db):
             state = harness.store.run(db, run_id)
             state["runtime_estimate"] = estimate
             db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run_id))
+        harness.store.update(save, run=run_id)

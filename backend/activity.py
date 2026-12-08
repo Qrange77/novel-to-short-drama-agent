@@ -18,12 +18,13 @@ def run_writer(harness, run_id, model):
     except Exception as exc:
         if not isinstance(exc, Problem):
             logging.getLogger(__name__).exception("Screenplay run failed: %s", run_id)
-        with harness.store.session(write=True) as db:
+        def fail(db):
             state = harness.store.run(db, run_id)
             if state["status"] != "done":
                 state.update(status="failed", finished_at=datetime.now(timezone.utc).isoformat(),
                              error=str(exc) if isinstance(exc, Problem) else "The screenplay run failed.")
                 db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run_id))
+        harness.store.update(fail, run=run_id)
 
 
 def retry_role(state):
@@ -33,7 +34,7 @@ def retry_role(state):
 
 
 def resume(store, run_id):
-    with store.session(write=True) as db:
+    def restart(db):
         state = store.run(db, run_id)
         role = retry_role(state)
         if not role or store.project(db, state["project"])["head"] != state["base_version"]:
@@ -49,6 +50,7 @@ def resume(store, run_id):
         state.pop("finished_at", None)
         state.pop("error", None)
         db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run_id))
+    store.update(restart, run=run_id)
 
 
 def describe(event):
@@ -84,7 +86,7 @@ def describe(event):
 
 
 def progress(store, run_id):
-    with store.session() as db:
+    with store.session(run=run_id) as db:
         state = store.run(db, run_id)
         worker = state.get("worker", {})
         if state["status"] in ("writing", "reviewing") and worker.get("host") == socket.gethostname():

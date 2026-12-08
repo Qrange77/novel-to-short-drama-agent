@@ -451,7 +451,7 @@ def checked_shots(plan, scene, assets, profile, speakers, episode, rules):
 
 
 def build_episode(store, project, version, number, profile, model=None):
-    with store.session() as db:
+    with store.session(project=project) as db:
         approved = store.version(db, project, version)
     season = approved["season"]
     episode = next((ep for ep in season["episodes"] if ep["number"] == number), None)

@@ -28,7 +28,7 @@ def replay(harness, with_revision=False, with_opening=False):
             n = run["version"]
             draft = {"action": "rewrite_scenes", "scenes": edit["replace_scenes"]}
             if edit["episode_fields"]:
-                with harness.store.session() as db:
+                with harness.store.session(project=project) as db:
                     season = harness.store.version(db, project, n)["season"]
                 replacements = {s["id"]: s for s in edit["replace_scenes"]}
                 for ep in season["episodes"]:
