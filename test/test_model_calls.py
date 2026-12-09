@@ -7,13 +7,13 @@ from backend import model_calls
 from backend.book import Problem
 
 
-def test_screenplay_prompt_keeps_addressable_evidence_and_the_full_retry_packet():
+def test_screenplay_prompt_preserves_full_context_and_indexes_verbatim_beats():
     passage = {"id": "P002", "page": 1, "text": "The clerk counts the coins twice."}
     beat = {"text": "One dollar.", "speaker": "Clerk", "kind": "dialogue"}
     scene = {"id": "E01-S01", "beats": [beat, beat]}
     notes = [{"beat": 2, "flags": ["Same speaker repeats the same line"], "repeat_of_beat": 1}]
     packet = {
-        "role": "reviewing", "instructions": "Review.", "source": [passage],
+        "role": "reviewing", "run_id": "test-run", "instructions": "Review.", "source": [passage],
         "requested_context": [passage], "candidate": {"episodes": [{"scenes": [scene]}]},
         "editorial_review": {"scenes": [{"scene": scene["id"], "dialogue_in_context": [beat],
                                         "continuity_beats": [], "dialogue_notes": notes}],
@@ -23,13 +23,10 @@ def test_screenplay_prompt_keeps_addressable_evidence_and_the_full_retry_packet(
     original = deepcopy(packet)
     payload = model_calls.screenplay_payload(packet)
     assert packet == original
-    assert payload["source"] == [passage] and payload["requested_passage_ids"] == ["P002"]
-    assert "requested_context" not in payload
-    assert payload["candidate"]["episodes"][0]["scenes"][0]["beats"] == [
-        {**beat, "beat": 1}, {**beat, "beat": 2}]
-    assert payload["editorial_review"] == {"scenes": [{"scene": scene["id"], "dialogue_notes": notes}],
-                                         "reveal_checks": [{"passed": False}]}
-    assert payload["correction"] == packet["correction"] and payload["locked_scenes"] == packet["locked_scenes"]
+    assert payload == {
+        **{k: v for k, v in original.items() if k != "instructions"},
+        "beat_index": [{"scene": scene["id"], "beat": i, "quote": beat["text"]} for i in (1, 2)],
+    }
 
 
 def test_reference_model_and_override_order(monkeypatch):

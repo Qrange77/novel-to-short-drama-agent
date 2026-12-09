@@ -16,35 +16,15 @@ DEFAULT_MODEL = "vertex_ai/gemini-3.5-flash-lite"
 
 def screenplay_payload(packet):
     """Build the model's view without changing the full packet used for validation and retries."""
-    payload = {k: v for k, v in packet.items() if k not in ("instructions", "run_id", "truncated_tokens")}
-    selected = payload.pop("requested_context", [])
-    if selected:
-        # read_source selects passages (including neighbors) already present in source.
-        payload["requested_passage_ids"] = [p["id"] for p in selected]
-
-    report = payload.get("editorial_review")
-    if report and payload.get("candidate"):
-        # Lines, neighboring cues and action text are all present in the candidate's beats.
-        # Keep computed flags, timing, directions, pacing, reveal checks and episode bridges.
-        payload["editorial_review"] = {
-            **report, "scenes": [
-                {k: v for k, v in scene.items() if k not in ("dialogue_in_context", "continuity_beats")}
-                for scene in report["scenes"]
-            ],
-        }
+    payload = {k: v for k, v in packet.items() if k not in ("instructions", "truncated_tokens")}
     if packet["role"] == "reviewing":
         if packet.get("review_repair"):
             full_review = [s for s in packet["schemas"] if s["properties"]["action"]["const"] == "review"]
             payload["schemas"] = [ReviewPatch.model_json_schema(), *full_review]
-        season = packet["candidate"]
-        episodes = []
-        for episode in season["episodes"]:
-            scenes = []
-            for scene in episode["scenes"]:
-                beats = [{**beat, "beat": i} for i, beat in enumerate(scene["beats"], 1)]
-                scenes.append({**scene, "beats": beats})
-            episodes.append({**episode, "scenes": scenes})
-        payload["candidate"] = {**season, "episodes": episodes}
+        payload["beat_index"] = [
+            {"scene": scene["id"], "beat": i, "quote": beat["text"]}
+            for episode in packet["candidate"]["episodes"] for scene in episode["scenes"]
+            for i, beat in enumerate(scene["beats"], 1)]
     return payload
 
 
@@ -81,10 +61,10 @@ class ChatModel:
             payload = {k: v for k, v in packet.items() if k != "instructions"}
         if packet.get("role") == "reviewing":
             instructions += (
-                '\nFor evidence use {"scene":scene.id,"beat":beat.beat,"quote":beat.text} from the candidate. '
+                '\nFor each finding copy an evidence object from beat_index in the same scene as finding.scene. '
                 'Copy the full text verbatim. Put same-scene evidence in each non-source findings[i].evidence, '
                 'even when audits already cite it. For continuity include '
-                'the earlier and conflicting beats. Use the same citation format for audits, story_turns and line_readings. '
+                'the earlier and conflicting beats. Use exact beat_index objects for audits, story_turns and line_readings. '
                 'When requesting revisions cite the specific issue and repair; when accepting '
                 'include all four audits and a spoken line reading if the draft has speech.'
                 ' Inspect each episode against its runtime; a long scene consisting only of a short '
@@ -113,8 +93,7 @@ class ChatModel:
             )
         messages = [
             {"role": "system", "content": instructions + " Return one JSON object."},
-            {"role": "user", "content": json.dumps(payload, ensure_ascii=False,
-                                                  separators=(",", ":") if screenplay else None)},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
         ]
         try:
             options = {}
