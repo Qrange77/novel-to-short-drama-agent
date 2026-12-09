@@ -281,7 +281,7 @@ def test_writer_recovers_long_proposal_and_validates_relocated_rules(tmp_path, m
             if len(formats) == 1:
                 content = content[:-1]
             else:
-                assert "schemas" not in packet and "retry_action" not in packet
+                assert packet["schemas"] == [Propose.model_json_schema()] and "retry_action" not in packet
                 assert len(content) > 10000
                 action["season"]["reveals"] = []
                 content = json.dumps(action)
@@ -292,8 +292,7 @@ def test_writer_recovers_long_proposal_and_validates_relocated_rules(tmp_path, m
     run_writer(harness, run["id"], ChatModel())
     state = progress(store, run["id"])
     assert state["status"] == "done" and state["version"] == 1
-    assert formats == [{"type": "json_object"},
-                       {"type": "json_schema", "json_schema": {"name": "propose", "schema": Propose.model_json_schema()}}]
+    assert formats == [{"type": "json_object"}] * 2
     assert any("Moved season.reveals" in op["result"].get("format_repair", "") for op in state["operations"])
 
     proposal = sample["actions"][2]
@@ -305,6 +304,11 @@ def test_writer_recovers_long_proposal_and_validates_relocated_rules(tmp_path, m
         parse_action(json.dumps(proposal))
     del proposal["reveals"]
     proposal["season"]["reveals"] = [{"episode": 0}]
+    with pytest.raises(ActionFormatError, match="reveals"):
+        parse_action(json.dumps(proposal))
+    proposal["season"]["reveals"] = [{**rule, "name": "x" * 81}]
+    draft, repair = parse_action(json.dumps(proposal), ignore_unrequested_reveals=True)
+    assert draft.reveals == [] and "unrequested" in repair
     with pytest.raises(ActionFormatError, match="reveals"):
         parse_action(json.dumps(proposal))
 

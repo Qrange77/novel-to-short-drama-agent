@@ -16,7 +16,7 @@ Choose a [one-page English story](examples/) to upload to the studio. The word c
 
 | Directory | Contents |
 | --- | --- |
-| [Magi demo](the-gift-of-the-magi/demo/) | The studio's **Open sample episode** button reads `magi-performance.json`. The demo replays the session and revision recordings against its [original source PDF](the-gift-of-the-magi/demo/the-gift-of-the-magi.pdf). |
+| [Magi demo](the-gift-of-the-magi/demo/) | The studio's **Open sample episode** button reads `magi-performance.json`. The demo replays the session and revision recordings against its [original source PDF](the-gift-of-the-magi/the-gift-of-the-magi.pdf). |
 | [Magi outputs](the-gift-of-the-magi/outputs/) | Reviewed three-episode screenplay, season JSON, outline, storyboard, voice notes and first-episode video prompts. |
 | [Magi evaluation](the-gift-of-the-magi/evaluation/) | Annotated source facts and reference outputs for the screenplay and production tests. |
 | [Ferry outputs](the-last-ferry/outputs/) | Screenplay for the ticket-continuity example. |

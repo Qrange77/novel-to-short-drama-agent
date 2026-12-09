@@ -117,6 +117,8 @@ def describe(event):
         label = "Approved screenplay" if event.get("decision") == "accept" else "Requested revisions"
         details = [f"{f['scene']} · {f['problem']} Suggested change: {f['repair']}" for f in event.get("findings", [])]
         details.extend(event.get("audit_summaries", []))
+        if timing := event.get("runtime_revision"):
+            details.insert(0, f"Requested {timing['direction']}: {timing['base_seconds']}s → {timing['candidate_seconds']}s.")
     elif action == "read_source":
         label, details = "Read source passages", event.get("passages", [])
     elif action == "trace_prop":
@@ -129,6 +131,7 @@ def describe(event):
         if "after_episode" in args:
             details.append(f"After episode {args['after_episode']}")
     return {"turn": event["turn"], "role": event["from"], "time": event["time"], "label": label,
+            **({"decision": event["decision"]} if action == "review" else {}),
             "details": [d for d in details if d]}
 
 
@@ -140,13 +143,20 @@ def progress(store, run_id):
         if may_resume:
             may_resume = store.project(db, state["project"])["head"] == state["base_version"]
         actual = None
+        source = state.get("source_info")
+        started = state.get("started_at")
+        if state["origin"] == "reference_replay" and not source:
+            project = store.project(db, state["project"])
+            source = {"filename": project["book"]["filename"], "passages": len(project["book"]["passages"]),
+                      "episodes": project["settings"]["episodes"]}
+            started = state["trace"][0]["time"] if state["trace"] else None
         if state["status"] == "done" and state.get("runtime_estimate"):
             season = store.version(db, state["project"], state["version"])["season"]
             actual = sum(s["seconds"] for e in season["episodes"] for s in e["scenes"])
         # The document metadata was captured once when this upload was parsed.
         return {"id": run_id, "project": state["project"], "status": state["status"],
-                "version": state["version"], "source": state.get("source_info"), "can_retry": bool(may_resume),
+                "version": state["version"], "source": source, "origin": state["origin"], "can_retry": bool(may_resume),
                 "stalled_since": stale, "continued_as": state.get("continued_as"),
-                "started_at": state.get("started_at"), "finished_at": state.get("finished_at"), "error": state.get("error"),
+                "started_at": started, "finished_at": state.get("finished_at"), "error": state.get("error"),
                 "operations": events(db, run_id), "runtime_estimate": state.get("runtime_estimate"), "actual_seconds": actual,
                 "events": [describe(event) for event in state["trace"]]}

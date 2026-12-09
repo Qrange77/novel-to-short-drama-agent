@@ -7,7 +7,7 @@ const node = (tag, text) => {
 let current, output;
 
 function busy(active, message) {
-  for (const id of ['submit', 'settings', 'sample', 'revise']) el(id).disabled = active;
+  for (const id of ['submit', 'settings', 'sample', 'review-demo', 'revise']) el(id).disabled = active;
   el('status').textContent = message;
 }
 
@@ -125,9 +125,18 @@ function drawActivity(run) {
   if (window.StudioFlow) showRuntime(run.runtime_estimate, run.actual_seconds);
   const panel = el('activity');
   const log = el('activity-log');
+  const decisions = run.events.filter(step => step.role === 'reviewing' &&
+    (step.decision || ['Approved screenplay', 'Requested revisions'].includes(step.label)))
+    .map(step => step.decision === 'accept' || step.label === 'Approved screenplay' ? 'Approved' : 'Requested revision');
+  const summary = el('review-decisions');
+  const prefix = run.origin === 'reference_replay' ? 'Recorded Critic decisions' : 'Critic decisions';
+  const decisionText = decisions.length ? prefix + ' · ' + decisions.join(' → ')
+    : (run.status === 'reviewing' ? 'Critic is reviewing the draft.' : 'No Critic decision yet.');
+  if (summary.textContent !== decisionText) summary.textContent = decisionText;
   if (panel.dataset.run !== run.id) {
     panel.dataset.run = run.id;
     log.replaceChildren();
+    if (run.origin === 'reference_replay') log.parentElement.open = true;
   }
   panel.hidden = false;
   if (run.source) el('activity-source').textContent =
@@ -253,6 +262,15 @@ el('form').onsubmit = async event => {
   }
 };
 el('sample').onclick = openSample;
+el('review-demo').onclick = async () => {
+  busy(true, 'Replaying the recorded editorial decisions…');
+  try {
+    const run = await checked('/demo', {method: 'POST'}).then(response => response.json());
+    await followRun(run.id);
+  } catch (error) {
+    busy(false, error.message);
+  }
+};
 el('revision').onsubmit = async event => {
   event.preventDefault();
   const instruction = el('revision-note').value.trim();

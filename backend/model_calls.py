@@ -1,5 +1,6 @@
 """Shared Vertex AI configuration for editorial and production roles."""
 import json
+import logging
 import os
 import random
 import time
@@ -9,6 +10,7 @@ from google.auth.exceptions import DefaultCredentialsError
 
 from .book import Problem
 from .review_repair import ReviewPatch
+from .vertex_errors import VertexBadRequest
 
 
 DEFAULT_MODEL = "vertex_ai/gemini-3.5-flash-lite"
@@ -59,6 +61,17 @@ class ChatModel:
         screenplay = packet.get("role") in ("writing", "reviewing")
         if screenplay:
             payload = screenplay_payload(packet)
+            if packet.get("base_script"):
+                instructions += (
+                    "\nCompare the requested edit against the published base_script. In a review, explain in the "
+                    "request audit what actually changed on screen. Request a specific repair when the edit is unmet."
+                )
+            if packet.get("runtime_revision"):
+                instructions += (
+                    "\nThe user wants a change in total film runtime. Use runtime_revision.base_seconds as the baseline. "
+                    "Adjust playable material as well as the scene seconds. For review, if runtime_revision.passed is "
+                    "false, return revise with a request finding citing a scene and beat to change."
+                )
         else:
             payload = {k: v for k, v in packet.items() if k != "instructions"}
         if packet.get("role") == "reviewing":
@@ -95,13 +108,23 @@ class ChatModel:
                 'Cite 1 to 30 supporting passage IDs per episode. Return the populated object, without a tool-call wrapper.'
             )
         if packet.get("role") == "writing":
-            instructions += '\nFor propose, place reveals beside season at the top level. Omit reveals if there are no reveal rules.'
+            if packet.get("runtime_revision"):
+                instructions += "\nThis edit changes only runtime. Omit the reveals field. Existing reveal rules still apply to the beats."
+            elif not (packet.get("user_request", "").strip() or packet.get("reveals")):
+                instructions += "\nOmit reveals entirely. No reveal timing was requested. Dramatize story discoveries in the scene beats."
+            else:
+                instructions += "\nPut requested reveals beside season at the top level. Keep names and individual matching phrases within 80 characters."
             if writer_action and self.model.startswith("vertex_ai/gemini-"):
                 schema = next((s for s in payload.get("schemas", [])
                                if s["properties"]["action"]["const"] == writer_action), None)
                 if schema is not None:
-                    response_format = {"type": "json_schema", "json_schema": {"name": writer_action, "schema": schema}}
-                    payload.pop("schemas")
+                    if writer_action == "plan_season":
+                        response_format = {"type": "json_schema", "json_schema": {"name": writer_action, "schema": schema}}
+                        payload.pop("schemas")
+                    else:
+                        # Vertex can reject the nested draft schema before generation. Use it
+                        # as the prompt contract and validate the JSON locally, as on turn one.
+                        payload["schemas"] = [schema]
                     instructions += f" Return the {writer_action} action using the supplied response schema."
         messages = [
             {"role": "system", "content": instructions + " Return one JSON object."},
@@ -122,6 +145,10 @@ class ChatModel:
             content = choice.message.content
         except Problem:
             raise
+        except litellm.BadRequestError as exc:
+            problem = VertexBadRequest(exc, self.model, packet.get("role"), response_format)
+            logging.getLogger(__name__).warning("Vertex AI request rejected: %s", json.dumps(problem.diagnostic, ensure_ascii=False))
+            raise problem from exc
         except (DefaultCredentialsError, litellm.AuthenticationError, litellm.PermissionDeniedError) as exc:
             raise Problem("Check Google Cloud application-default credentials and Vertex AI permissions.", 503) from exc
         except (litellm.APIConnectionError, litellm.Timeout) as exc:

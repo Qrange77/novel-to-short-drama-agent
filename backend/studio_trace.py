@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 
 from .book import Problem
 from .store import encode, new_id
+from .vertex_errors import VertexBadRequest
 
 _current = ContextVar("studio_trace", default=None)
 
@@ -59,17 +60,23 @@ def operation(agent, name, args):
     store.update(start, run=run)
     token = _current.set((store, run, key))
     status = "completed"
+    provider_error = None
     try:
         yield output
     except Exception as exc:
         status = "failed"
         output["error"] = str(exc) if isinstance(exc, (Problem, ValueError)) else type(exc).__name__
+        if isinstance(exc, VertexBadRequest):
+            provider_error = exc.diagnostic
         raise
     finally:
         _current.reset(token)
         def finish(db):
+            result = preview(output)
+            if provider_error is not None:
+                result["vertex_error"] = provider_error
             db.execute("UPDATE studio_events SET ended=?,status=?,result=? WHERE id=? AND ended IS NULL",
-                       (now(), status, encode(preview(output)), key))
+                       (now(), status, encode(result), key))
         store.update(finish, run=run)
 
 

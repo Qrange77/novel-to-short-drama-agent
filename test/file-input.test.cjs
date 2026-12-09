@@ -64,6 +64,7 @@ test('live snapshots append each action once and preserve expanded review detail
   await context.followRun(run.id, {...run, status: 'done', version: 1, events: [step,
     {...step, label: 'Approved screenplay', details: []}]});
   assert.equal(list.children.length, 2);
+  assert.equal(fields.get('review-decisions').textContent, 'Critic decisions · Requested revision → Approved');
   assert.equal(list.children[0].children[0].open, true);
   assert.match(fields.get('activity-source').textContent, /book.pdf · 51/);
   assert.equal(fields.get('script').textContent, 'Title\nEPISODE 1');

@@ -21,15 +21,28 @@ Then pass it on to `Shot Critic` to review and judge whether the shots are conne
 
 ## Evaluation
 
-由于我没找到golden reference，
+Since I couldn't find a golden reference, I had to choose two evaluation methods: deterministic checks and rubric based LLM-as-a-review.
+The deterministic checks section takes "The Gift of the Magi" as an example. The program scans the actions and lines of characters in the script, uses regularization to find the first matching scene, and finally checks whether the scene is correctly referenced in the original text.
+The LLM-as-a-budget section involves reading the original novel and generating scripts, and evaluating compliance based on dimensions such as Source fidelity, Continuity, and Dramatization.
 
 ## Token cost
 
-具体token cost和输入的短篇小说文本长度以及故事情节丰富度有很大的关系。
-假设一个小说文本总共3000 tokens，
+The specific token cost is closely related to the length of the input short story text and the richness of the story plot.
+Assuming a novel text has a total of 3k tokens, and the entire plot is limited to three episodes with 30 storyboards per episode, including one local rewrite and review, the Screenplay Generator uses approximately 120k tokens in eight rounds of interaction.
+The input accounts for a large part because the writer section needs to include the text input of each storyboard script, while the critic section not only needs to include the entire script, but also the original text for comparison.
 
 ## Metrics
 
-## Risks
+I mainly pay attention to 3 directions:
+First, the completion rate of scripts and storyboards, whether there are approved scripts, and whether there are complete video prompts with user-defined parameters.
+Also generation latency, recording the time from users submitting the original novel text to receiving the script and storyboards separately.
+Another thing worth adding is the First review revision rate, which may be the main reason for time consumption. Tracking it not only allows us to know the time consumption ratio, but also checks and improves the ability of the previous writer section.
 
+## Risk
 
+At first, I was worried about the abilities of the writer and critic: because video models cannot understand the expression of emotions, they can only display facial expressions and body movements. I am not sure if the writer can effectively transform these emotions into their manifestation; I'm also not sure if critic can recognize the discontinuity between shots.
+
+In fact, both of these effects are better than I expected.
+In "The Gift of Magi", in the video I generated, Magi's behaviors such as counting money and looking in the mirror effectively showcase her struggles, reluctance, and helplessness. The writer even added a scene of holding a coin and crying to increase her emotions. In 'The Last Ferry', I intentionally set contradictory shots, but Critic also effectively identified the lack of coherence in the shots and corrected it with my own ideas, making it reasonable and continuous.
+
+Of course, the current agents have not been able to upload scripts to streaming platforms, which is also due to my incomplete video generation workflow.

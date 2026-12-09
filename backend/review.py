@@ -5,6 +5,33 @@ from .book import Problem
 from .review_repair import MissingReviewEvidence
 
 
+def runtime_only_direction(instruction):
+    request = instruction.strip().casefold().rstrip(".!。！").strip()
+    match = re.fullmatch(
+        r"(?:please\s+)?(?:make (?:it|the film|the screenplay|the script) )?"
+        r"(?:a (?:bit|little(?: bit)?) )?(shorter|longer)", request)
+    if match:
+        return match[1]
+    if request in ("短一点", "再短一点", "把剧本缩短一点", "长一点", "再长一点", "把剧本加长一点"):
+        return "shorter" if "短" in request else "longer"
+    return None
+
+
+def runtime_revision(instruction, base, candidate, automatic_runtime):
+    """Measure an explicit whole-film length edit against the published parent."""
+    direction = runtime_only_direction(instruction)
+    if not base or not automatic_runtime or not direction:
+        return None
+
+    def seconds(season):
+        return sum(s["seconds"] for ep in season["episodes"] for s in ep["scenes"])
+
+    before = seconds(base)
+    after = seconds(candidate) if candidate else None
+    return {"direction": direction, "base_seconds": before, "candidate_seconds": after,
+            "passed": None if after is None else (after < before if direction == "shorter" else after > before)}
+
+
 def check_citation(ref, scenes):
     beats = scenes.get(ref.scene, {}).get("beats", [])
     if ref.beat > len(beats) or ref.quote.strip() != beats[ref.beat - 1]["text"]:

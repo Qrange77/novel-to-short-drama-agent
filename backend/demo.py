@@ -8,7 +8,7 @@ from .models import RunRequest, Settings, Step
 DATA = Path(__file__).resolve().parents[1] / "data"
 EXAMPLES = DATA / "examples"
 MAGI = DATA / "the-gift-of-the-magi"
-MAGI_SOURCE = MAGI / "demo" / "the-gift-of-the-magi.pdf"
+MAGI_SOURCE = MAGI / "the-gift-of-the-magi.pdf"
 
 
 def replay(harness, with_revision=False, with_opening=False):

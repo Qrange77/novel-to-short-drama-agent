@@ -29,7 +29,7 @@ Run the rubric judge on any exported season and its original PDF or TXT. The jud
 
 ```sh
 uv run python -m novel_to_drama eval data/the-gift-of-the-magi/outputs/season.json --judge \
-  --source data/examples/the-gift-of-the-magi.pdf \
+  --source data/the-gift-of-the-magi/the-gift-of-the-magi.pdf \
   --note "First show the hair-sale proceeds in episode two when Della pays for the chain."
 ```
 

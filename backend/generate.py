@@ -79,7 +79,7 @@ class ActionFormatError(Problem):
         self.action = action
 
 
-def parse_action(content, pending_review=None, candidate=None):
+def parse_action(content, pending_review=None, candidate=None, *, ignore_unrequested_reveals=False):
     fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n\s*```\s*", content, re.DOTALL | re.IGNORECASE)
     raw = fenced.group(1) if fenced else content
     repairs = set()
@@ -113,6 +113,12 @@ def parse_action(content, pending_review=None, candidate=None):
     except RecursionError as exc:
         raise ActionFormatError("JSON exceeds the supported nesting depth.") from exc
     action = data.get("action") if isinstance(data, dict) else None
+    if ignore_unrequested_reveals and action in ("propose", "rewrite_scenes"):
+        # submit_draft already discards model-invented timing rules on these runs.
+        for obj in (data, data.get("season") if action == "propose" else None):
+            if isinstance(obj, dict) and "reveals" in obj:
+                obj.pop("reveals")
+                repairs.add("Omitted unrequested reveal timing rules.")
     if action == "propose" and isinstance(data.get("season"), dict) and "reveals" in data["season"]:
         if "reveals" in data:
             raise ActionFormatError("Supply reveals exactly once at the top level, beside season.", action)
@@ -144,7 +150,10 @@ def drive(harness, run_id, model):
                                                    "correction": packet.get("correction")}) as output:
                     content = model(packet)
                     output["reply_preview"] = content[:320]
-                    reply, repaired = parse_action(content, pending_review, packet.get("candidate"))
+                    reply, repaired = parse_action(content, pending_review, packet.get("candidate"),
+                                                   ignore_unrequested_reveals=packet["role"] == "writing"
+                                                   and (bool(packet.get("runtime_revision"))
+                                                        or (not packet["user_request"].strip() and not packet["reveals"])))
                     if repaired:
                         output["format_repair"] = repaired
                     resolve_model_references(reply, packet)

@@ -86,3 +86,52 @@ def test_output_limit_retries_with_headroom(monkeypatch):
     packet["truncated_tokens"] = truncated.value.tokens
     assert model_calls.ChatModel()(packet) == "{}"
     assert options[-1]["max_tokens"] == 8192
+
+
+@pytest.mark.parametrize("source", ["http", "body", "wrapped"])
+def test_vertex_schema_error_survives_in_run_activity(tmp_path, monkeypatch, caplog, source):
+    import json
+    import httpx
+    from fastapi.testclient import TestClient
+    from backend.api import create_app
+
+    path = "generation_config.response_json_schema.properties.episodes.items"
+    details = {"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                         "message": "Schema rejected. " + "Additional context. " * 25,
+                         "details": [{"@type": "type.googleapis.com/google.rpc.BadRequest",
+                                      "fieldViolations": [{"field": path, "description": "Unsupported keyword."}]},
+                                     {"reason": "INVALID_SCHEMA", "metadata": {"secret": "private-value"}}]}}
+    def reject(**kwargs):
+        response = httpx.Response(400, request=httpx.Request("POST", "https://example.test"),
+                                  json=details) if source == "http" else None
+        if source == "wrapped":
+            try:
+                raise ValueError("provider error")
+            except ValueError as original:
+                original.message = json.dumps(details)
+                raise litellm.BadRequestError("Rejected", "test", "vertex_ai") from original
+        raise litellm.BadRequestError("Rejected", "test", "vertex_ai", response=response,
+                                      body=details["error"] if source == "body" else None)
+    monkeypatch.setattr(litellm, "completion", reject)
+    monkeypatch.setenv("DRAMA_MODEL", model_calls.DEFAULT_MODEL)
+    with TestClient(create_app(tmp_path / "studio.sqlite")) as client:
+        run = client.post("/screenplay", content="Mira shows the torn ferry ticket to the clerk at the gate.",
+                          headers={"Content-Type": "text/plain", "Accept": "application/vnd.drama.run+json"}).json()
+        state = client.get(f"/runs/{run['id']}/activity").json()
+    assert state["status"] == "failed" and path in state["error"]
+    info = state["operations"][-1]["result"]["vertex_error"]
+    assert info["field_violations"] == [{"field": path, "description": "Unsupported keyword."}]
+    assert info["status"] == "INVALID_ARGUMENT" and info["http_status"] == 400
+    assert info["message"] == details["error"]["message"].strip()
+    assert info["role"] == "writing" and info["schema"] == "plan_season"
+    assert info["reason"] == "INVALID_SCHEMA" and path in caplog.text
+    assert "private-value" not in str(info) + caplog.text
+
+
+def test_vertex_bad_request_without_structured_response():
+    from backend.vertex_errors import VertexBadRequest
+    exc = litellm.BadRequestError("Invalid parameter. access_token=secret\nRequest headers: hidden",
+                                  "test", "vertex_ai")
+    problem = VertexBadRequest(exc, "test", "writing", {"type": "json_object"})
+    assert "Invalid parameter" in str(problem)
+    assert "secret" not in str(problem) and "hidden" not in str(problem.diagnostic)

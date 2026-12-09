@@ -145,3 +145,63 @@ def test_auto_film_coin_action_and_complete_spoken_line():
     assert contact["beat"] == 1 and 0 < contact["sound_start"] < contact["seconds"]
     assert [w["speech"] for w in windows if w["speech"]] == [line]
     assert abs(sum(w["seconds"] for w in windows) - 25) < .001
+
+
+@pytest.mark.parametrize(("request_text", "revised_seconds"), [("shorter", 32), ("longer", 54), ("a little bit longer", 58)])
+def test_user_revision_checks_parent_duration_and_goes_back_through_critic(tmp_path, request_text, revised_seconds):
+    line = "Mira slides both ticket halves under the glass."
+    cite = {"scene": "E01-S01", "beat": 1, "quote": line}
+    approval = {"action": "review", "decision": "accept", "findings": [], "rationale": "The stamp is visible.",
+                "story_turns": [{"section": 1, "change": "Mira presents the ticket.", "evidence": [cite]}],
+                "audits": [{"category": c, "assessment": "Checked the handoff.", "evidence": [cite]}
+                           for c in ("request", "continuity", "dialogue", "pacing")]}
+
+    def respond(packet):
+        if packet["role"] == "estimate_runtime":
+            return json.dumps({"sections": [{"event": "Present the ticket", "sources": ["P001"], "spoken_words": 0,
+                               "action_seconds": 46, "pause_seconds": 0, "timing_basis": "The handoff."}],
+                               "uncertainty": "Depends on the pause."})
+        check = packet.get("runtime_revision")
+        if packet["role"] == "reviewing":
+            assert packet["reveals"] == []
+            if check and check["passed"] is False and packet.get("correction"):
+                assert "46s" in packet["correction"]
+                return json.dumps({"action": "review", "decision": "revise", "rationale": "Runtime is unchanged.",
+                                   "findings": [{"category": "request", "scene": cite["scene"], "evidence": [cite],
+                                                 "problem": "The scene still runs 46 seconds.",
+                                                 "repair": "Adjust the handoff and its duration."}]})
+            return json.dumps(approval)
+        if check:
+            assert check["base_seconds"] == 46
+            scene = packet["base_script"]["episodes"][0]["scenes"][0]
+            if packet["feedback"]:
+                assert "46 seconds" in packet["feedback"][0]["problem"]
+                scene["seconds"] = revised_seconds
+            return json.dumps({"action": "rewrite_scenes", "scenes": [scene],
+                               "reveals": [{"name": "Fourth Quarter", "episode": 1, "forms": ["An invented rule."]}]})
+        scene = {"id": cite["scene"], "setting": "EXT. QUAY", "seconds": 46, "sources": ["P001"], "requires": [],
+                 "learns": [], "takeaway": "She presents the halves.", "beats": [{"kind": "action", "speaker": "", "text": line}]}
+        return json.dumps({"action": "propose", "season": {"title": "Ticket", "characters": ["Mira"],
+                           "facts": [{"id": "ticket", "meaning": line, "sources": ["P001"]}], "opening_knowledge": [],
+                           "episodes": [{"number": 1, "title": "Stamp", "conflict": "Can she board?",
+                                         "ending": "The clerk sees the stamp.", "scenes": [scene]}]}})
+
+    with TestClient(create_app(tmp_path / "db", respond)) as client:
+        first = client.post("/screenplay?format=film", content=line, headers={**LIVE, "Content-Type": "text/plain"}).json()
+        response = client.post(f"/projects/{first['project']}/runs", headers=LIVE,
+                               json={"base_version": 1, "instruction": request_text})
+        assert response.status_code == 202
+        state = client.get(f"/runs/{response.json()['id']}/activity").json()
+        assert state["status"] == "done" and state["version"] == 2, state["error"]
+        assert state["actual_seconds"] == revised_seconds
+        assert [e.get("decision") for e in state["events"]] == [None, "revise", None, "accept"]
+        assert [e["role"] for e in state["events"]] == ["writing", "reviewing", "writing", "reviewing"]
+
+
+def test_replayed_critic_revision_can_open_in_studio(tmp_path):
+    with TestClient(create_app(tmp_path / "db", lambda _: pytest.fail("Replay called the model"))) as client:
+        run = client.post("/demo").json()
+        state = client.get(f"/runs/{run['id']}/activity").json()
+        assert state["source"]["episodes"] == 3 and state["started_at"]
+        assert state["origin"] == "reference_replay"
+        assert [e["decision"] for e in state["events"] if "decision" in e] == ["revise", "accept"]

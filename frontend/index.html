@@ -28,11 +28,12 @@
 <label id="episode-field" hidden>Episodes<input id="episode-count" type="number" min="1" max="8" value="3"></label>
 <label id="seconds-field" hidden>Seconds per episode<input id="episode-seconds" type="number" min="20" max="180" value="60"></label></div>
 <div class="actions"><button id="submit">Generate screenplay</button>
-<button type="button" id="sample" class="secondary">Open sample episode</button></div></form>
+<button type="button" id="sample" class="secondary">Open sample episode</button>
+<button type="button" id="review-demo" class="secondary">Replay a Critic revision</button></div></form>
 <p role="status" id="status"></p>
 <section id="activity" aria-labelledby="activity-title" hidden>
 <h2 id="activity-title">Agent activity</h2><p id="activity-source"></p><span id="activity-elapsed" class="step-time"></span>
-<div id="writing-flow"></div><details class="activity-record"><summary>Editorial decisions</summary><ol id="activity-log"></ol></details><div id="runtime-estimate"></div><p role="status" id="activity-now"></p>
+<p id="review-decisions" aria-live="polite"></p><div id="writing-flow"></div><details class="activity-record"><summary>Editorial decisions</summary><ol id="activity-log"></ol></details><div id="runtime-estimate"></div><p role="status" id="activity-now"></p>
 <button type="button" id="retry" hidden>Resume from last step</button></section>
 <section id="result" hidden><details><summary>Approved screenplay</summary><pre id="script"></pre></details>
 <details><summary>Request a revision</summary>

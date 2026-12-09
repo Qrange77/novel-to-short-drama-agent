@@ -12,7 +12,7 @@ from .models import (
     CheckEpisodeBridge, EstimateSceneTime, PlanSeason, Propose, ReadSource, Review,
     ReviewDialogue, RewriteScenes, Season, StageScene, Step, TraceProp,
 )
-from .review import check_citation, pacing_report, reveal_checks, trace_prop, verify_review
+from .review import check_citation, pacing_report, reveal_checks, runtime_only_direction, runtime_revision, trace_prop, verify_review
 from .review_repair import MissingReviewEvidence
 from .store import Store, encode
 from .studio_trace import finish_approved_review
@@ -111,7 +111,10 @@ def submit_draft(run, season, ctx, base, proposed_rules):
     problems, _ = inspect(season, ctx.settings, set(ctx.passages), base, run["locked_scenes"])
     report = prepare_review(season, ctx.staging) if not problems else None
     rules = {rule["name"]: rule for rule in run.get("reveals", [])}
-    if not run["instruction"].strip():
+    if runtime_only_direction(run["instruction"]):
+        # A duration-only edit inherits the server's rules, including explicit API overrides.
+        proposed_rules = []
+    elif not run["instruction"].strip():
         # The writer compiles user-requested reveal timing. It cannot add its own deadlines.
         proposed_rules = [rule for rule in proposed_rules if rule.name in rules]
     for rule in proposed_rules:
@@ -205,6 +208,7 @@ class Harness:
         report = r.get("editorial_review")
         if mode == "reviewing" and report is None:
             report = prepare_review(Season.model_validate(r["candidate"]), r.get("staging"))
+        timing_edit = runtime_revision(r["instruction"], base, r["candidate"], p["settings"].get("automatic_runtime"))
         # Send one unambiguous schema for each permitted action, usable in a chat or CLI.
         return {"run_id": run_id, "turn": r["turn"], "role": mode,
                 "instructions": (WRITER if mode == "writing" else READER) + CRAFT +
@@ -224,6 +228,7 @@ class Harness:
                 "runtime_estimate": r.get("runtime_estimate"), "source": p["book"]["passages"],
                 "pending_prop_rechecks": r.get("pending_props", []), "prop_traces": r.get("prop_traces", {}),
                 "user_request": r["instruction"], "reveals": r.get("reveals", []), "locked_scenes": r["locked_scenes"],
+                **({"runtime_revision": timing_edit} if timing_edit else {}),
                 "base_script": base, "candidate": r["candidate"], "feedback": r["feedback"],
                 "last_critic_review": r.get("last_critic_review"),
                 "requested_context": r["lookup"], "season_plan": r.get("plan"),
@@ -269,6 +274,11 @@ class Harness:
                 detail.update(prop=reply.prop, conflicts=result["conflicts"])
             elif isinstance(reply, Review):
                 scenes = scenes_by_id(r["candidate"])
+                timing_edit = runtime_revision(r["instruction"], base, r["candidate"], ctx.settings.automatic_runtime)
+                if reply.decision == "accept" and timing_edit and not timing_edit["passed"]:
+                    raise Problem(f"The user requested a {timing_edit['direction']} film. The approved parent was "
+                                  f"{timing_edit['base_seconds']}s and this draft is {timing_edit['candidate_seconds']}s. "
+                                  "Return revise with a scene-specific request finding and cited beat for the writer.")
                 verify_review(reply, scenes, r.get("require_audit", False))
                 if reply.decision == "accept":
                     if ctx.settings.automatic_runtime and r.get("runtime_estimate"):
@@ -302,6 +312,8 @@ class Harness:
                 r["tool_result"] = None
                 r["lookup"] = []
                 detail = {"decision": reply.decision, "rationale": reply.rationale, "findings": r["feedback"]}
+                if timing_edit:
+                    detail["runtime_revision"] = timing_edit
                 detail["audit_summaries"] = [f"{a.category.title()}: {a.assessment}" for a in reply.audits]
                 if reply.decision == "revise":
                     r["status"] = "writing"
