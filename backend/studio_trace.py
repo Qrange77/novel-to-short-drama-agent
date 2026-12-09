@@ -34,6 +34,15 @@ def record(store, run):
         _current.reset(token)
 
 
+def finish_approved_review(db, run, event):
+    """Publish the active Critic operation in the screenplay approval transaction."""
+    context = _current.get()
+    if context is not None and context[1] == run:
+        db.execute("""UPDATE studio_events SET ended=?, status='completed', result=?
+                      WHERE run=? AND id=? AND agent='Critic' AND name='review' AND ended IS NULL""",
+                   (event["time"], encode(preview(event)), run, context[2]))
+
+
 @contextmanager
 def operation(agent, name, args):
     """Nested operations attach their actual input and output previews to the parent task."""
@@ -59,7 +68,7 @@ def operation(agent, name, args):
     finally:
         _current.reset(token)
         def finish(db):
-            db.execute("UPDATE studio_events SET ended=?,status=?,result=? WHERE id=?",
+            db.execute("UPDATE studio_events SET ended=?,status=?,result=? WHERE id=? AND ended IS NULL",
                        (now(), status, encode(preview(output)), key))
         store.update(finish, run=run)
 

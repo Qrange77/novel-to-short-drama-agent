@@ -80,9 +80,9 @@ def create_app(db_path=None, model=None):
 
     @app.post("/runs/{run_id}/retry", status_code=202)
     def retry_run(run_id: str, background: BackgroundTasks):
-        resume(store, run_id)
-        background.add_task(run_writer, harness, run_id, model)
-        return progress(store, run_id)
+        target = resume(store, run_id)
+        background.add_task(run_writer, harness, target, model)
+        return progress(store, target)
 
     def pack_response(pack):
         return {"pack": pack, "markdown": prompt_markdown(pack),

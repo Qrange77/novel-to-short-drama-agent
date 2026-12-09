@@ -1,11 +1,13 @@
 """Run a complete adaptation using a server-configured chat model."""
+import json
 import re
 
 from pydantic import ValidationError
 
 from .book import Problem
 from .studio_trace import operation
-from .model_calls import ChatModel
+from .model_calls import ChatModel, OutputLimit
+from .review_repair import MissingReviewEvidence
 from .models import ACTION, PlanSeason, Propose, ReadSource, Review, RewriteScenes, RunRequest, StageScene, Step, is_audience
 
 
@@ -69,25 +71,75 @@ def rejection_detail(exc):
     return " / ".join(issues)[:450]
 
 
+class ActionFormatError(Problem):
+    """A model reply that needs fresh JSON if local validation cannot recover it."""
+
+
+def parse_action(content, pending_review=None, candidate=None):
+    fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n\s*```\s*", content, re.DOTALL | re.IGNORECASE)
+    raw = fenced.group(1) if fenced else content
+    repairs = set()
+
+    def read_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            name = key.strip()
+            if name in fields:
+                raise ActionFormatError(f"Duplicate JSON field {name!r}. Supply it exactly once.")
+            if name != key:
+                repairs.add("Trimmed whitespace from field names.")
+            fields[name] = value
+        return fields
+
+    try:
+        try:
+            data = json.loads(raw, object_pairs_hook=read_fields)
+        except json.JSONDecodeError as exc:
+            # Insert a separator only before a recognizable object field.
+            # Splitting adjacent string values could alter dialogue or evidence.
+            if exc.msg != "Expecting ',' delimiter" or not re.match(r'"[^"\\]*"\s*:', raw[exc.pos:]):
+                raise
+            data = json.loads(raw[:exc.pos] + "," + raw[exc.pos:], object_pairs_hook=read_fields)
+            repairs.add("Inserted a missing comma between fields.")
+    except json.JSONDecodeError as exc:
+        raise ActionFormatError(f"Invalid JSON: {exc.msg} at line {exc.lineno} column {exc.colno}.") from exc
+    except RecursionError as exc:
+        raise ActionFormatError("JSON exceeds the supported nesting depth.") from exc
+    try:
+        if pending_review is not None and isinstance(data, dict) and data.get("action") == "repair_review":
+            reply = pending_review.apply(data, candidate)
+        else:
+            reply = ACTION.validate_python(data)
+    except ValidationError as exc:
+        raise ActionFormatError(rejection_detail(exc)) from exc
+    return reply, " ".join(sorted(repairs))
+
+
 def drive(harness, run_id, model):
     from .runtime import estimate_runtime
     estimate_runtime(harness, run_id, model)
     while True:
         packet = harness.packet(run_id)
+        previous_issue = None
+        pending_review = None
         for attempt in range(3):
             role = "Writer" if packet["role"] == "writing" else "Critic"
-            with operation(role, "model_call", {"turn": packet["turn"] + 1, "attempt": attempt + 1,
-                                               "settings": packet["settings"], "request": packet["user_request"],
-                                               "correction": packet.get("correction")}) as output:
-                content = model(packet)
-                output["reply_preview"] = content[:320]
+            content = ""
             try:
-                fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n\s*```\s*", content, re.DOTALL | re.IGNORECASE)
-                reply = ACTION.validate_json(fenced.group(1) if fenced else content)
-                resolve_model_references(reply, packet)
-                allowed = {schema["properties"]["action"]["const"] for schema in packet["schemas"]}
-                if reply.action not in allowed:
-                    raise Problem(f"Choose an action available to the current role: {', '.join(sorted(allowed))}.")
+                with operation(role, "model_call", {"turn": packet["turn"] + 1, "attempt": attempt + 1,
+                                                   "settings": packet["settings"], "request": packet["user_request"],
+                                                   "correction": packet.get("correction")}) as output:
+                    content = model(packet)
+                    output["reply_preview"] = content[:320]
+                    reply, repaired = parse_action(content, pending_review, packet.get("candidate"))
+                    if repaired:
+                        output["format_repair"] = repaired
+                    resolve_model_references(reply, packet)
+                    allowed = {schema["properties"]["action"]["const"] for schema in packet["schemas"]}
+                    if reply.action not in allowed:
+                        raise Problem(f"Choose an action available to the current role: {', '.join(sorted(allowed))}.")
+                    pending_review = None
+                    packet.pop("review_repair", None)
                 with operation(role, reply.action, reply.model_dump(exclude={"action"})) as output:
                     run = harness.step(run_id, Step(turn=packet["turn"], reply=reply), via="model_api")
                     output.update(run["trace"][-1])
@@ -101,8 +153,26 @@ def drive(harness, run_id, model):
                 if attempt == 2:
                     raise Problem(f"The model replied, but its {packet['role']} action failed validation "
                                   f"three times (turn {packet['turn'] + 1}). Last issue: {detail}", 502) from exc
-                packet["last_rejected_action"] = content[:12000]
-                packet["correction"] = detail
+                if isinstance(exc, MissingReviewEvidence):
+                    pending_review = exc
+                    packet["review_repair"] = {"field": exc.field, "targets": exc.targets}
+                if pending_review is not None:
+                    packet.pop("last_rejected_action", None)
+                    correction = detail + " Patch the requested items against the current candidate. If the decision or finding is unsupported, submit a complete corrected review instead."
+                    if isinstance(exc, OutputLimit):
+                        packet["truncated_tokens"] = exc.tokens
+                elif isinstance(exc, (OutputLimit, ActionFormatError)):
+                    packet.pop("last_rejected_action", None)
+                    if isinstance(exc, OutputLimit):
+                        packet["truncated_tokens"] = exc.tokens
+                    correction = detail + " Generate one fresh, complete JSON action using the allowed schema. Keep all story turns and use concise beat text."
+                    if detail == previous_issue:
+                        correction += " The same error recurred. Simplify optional fields and construct the object again from the saved story context."
+                else:
+                    packet["last_rejected_action"] = content[:12000]
+                    correction = detail
+                previous_issue = detail
+                packet["correction"] = correction
         if run["status"] == "done":
             return run
         if run["status"] not in ("writing", "reviewing"):

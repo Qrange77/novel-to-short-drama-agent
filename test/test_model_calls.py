@@ -57,3 +57,35 @@ def test_rate_limit_retries_only_the_model_call(monkeypatch):
         model_calls.completion_with_backoff(model="test", messages=[])
     assert len(calls) == 4 and all(c["num_retries"] == 0 for c in calls)
     assert delays == [2.25, 4.25, 8.25]
+
+
+def test_vertex_internal_error_retries_the_request(monkeypatch):
+    calls = []
+    def flaky(**kwargs):
+        calls.append(kwargs)
+        if len(calls) == 1:
+            raise litellm.InternalServerError("temporary", "vertex_ai", "test")
+        return "ok"
+
+    monkeypatch.setattr(litellm, "completion", flaky)
+    monkeypatch.setattr(model_calls.time, "sleep", lambda _: None)
+    assert model_calls.completion_with_backoff(model="test") == "ok"
+    assert len(calls) == 2
+
+
+def test_output_limit_retries_with_headroom(monkeypatch):
+    from litellm import ModelResponse
+    options = []
+    def respond(**kwargs):
+        options.append(kwargs)
+        return ModelResponse(choices=[{"finish_reason": "length" if len(options) == 1 else "stop",
+                                       "message": {"role": "assistant", "content": "{}"}}],
+                             usage={"completion_tokens": 4096})
+    monkeypatch.setattr(litellm, "completion", respond)
+    monkeypatch.setenv("DRAMA_MODEL", model_calls.DEFAULT_MODEL)
+    packet = {"role": "writing", "instructions": "Write.", "turn": 1}
+    with pytest.raises(model_calls.OutputLimit) as truncated:
+        model_calls.ChatModel()(packet)
+    packet["truncated_tokens"] = truncated.value.tokens
+    assert model_calls.ChatModel()(packet) == "{}"
+    assert options[-1]["max_tokens"] == 8192

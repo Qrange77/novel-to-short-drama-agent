@@ -13,7 +13,9 @@ from .models import (
     ReviewDialogue, RewriteScenes, Season, StageScene, Step, TraceProp,
 )
 from .review import check_citation, pacing_report, reveal_checks, trace_prop, verify_review
+from .review_repair import MissingReviewEvidence
 from .store import Store, encode
+from .studio_trace import finish_approved_review
 
 
 WRITER = """Adapt the entire supplied work into an English episodic screenplay. Write all generated material in English.
@@ -271,11 +273,18 @@ class Harness:
                 if reply.decision == "accept":
                     if ctx.settings.automatic_runtime and r.get("runtime_estimate"):
                         sections = r["runtime_estimate"]["sections"]
-                        if sorted(t.section for t in reply.story_turns) != list(range(1, len(sections)+1)):
-                            raise Problem("Supply one evidenced story_turns reading per estimated section, or revise.")
+                        covered = [t.section for t in reply.story_turns]
+                        if len(set(covered)) != len(covered) or any(n > len(sections) for n in covered):
+                            raise Problem(f"story_turns must use each section number from 1 to {len(sections)} exactly once.")
                         for turn in reply.story_turns:
                             for ref in turn.evidence:
                                 check_citation(ref, scenes)
+                        missing = [{"number": n, "event": section["event"]} for n, section in enumerate(sections, 1)
+                                   if n not in covered]
+                        if missing:
+                            numbers = [section["number"] for section in missing]
+                            raise MissingReviewEvidence(f"Missing story_turns for sections {numbers} of {len(sections)}.",
+                                                        reply, "story_turns", missing)
                     if r.get("pending_props"):
                         raise Problem(f"Trace the repaired props before publishing: {r['pending_props']}.")
                     if any(t["conflicts"] for t in r.get("prop_traces", {}).values()):
@@ -334,6 +343,8 @@ class Harness:
                 r["status"] = "stopped"
             r["trace"].append({"turn": r["turn"], "from": previous, "action": reply.action, "via": via,
                                "to": r["status"], "time": datetime.now(timezone.utc).isoformat(), **detail})
+            if r["status"] == "done":
+                finish_approved_review(db, run_id, r["trace"][-1])
             db.execute("UPDATE runs SET state=? WHERE id=?", (encode(r), run_id))
             return public_run(r)
         return self.store.update(transaction, run=run_id)

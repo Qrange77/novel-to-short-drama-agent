@@ -22,7 +22,8 @@ Turn a short story into an English screenplay for a continuous film or an episod
 | RunContext / State | Loads the source, current draft and revision constraints for each turn. Each project retains its runs and approved versions. | [editorial.py](backend/editorial.py), [store.py](backend/store.py) |
 | Dynamic instructions | Changes the model’s instructions for an opening plan or a critic’s review. | [model_calls.py](backend/model_calls.py) |
 | Generator/Critic pattern | The writer submits scenes. The critic can return them for repair or approve the version. | [harness.py](backend/harness.py) |
-| Offline evaluation | Checks an exported script against annotated passages and the requested timing of a reveal. | [evaluate.py](backend/evaluate.py), [gold cases](data/examples/magi-gold.json) |
+| Offline evaluation | Checks an exported script against annotated passages and the requested timing of a reveal. | [evaluate.py](backend/evaluate.py), [gold cases](data/the-gift-of-the-magi/evaluation/magi-gold.json) |
+| LLM-as-a-judge | Grades a finished screenplay against its source and a fixed rubric. Each verdict includes a reason and cited beats. | [rubric_eval.py](backend/rubric_eval.py), [run the judge](docs/EVALUATION.md#independent-llm-evaluation-of-a-finished-screenplay) |
 
 ## Run locally
 
@@ -45,6 +46,6 @@ uv run python -m novel_to_drama eval output/demo/season.json
 uv run pytest -q
 ```
 
-[Example screenplay](data/reviewed/script.md) · [Evaluation results](docs/EVALUATION.md)
+[Story files for upload](data/README.md) · [Example screenplay](data/the-gift-of-the-magi/outputs/script.md) · [Evaluation results](docs/EVALUATION.md)
 
 **Credits.** The sample adapts [O. Henry’s original story](https://en.wikisource.org/w/index.php?title=The_Four_Million/The_Gift_of_the_Magi&oldid=13321101). Editorial and shot-planning guidance draws on Miller, [ZenStory](https://github.com/zenstory-ai/drama-skills), [Emma](https://github.com/adoria111/emma-screenwriting-skills) and [Shuohao](https://github.com/eternityspring/shuohao-skills). The Vertex AI setup follows [NBA On-Court Research](https://github.com/Qrange77/nba-game-lab).

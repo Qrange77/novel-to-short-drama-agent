@@ -151,6 +151,7 @@ def test_live_validation_reports_the_field_that_failed(tmp_path):
     assert len(corrections) == 3 and corrections[0] is None
     assert "episodes.0.goal" in corrections[1] and progress["status"] == "failed"
     assert "writing" in progress["error"] and "episodes.0.goal" in progress["error"]
+    assert [op["status"] for op in progress["operations"]] == ["failed"] * 3
 
 
 def test_live_progress_visible_while_model_waits_and_after_failure(tmp_path):
@@ -227,3 +228,137 @@ def test_audience_opening_facts_in_studio(tmp_path, outcome):
         else:
             assert drafts == (2 if outcome == "writer_repairs" else 1)
             assert state["status"] == "done" and state["version"] == 1
+
+
+def test_json_repairs_only_a_single_missing_separator():
+    from backend.book import Problem
+    from backend.generate import parse_action
+    action, repaired = parse_action('{"action":"read_source" "passages":["P001"]}')
+    assert repaired and action.passages == ["P001"]
+    with pytest.raises(Problem, match="Invalid JSON"):
+        parse_action('{"action":"read_source","passages":["P001"]')
+
+
+@pytest.mark.parametrize("fields", [
+    '"passages":["P001"]," passages":["P002"]',
+    '"passages":["P001"],"passages":["P002"]',
+    '" passagez":["P001"]',
+    '"passages":["P001" "P002"]',
+])
+def test_format_repair_rejects_ambiguous_or_unknown_fields(fields):
+    from backend.generate import ActionFormatError, parse_action
+    with pytest.raises(ActionFormatError):
+        parse_action('{"action":"read_source",' + fields + '}')
+
+
+def test_writer_regenerates_bad_json_then_repairs_nested_key_without_another_call(tmp_path):
+    from backend.activity import progress, run_writer
+    from backend.book import read_book
+    from backend.demo import EXAMPLES, MAGI
+    from backend.harness import Harness
+    from backend.models import RunRequest, Settings
+    from backend.store import Store
+
+    sample = json.loads((MAGI / "demo" / "magi-session.json").read_text())
+    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    store = Store(tmp_path / "review.sqlite")
+    project = store.add(read_book(source.read_bytes(), source.name), Settings(**sample["settings"]))
+    harness = Harness(store)
+    run = harness.start(project, RunRequest(base_version=0, instruction=sample["instruction"]), "studio")
+    prompts = []
+
+    def respond(packet):
+        action = sample["actions"][packet["turn"]]
+        raw = json.dumps(action)
+        if action["action"] == "propose":
+            assert "last_rejected_action" not in packet
+            prompts.append(packet.get("correction", ""))
+            if len(prompts) < 3:
+                return raw[:-1]
+            return raw.replace('"meaning":', '" meaning":')
+        return raw
+
+    run_writer(harness, run["id"], respond)
+    state = progress(store, run["id"])
+    assert state["status"] == "done" and state["version"] == 1
+    assert len(prompts) == 3 and "same error recurred" in prompts[-1]
+    assert any("Trimmed whitespace" in op["result"].get("format_repair", "") for op in state["operations"])
+
+
+def test_stalled_checkpoint_can_resume_once_without_racing_the_old_worker(tmp_path):
+    from backend.activity import progress, resume, run_writer
+    from backend.book import Problem, read_book
+    from backend.harness import Harness
+    from backend.models import RunRequest, Settings, Step
+    from backend.store import Store, encode
+
+    store = Store(tmp_path / "checkpoint.sqlite")
+    harness = Harness(store)
+    project = store.add(read_book(b"A clerk checks the ticket and waves the last passenger aboard.", "ferry.txt"), Settings())
+    old = harness.start(project, RunRequest(base_version=0), "studio")["id"]
+    first = Step(turn=0, reply={"action": "read_source", "passages": ["P001"]})
+    harness.step(old, first)
+
+    def age(db):
+        state = store.run(db, old)
+        state["started_at"] = state["trace"][-1]["time"] = "2020-01-01T00:00:00+00:00"
+        db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), old))
+    store.update(age, run=old)
+    assert progress(store, old)["can_retry"]
+    target = resume(store, old)
+    assert target != old and progress(store, old)["continued_as"] == target
+    assert harness.packet(target)["turn"] == 1
+    assert harness.packet(target)["requested_context"]
+    assert not progress(store, target)["can_retry"]
+    with pytest.raises(Problem):
+        resume(store, old)
+    with pytest.raises(Problem):
+        harness.step(old, first.model_copy(update={"turn": 1}))
+    run_writer(harness, old, lambda packet: pytest.fail("Retired worker called the model"))
+    assert progress(store, old)["status"] == "interrupted"
+    assert progress(store, target)["status"] == "writing"
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_critic_patches_evidence_for_each_finding_on_current_draft(tmp_path, valid):
+    from backend.activity import progress, run_writer
+    from backend.book import read_book
+    from backend.demo import EXAMPLES, MAGI
+    from backend.harness import Harness
+    from backend.model_calls import screenplay_payload
+    from backend.models import RunRequest, Settings
+    from backend.store import Store
+
+    sample = json.loads((MAGI / "demo" / "magi-session.json").read_text())
+    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    store = Store(tmp_path / "db")
+    project = store.add(read_book(source.read_bytes(), source.name), Settings(**sample["settings"]))
+    harness = Harness(store)
+    run = harness.start(project, RunRequest(base_version=0, instruction=sample["instruction"]), "studio")
+    attempts = []
+
+    def respond(packet):
+        action = sample["actions"][packet["turn"]]
+        if action.get("decision") == "revise":
+            issue = action["findings"][0]
+            attempts.append(packet.get("review_repair"))
+            if not attempts[-1]:
+                return json.dumps({**action, "findings": [
+                    {**issue, "category": category, "evidence": []} for category in ("pacing", "dialogue")]})
+            targets = attempts[-1]["targets"]
+            assert [t["category"] for t in targets] == ["pacing", "dialogue"]
+            assert {s["properties"]["action"]["const"] for s in screenplay_payload(packet)["schemas"]} == {"review", "repair_review"}
+            return json.dumps({"action": "repair_review", "items": [
+                {"number": t["number"], "evidence": [{"scene": t["scene"] if valid else "E01-S01", "beat": 1}]}
+                for t in targets]})
+        if action["action"] == "rewrite_scenes":
+            assert [f["evidence"] for f in packet["feedback"]] == [[sample["actions"][4]["findings"][0]["evidence"][0]]] * 2
+        return json.dumps(action)
+
+    run_writer(harness, run["id"], respond)
+    state = progress(store, run["id"])
+    if valid:
+        assert len(attempts) == 2 and state["status"] == "done", state["error"]
+    else:
+        assert len(attempts) == 3 and state["status"] == "failed" and state["version"] is None
+        assert "needs evidence in E01-S03" in state["error"]

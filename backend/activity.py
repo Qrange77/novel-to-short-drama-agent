@@ -11,16 +11,24 @@ from .store import encode
 from .studio_trace import events, record
 
 
+# Longer than four 40s provider attempts and their backoff. Inactivity makes
+# recovery available to the user; polling never launches another worker.
+STALL_SECONDS = 300
+
+
 def run_writer(harness, run_id, model):
     try:
         with record(harness.store, run_id):
             drive(harness, run_id, model if model is not None else ChatModel())
     except Exception as exc:
-        if not isinstance(exc, Problem):
-            logging.getLogger(__name__).exception("Screenplay run failed: %s", run_id)
+        logger = logging.getLogger(__name__)
+        if isinstance(exc, Problem):
+            logger.warning("Screenplay run %s failed (%s): %s", run_id, exc.status, str(exc)[:450])
+        else:
+            logger.exception("Screenplay run failed: %s", run_id)
         def fail(db):
             state = harness.store.run(db, run_id)
-            if state["status"] != "done":
+            if state["status"] != "done" and not state.get("continued_as"):
                 state.update(status="failed", finished_at=datetime.now(timezone.utc).isoformat(),
                              error=str(exc) if isinstance(exc, Problem) else "The screenplay run failed.")
                 db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run_id))
@@ -29,14 +37,36 @@ def run_writer(harness, run_id, model):
 
 def retry_role(state):
     role = state["trace"][-1]["to"] if state["trace"] else "writing"
-    if state["origin"] == "studio" and state["status"] == "failed" and role in ("writing", "reviewing"):
+    if state["origin"] == "studio" and not state.get("continued_as") and state["status"] == "failed" and role in ("writing", "reviewing"):
         return role
+
+
+def stalled_since(db, state):
+    if state["origin"] != "studio" or state["status"] not in ("writing", "reviewing"):
+        return None
+    worker = state.get("worker", {})
+    if not os.getenv("K_SERVICE") and worker.get("host") == socket.gethostname():
+        try:
+            os.kill(worker["pid"], 0)
+        except ProcessLookupError:
+            return state["started_at"]
+        except PermissionError:
+            pass
+    last_event = db.execute("SELECT MAX(COALESCE(ended,started)) FROM studio_events WHERE run=?",
+                            (state["id"],)).fetchone()[0]
+    last = max(filter(None, (last_event, state.get("started_at"), state.get("worker", {}).get("resumed_at"),
+                             state["trace"][-1]["time"] if state["trace"] else None)), default=None)
+    if last and (datetime.now(timezone.utc) - datetime.fromisoformat(last)).total_seconds() >= STALL_SECONDS:
+        return last
+    return None
 
 
 def resume(store, run_id):
     def restart(db):
         state = store.run(db, run_id)
         role = retry_role(state)
+        if not role and stalled_since(db, state):
+            role = state["status"]
         if not role or store.project(db, state["project"])["head"] != state["base_version"]:
             raise Problem("This run cannot resume from its last action.", 409)
         if state["base_version"] == 0 and not state["instruction"].strip():
@@ -46,11 +76,28 @@ def resume(store, run_id):
                 state["editorial_review"]["reveal_checks"] = [
                     r for r in state["editorial_review"].get("reveal_checks", [])
                     if r["name"] in state.get("explicit_reveals", [])]
-        state.update(status=role, worker={"host": socket.gethostname(), "pid": os.getpid()})
+        now = datetime.now(timezone.utc).isoformat()
+        target = run_id
+        if state["status"] in ("writing", "reviewing"):
+            # A slow worker may still wake up, including workers from older
+            # deployments. Give the continuation its own ID and retire the old
+            # one in the same transaction that copies its last committed turn.
+            target = store.run_id(state["project"])
+            retired = {**state, "status": "interrupted", "continued_as": target, "finished_at": now,
+                       "error": "Resumed in a new run from this checkpoint."}
+            db.execute("UPDATE runs SET state=? WHERE id=?", (encode(retired), run_id))
+            state.update(id=target, continued_from=run_id)
+        db.execute("UPDATE studio_events SET ended=?,status='interrupted' WHERE run=? AND ended IS NULL",
+                   (now, run_id))
+        state.update(status=role, worker={"host": socket.gethostname(), "pid": os.getpid(), "resumed_at": now})
         state.pop("finished_at", None)
         state.pop("error", None)
-        db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run_id))
-    store.update(restart, run=run_id)
+        if target == run_id:
+            db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), target))
+        else:
+            db.execute("INSERT INTO runs VALUES(?,?,?)", (target, state["project"], encode(state)))
+        return target
+    return store.update(restart, run=run_id)
 
 
 def describe(event):
@@ -88,21 +135,18 @@ def describe(event):
 def progress(store, run_id):
     with store.session(run=run_id) as db:
         state = store.run(db, run_id)
-        worker = state.get("worker", {})
-        if state["status"] in ("writing", "reviewing") and worker.get("host") == socket.gethostname():
-            try:
-                os.kill(worker["pid"], 0)
-            except ProcessLookupError:
-                state.update(status="interrupted", error="The worker stopped. Start a new adaptation to retry.")
-            except PermissionError:
-                pass
+        stale = stalled_since(db, state)
+        may_resume = retry_role(state) or stale
+        if may_resume:
+            may_resume = store.project(db, state["project"])["head"] == state["base_version"]
         actual = None
         if state["status"] == "done" and state.get("runtime_estimate"):
             season = store.version(db, state["project"], state["version"])["season"]
             actual = sum(s["seconds"] for e in season["episodes"] for s in e["scenes"])
         # The document metadata was captured once when this upload was parsed.
         return {"id": run_id, "project": state["project"], "status": state["status"],
-                "version": state["version"], "source": state.get("source_info"), "can_retry": bool(retry_role(state)),
+                "version": state["version"], "source": state.get("source_info"), "can_retry": bool(may_resume),
+                "stalled_since": stale, "continued_as": state.get("continued_as"),
                 "started_at": state.get("started_at"), "finished_at": state.get("finished_at"), "error": state.get("error"),
                 "operations": events(db, run_id), "runtime_estimate": state.get("runtime_estimate"), "actual_seconds": actual,
                 "events": [describe(event) for event in state["trace"]]}

@@ -157,16 +157,22 @@ function drawActivity(run) {
   const active = {writing: 'Writer is preparing the next action…', reviewing: 'Critic is reviewing the draft…',
                   done: 'Screenplay approved.', failed: run.error, interrupted: run.error};
   const working = run.operations?.filter(op => !op.ended).at(-1);
-  const message = running && working ? working.agent + ' · ' + working.name : active[run.status] || 'Run stopped before approval.';
+  const delayed = run.stalled_since && 'The worker has stopped recording progress. ' +
+    (run.can_retry ? 'You can resume from the last saved step.' : 'A newer screenplay version is available.');
+  const message = delayed || (running && working ? working.agent + ' · ' + working.name : active[run.status] || 'Run stopped before approval.');
   if (el('activity-now').textContent !== message) el('activity-now').textContent = message;
 }
 
+let activePoll = 0;
 async function followRun(id, initial) {
+  const poll = ++activePoll;
   const hash = '#' + new URLSearchParams({run: id});
   history.replaceState(null, '', hash);
   let run = initial;
-  while (true) {
+  while (poll === activePoll) {
     if (!run) run = await checked('/runs/' + id + '/activity').then(r => r.json());
+    if (poll !== activePoll) return;
+    if (run.continued_as) return followRun(run.continued_as);
     drawActivity(run);
     if (run.status === 'done') {
       const base = '/projects/' + run.project + '/versions/' + run.version;
@@ -269,7 +275,8 @@ el('retry').onclick = async () => {
   busy(true, 'Resuming adaptation…');
   try {
     const response = await checked('/runs/' + id + '/retry', {method: 'POST'});
-    await followRun(id, await response.json());
+    const next = await response.json();
+    await followRun(next.id, next);
   } catch (error) {
     busy(false, error.message);
   } finally {

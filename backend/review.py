@@ -2,6 +2,7 @@
 import re
 from decimal import Decimal
 from .book import Problem
+from .review_repair import MissingReviewEvidence
 
 
 def check_citation(ref, scenes):
@@ -38,15 +39,21 @@ def verify_review(review, scenes, require_audit):
     for item in [*review.audits, *review.findings]:
         for ref in item.evidence:
             check_citation(ref, scenes)
-    for issue in review.findings:
+    missing = []
+    for number, issue in enumerate(review.findings, 1):
+        if issue.scene not in scenes:
+            raise Problem(f"Finding {number} refers to unknown scene {issue.scene}. Use a current candidate scene.")
         if issue.category == "source" and not issue.sources:
             raise Problem("A source finding needs at least one original passage.")
         if issue.category != "source" and not any(ref.scene == issue.scene for ref in issue.evidence):
-            raise Problem(f"The {issue.category} finding for {issue.scene} needs evidence from that exact scene. "
-                          "Use the candidate scene ID, one-based beat number and full beat text; "
-                          "send separate findings for different scenes.")
-        if issue.category == "continuity" and len({(r.scene, r.beat) for r in issue.evidence}) < 2:
+            missing.append({"number": number, "category": issue.category, "scene": issue.scene,
+                            "problem": issue.problem, "repair": issue.repair,
+                            "scene_beat_count": len(scenes[issue.scene]["beats"])})
+        elif issue.category == "continuity" and len({(r.scene, r.beat) for r in issue.evidence}) < 2:
             raise Problem("A continuity finding needs the earlier state and the conflicting beat.")
+    if missing:
+        raise MissingReviewEvidence("Each flagged finding needs its own evidence from its exact scene.",
+                                    review, "findings", missing)
     if require_audit and review.decision == "accept":
         if any(b["speaker"] for s in scenes.values() for b in s["beats"]) and not review.line_readings:
             raise Problem("Assess a spoken line: cite its listener, intention and the effect of cutting it.")

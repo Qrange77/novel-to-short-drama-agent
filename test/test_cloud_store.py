@@ -82,3 +82,35 @@ def test_concurrent_updates_preserve_both_runs_and_history():
     rows = second.history()
     assert len(rows) == 2 and rows[0]["id"] == other["id"]
     assert all(row["title"] == "updated.txt" for row in rows)
+
+
+def test_stalled_studio_run_resumes_on_another_instance(monkeypatch):
+    from backend.activity import progress
+    from backend.book import read_book
+    from backend.demo import EXAMPLES, MAGI
+    from backend.store import encode
+
+    bucket = Bucket()
+    store = CloudStore(bucket)
+    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    recording = json.loads((MAGI / "demo" / "magi-session.json").read_text())
+    project = store.add(read_book(source.read_bytes(), source.name), Settings(**recording["settings"]))
+    run = Harness(store).start(project, RunRequest(base_version=0, instruction=recording["instruction"]), "studio")["id"]
+    def age(db):
+        state = store.run(db, run)
+        state["started_at"] = "2020-01-01T00:00:00+00:00"
+        db.execute("UPDATE runs SET state=? WHERE id=?", (encode(state), run))
+    store.update(age, run=run)
+    monkeypatch.setenv("DRAMA_GCS_BUCKET", "test")
+    monkeypatch.setattr("google.cloud.storage.Client", lambda: Mock(bucket=lambda _: bucket))
+    def replay(packet):
+        return json.dumps(recording["actions"][packet["turn"]])
+
+    with TestClient(create_app(model=replay)) as client:
+        response = client.post(f"/runs/{run}/retry")
+        assert response.status_code == 202
+        new = response.json()["id"]
+        assert new.startswith(project + "-") and new != run
+        assert progress(CloudStore(bucket), new)["status"] == "done"
+        assert client.get(f"/runs/{run}/activity").json()["continued_as"] == new
+        assert client.post(f"/runs/{run}/retry").status_code == 409
