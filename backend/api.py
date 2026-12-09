@@ -12,7 +12,7 @@ from .activity import progress, resume, run_writer
 from .book import MAX_BYTES, Problem, read_book
 from .checks import scenes_by_id
 from .generate import adapt_version, screenplay
-from .demo import EXAMPLES, replay
+from .demo import MAGI_SOURCE, replay
 from .harness import Harness, public_run
 from .models import RunRequest, Settings, Step
 from .render import exports
@@ -45,7 +45,7 @@ def create_app(db_path=None, model=None):
 
     @app.get("/sample/source.pdf", include_in_schema=False)
     def sample_source():
-        path = EXAMPLES / "the-gift-of-the-magi.pdf"
+        path = MAGI_SOURCE
         return FileResponse(path, media_type="application/pdf", filename=path.name)
 
     def read_upload(file):

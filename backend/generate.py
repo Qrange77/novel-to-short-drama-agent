@@ -74,6 +74,10 @@ def rejection_detail(exc):
 class ActionFormatError(Problem):
     """A model reply that needs fresh JSON if local validation cannot recover it."""
 
+    def __init__(self, message, action=None):
+        super().__init__(message)
+        self.action = action
+
 
 def parse_action(content, pending_review=None, candidate=None):
     fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*?)\n\s*```\s*", content, re.DOTALL | re.IGNORECASE)
@@ -102,16 +106,25 @@ def parse_action(content, pending_review=None, candidate=None):
             data = json.loads(raw[:exc.pos] + "," + raw[exc.pos:], object_pairs_hook=read_fields)
             repairs.add("Inserted a missing comma between fields.")
     except json.JSONDecodeError as exc:
-        raise ActionFormatError(f"Invalid JSON: {exc.msg} at line {exc.lineno} column {exc.colno}.") from exc
+        # A leading action field can select the retry schema even when the draft itself is unreadable.
+        header = re.match(r'\s*\{\s*"action"\s*:\s*"([a-z_]+)"\s*[,}]', raw)
+        raise ActionFormatError(f"Invalid JSON: {exc.msg} at line {exc.lineno} column {exc.colno}.",
+                                header.group(1) if header else None) from exc
     except RecursionError as exc:
         raise ActionFormatError("JSON exceeds the supported nesting depth.") from exc
+    action = data.get("action") if isinstance(data, dict) else None
+    if action == "propose" and isinstance(data.get("season"), dict) and "reveals" in data["season"]:
+        if "reveals" in data:
+            raise ActionFormatError("Supply reveals exactly once at the top level, beside season.", action)
+        data["reveals"] = data["season"].pop("reveals")
+        repairs.add("Moved season.reveals to the top-level reveals field.")
     try:
         if pending_review is not None and isinstance(data, dict) and data.get("action") == "repair_review":
             reply = pending_review.apply(data, candidate)
         else:
             reply = ACTION.validate_python(data)
     except ValidationError as exc:
-        raise ActionFormatError(rejection_detail(exc)) from exc
+        raise ActionFormatError(rejection_detail(exc), action) from exc
     return reply, " ".join(sorted(repairs))
 
 
@@ -163,12 +176,18 @@ def drive(harness, run_id, model):
                         packet["truncated_tokens"] = exc.tokens
                 elif isinstance(exc, (OutputLimit, ActionFormatError)):
                     packet.pop("last_rejected_action", None)
+                    if packet["role"] == "writing" and isinstance(exc, ActionFormatError):
+                        action = exc.action
+                        if not action and packet.get("season_plan") and not (packet.get("candidate") or packet.get("base_script")):
+                            action = "propose"
+                        packet["retry_action"] = action
                     if isinstance(exc, OutputLimit):
                         packet["truncated_tokens"] = exc.tokens
                     correction = detail + " Generate one fresh, complete JSON action using the allowed schema. Keep all story turns and use concise beat text."
                     if detail == previous_issue:
                         correction += " The same error recurred. Simplify optional fields and construct the object again from the saved story context."
                 else:
+                    packet.pop("retry_action", None)
                     packet["last_rejected_action"] = content[:12000]
                     correction = detail
                 previous_issue = detail

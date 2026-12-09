@@ -6,12 +6,12 @@ import pytest
 from backend import model_calls
 from backend.__main__ import main
 from backend.book import Problem, read_book
-from backend.demo import EXAMPLES, MAGI
+from backend.demo import MAGI, MAGI_SOURCE
 from backend.rubric_eval import RUBRIC, grade_export
 
 
 EXPORT = MAGI / "outputs" / "season.json"
-SOURCE = EXAMPLES / "the-gift-of-the-magi.pdf"
+SOURCE = MAGI_SOURCE
 
 
 class ControlledJudge:

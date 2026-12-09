@@ -24,7 +24,7 @@ test('a selected PDF submits with an empty textarea even without a change event'
   const submit = () => fields.get('form').onsubmit({preventDefault() {}});
   await submit();
   assert.equal(requests.length, 0);
-  const pdf = readFileSync(join(root, 'data/examples/the-gift-of-the-magi.pdf'));
+  const pdf = readFileSync(join(root, 'data/examples/the-blue-button.pdf'));
   fields.get('story-file').files = [new File([pdf], 'book.pdf', {type: 'application/pdf'})];
   await submit();
   assert.equal(requests[0].url, '/screenplay/upload');

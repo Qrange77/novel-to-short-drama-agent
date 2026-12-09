@@ -16,7 +16,7 @@ DEFAULT_MODEL = "vertex_ai/gemini-3.5-flash-lite"
 
 def screenplay_payload(packet):
     """Build the model's view without changing the full packet used for validation and retries."""
-    payload = {k: v for k, v in packet.items() if k not in ("instructions", "truncated_tokens")}
+    payload = {k: v for k, v in packet.items() if k not in ("instructions", "truncated_tokens", "retry_action")}
     if packet["role"] == "reviewing":
         if packet.get("review_repair"):
             full_review = [s for s in packet["schemas"] if s["properties"]["action"]["const"] == "review"]
@@ -54,6 +54,8 @@ class ChatModel:
 
     def __call__(self, packet):
         instructions = packet["instructions"]
+        response_format = {"type": "json_object"}
+        writer_action = packet.get("retry_action")
         screenplay = packet.get("role") in ("writing", "reviewing")
         if screenplay:
             payload = screenplay_payload(packet)
@@ -84,13 +86,23 @@ class ChatModel:
                 )
         if (packet.get("role") == "writing" and packet.get("turn") == 0
                 and not packet.get("base_script") and not packet.get("season_plan")):
+            writer_action = "plan_season"
             payload["schemas"] = [schema for schema in packet["schemas"]
                                   if schema["properties"]["action"]["const"] == "plan_season"]
             instructions += (
                 '\nBegin with {"action":"plan_season","episodes":[...]}. '
                 'Put the episode objects directly in this array, one per requested episode in order. '
-                'Use passage IDs from source for sources. Return the populated object, without a tool-call wrapper.'
+                'Cite 1 to 30 supporting passage IDs per episode. Return the populated object, without a tool-call wrapper.'
             )
+        if packet.get("role") == "writing":
+            instructions += '\nFor propose, place reveals beside season at the top level. Omit reveals if there are no reveal rules.'
+            if writer_action and self.model.startswith("vertex_ai/gemini-"):
+                schema = next((s for s in payload.get("schemas", [])
+                               if s["properties"]["action"]["const"] == writer_action), None)
+                if schema is not None:
+                    response_format = {"type": "json_schema", "json_schema": {"name": writer_action, "schema": schema}}
+                    payload.pop("schemas")
+                    instructions += f" Return the {writer_action} action using the supplied response schema."
         messages = [
             {"role": "system", "content": instructions + " Return one JSON object."},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
@@ -103,7 +115,7 @@ class ChatModel:
                     options["max_tokens"] = min(limit, packet["truncated_tokens"] * 2)
             response = completion_with_backoff(model=self.model, vertex_location="global",
                                                messages=messages, timeout=40, **options,
-                                               response_format={"type": "json_object"})
+                                               response_format=response_format)
             choice = response.choices[0]
             if screenplay and choice.finish_reason in ("length", "MAX_TOKENS"):
                 raise OutputLimit(getattr(getattr(response, "usage", None), "completion_tokens", 0) or 0)

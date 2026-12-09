@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from novel_to_drama.api import create_app
 from novel_to_drama.book import Problem, read_book
-from novel_to_drama.demo import EXAMPLES, MAGI
+from novel_to_drama.demo import MAGI, MAGI_SOURCE
 from novel_to_drama.evaluate import assess
 from novel_to_drama.models import Beat, Review
 from novel_to_drama.store import default_db_path
@@ -86,7 +86,7 @@ def test_renamed_project_reopens_existing_database(tmp_path, monkeypatch):
 
 
 def test_pdf_complete_and_stable():
-    pdf = EXAMPLES / "the-gift-of-the-magi.pdf"
+    pdf = MAGI_SOURCE
     source = read_book(pdf.read_bytes(), pdf.name)
     items = source["passages"]
     assert len(items) == 51 and items[-1]["page"] == 5

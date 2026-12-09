@@ -8,11 +8,12 @@ from .models import RunRequest, Settings, Step
 DATA = Path(__file__).resolve().parents[1] / "data"
 EXAMPLES = DATA / "examples"
 MAGI = DATA / "the-gift-of-the-magi"
+MAGI_SOURCE = MAGI / "demo" / "the-gift-of-the-magi.pdf"
 
 
 def replay(harness, with_revision=False, with_opening=False):
     recording = json.loads((MAGI / "demo" / "magi-session.json").read_text(encoding="utf-8"))
-    pdf = EXAMPLES / "the-gift-of-the-magi.pdf"
+    pdf = MAGI_SOURCE
     book = read_book(pdf.read_bytes(), pdf.name)
     if recording["source_sha256"] != book["sha256"]:
         raise Problem("The replay does not match the bundled source.", 409)

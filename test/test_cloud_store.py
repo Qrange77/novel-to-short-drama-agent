@@ -87,12 +87,12 @@ def test_concurrent_updates_preserve_both_runs_and_history():
 def test_stalled_studio_run_resumes_on_another_instance(monkeypatch):
     from backend.activity import progress
     from backend.book import read_book
-    from backend.demo import EXAMPLES, MAGI
+    from backend.demo import MAGI, MAGI_SOURCE
     from backend.store import encode
 
     bucket = Bucket()
     store = CloudStore(bucket)
-    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    source = MAGI_SOURCE
     recording = json.loads((MAGI / "demo" / "magi-session.json").read_text())
     project = store.add(read_book(source.read_bytes(), source.name), Settings(**recording["settings"]))
     run = Harness(store).start(project, RunRequest(base_version=0, instruction=recording["instruction"]), "studio")["id"]

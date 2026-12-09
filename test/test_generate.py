@@ -251,16 +251,74 @@ def test_format_repair_rejects_ambiguous_or_unknown_fields(fields):
         parse_action('{"action":"read_source",' + fields + '}')
 
 
+def test_writer_recovers_long_proposal_and_validates_relocated_rules(tmp_path, monkeypatch):
+    from backend.activity import progress, run_writer
+    from backend.book import read_book
+    from backend.demo import MAGI, MAGI_SOURCE
+    from backend.generate import ActionFormatError, parse_action
+    from backend.harness import Harness
+    from backend.model_calls import ChatModel, DEFAULT_MODEL
+    from backend.models import Propose, RunRequest, Settings, Step
+    from backend.store import Store
+
+    sample = json.loads((MAGI / "demo" / "magi-session.json").read_text())
+    source = MAGI_SOURCE
+    store = Store(tmp_path / "writer.sqlite")
+    project = store.add(read_book(source.read_bytes(), source.name), Settings(**sample["settings"]))
+    harness = Harness(store)
+    run = harness.start(project, RunRequest(base_version=0, instruction=sample["instruction"]), "studio")
+    # Resume with the existing source lookup and episode plan already committed.
+    for turn, action in enumerate(sample["actions"][:2]):
+        harness.step(run["id"], Step(turn=turn, reply=action))
+    formats = []
+
+    def completion(**kwargs):
+        packet = json.loads(kwargs["messages"][1]["content"])
+        action = sample["actions"][packet["turn"]]
+        content = json.dumps(action)
+        if action["action"] == "propose":
+            formats.append(kwargs["response_format"])
+            if len(formats) == 1:
+                content = content[:-1]
+            else:
+                assert "schemas" not in packet and "retry_action" not in packet
+                assert len(content) > 10000
+                action["season"]["reveals"] = []
+                content = json.dumps(action)
+        return ModelResponse(choices=[{"message": {"role": "assistant", "content": content}}])
+
+    monkeypatch.setenv("DRAMA_MODEL", DEFAULT_MODEL)
+    monkeypatch.setattr(litellm, "completion", completion)
+    run_writer(harness, run["id"], ChatModel())
+    state = progress(store, run["id"])
+    assert state["status"] == "done" and state["version"] == 1
+    assert formats == [{"type": "json_object"},
+                       {"type": "json_schema", "json_schema": {"name": "propose", "schema": Propose.model_json_schema()}}]
+    assert any("Moved season.reveals" in op["result"].get("format_repair", "") for op in state["operations"])
+
+    proposal = sample["actions"][2]
+    rule = {"name": "the gift", "episode": 2, "forms": ["the watch chain"]}
+    proposal["season"]["reveals"] = [rule]
+    assert parse_action(json.dumps(proposal))[0].reveals[0].model_dump() == rule
+    proposal["reveals"] = []
+    with pytest.raises(ActionFormatError, match="exactly once"):
+        parse_action(json.dumps(proposal))
+    del proposal["reveals"]
+    proposal["season"]["reveals"] = [{"episode": 0}]
+    with pytest.raises(ActionFormatError, match="reveals"):
+        parse_action(json.dumps(proposal))
+
+
 def test_writer_regenerates_bad_json_then_repairs_nested_key_without_another_call(tmp_path):
     from backend.activity import progress, run_writer
     from backend.book import read_book
-    from backend.demo import EXAMPLES, MAGI
+    from backend.demo import MAGI, MAGI_SOURCE
     from backend.harness import Harness
     from backend.models import RunRequest, Settings
     from backend.store import Store
 
     sample = json.loads((MAGI / "demo" / "magi-session.json").read_text())
-    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    source = MAGI_SOURCE
     store = Store(tmp_path / "review.sqlite")
     project = store.add(read_book(source.read_bytes(), source.name), Settings(**sample["settings"]))
     harness = Harness(store)
@@ -323,14 +381,14 @@ def test_stalled_checkpoint_can_resume_once_without_racing_the_old_worker(tmp_pa
 def test_critic_patches_evidence_for_each_finding_on_current_draft(tmp_path, valid):
     from backend.activity import progress, run_writer
     from backend.book import read_book
-    from backend.demo import EXAMPLES, MAGI
+    from backend.demo import MAGI, MAGI_SOURCE
     from backend.harness import Harness
     from backend.model_calls import screenplay_payload
     from backend.models import RunRequest, Settings
     from backend.store import Store
 
     sample = json.loads((MAGI / "demo" / "magi-session.json").read_text())
-    source = EXAMPLES / "the-gift-of-the-magi.pdf"
+    source = MAGI_SOURCE
     store = Store(tmp_path / "db")
     project = store.add(read_book(source.read_bytes(), source.name), Settings(**sample["settings"]))
     harness = Harness(store)
