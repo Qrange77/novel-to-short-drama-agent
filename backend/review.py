@@ -155,7 +155,13 @@ def pacing_report(season, plan):
             if target.get("choice_scene") == scene.id and index and index <= len(scene.beats):
                 located = {"scene": scene.id, "beat": index, "quote": scene.beats[index-1].text}
             elapsed += scene.seconds
-        rows.append({"episode": episode.number, "choice": target.get("choice"), "located_choice": located,
-                     "missing_planned_beat": bool(target.get("choice_scene")) and located is None,
-                     "scene_windows": windows, "budget_seconds": elapsed})
+        missing = bool(target.get("choice_scene")) and located is None
+        row = {"episode": episode.number, "choice": target.get("choice"), "located_choice": located,
+               "missing_planned_beat": missing, "scene_windows": windows, "budget_seconds": elapsed}
+        if missing:
+            row["invalid_location"] = {"scene": target["choice_scene"], "beat": target.get("choice_beat")}
+            row["available_beats"] = [
+                {"scene": scene.id, "beats": [{"beat": i, "text": beat.text} for i, beat in enumerate(scene.beats, 1)]}
+                for scene in episode.scenes]
+        rows.append(row)
     return rows

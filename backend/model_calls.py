@@ -19,6 +19,12 @@ DEFAULT_MODEL = "vertex_ai/gemini-3.5-flash-lite"
 def screenplay_payload(packet):
     """Build the model's view without changing the full packet used for validation and retries."""
     payload = {k: v for k, v in packet.items() if k not in ("instructions", "truncated_tokens", "retry_action")}
+    if (packet["role"] == "writing" and len(packet.get("schemas", ())) == 1
+            and packet["schemas"][0]["properties"]["action"]["const"] == "repair_choice_beats"):
+        # The remaining task only needs the planned decision and its candidate beats.
+        payload = {k: payload[k] for k in ("role", "turn", "schemas", "feedback", "correction") if k in payload}
+        payload["editorial_review"] = {"pacing": [row for row in packet["editorial_review"]["pacing"]
+                                                 if row["missing_planned_beat"]]}
     if packet["role"] == "reviewing":
         if packet.get("review_repair"):
             full_review = [s for s in packet["schemas"] if s["properties"]["action"]["const"] == "review"]

@@ -239,6 +239,19 @@ def rewrite_scenes(ctx, replacements):
     return ctx.draft.model_copy(update={"episodes": episodes})
 
 
+def patch_scenes(ctx, edits):
+    replacements = []
+    for edit in edits:
+        original = ctx.scene(edit.scene)
+        beats = list(original.beats)
+        for change in edit.beats:
+            if change.beat > len(beats):
+                raise Problem(f"{edit.scene} has {len(beats)} beats. Use a one-based beat number.")
+            beats[change.beat - 1] = change.replacement
+        replacements.append(original.model_copy(update={"beats": beats, "seconds": edit.seconds or original.seconds}))
+    return rewrite_scenes(ctx, replacements)
+
+
 def run_editorial_tool(ctx, action):
     if isinstance(action, PlanSeason):
         return {"episodes": plan_season(ctx, action.episodes)}

@@ -137,6 +137,42 @@ class RewriteScenes(Model):
     reveals: list[RevealRule] = Field(default_factory=list, max_length=20)
 
 
+class BeatEdit(Model):
+    beat: int = Field(ge=1, le=40)
+    replacement: Beat
+
+
+class SceneEdit(Model):
+    scene: Name
+    seconds: int | None = Field(default=None, gt=0, le=180)
+    beats: list[BeatEdit] = Field(default_factory=list, max_length=40)
+
+    @model_validator(mode="after")
+    def check_edits(self):
+        if self.seconds is None and not self.beats:
+            raise ValueError("Supply a duration or at least one beat replacement.")
+        if len({edit.beat for edit in self.beats}) != len(self.beats):
+            raise ValueError("Specify each beat only once.")
+        return self
+
+
+class PatchScenes(Model):
+    action: Literal["patch_scenes"]
+    scenes: list[SceneEdit] = Field(min_length=1, max_length=96)
+
+
+class ChoiceLocation(Model):
+    episode: int = Field(ge=1, le=8)
+    scene: Name
+    beat: int = Field(ge=1, le=40)
+
+
+class RepairChoiceBeats(Model):
+    action: Literal["repair_choice_beats"]
+    choices: list[ChoiceLocation] = Field(default_factory=list, max_length=8)
+    unshown_episodes: list[Annotated[int, Field(ge=1, le=8)]] = Field(default_factory=list, max_length=8)
+
+
 class ReviewDialogue(Model):
     action: Literal["review_dialogue"]
     scene_id: Name
@@ -217,7 +253,7 @@ class Review(Model):
 
 Action = Annotated[
     ReadSource | Propose | Review | TraceProp | PlanSeason | StageScene | RewriteScenes
-    | ReviewDialogue | EstimateSceneTime | CheckEpisodeBridge,
+    | ReviewDialogue | EstimateSceneTime | CheckEpisodeBridge | RepairChoiceBeats | PatchScenes,
     Field(discriminator="action"),
 ]
 ACTION = TypeAdapter(Action)

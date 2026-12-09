@@ -11,6 +11,22 @@ from backend.production import Profile, ScenePlan, checked_shots, prompt_markdow
 from backend.store import Store
 
 
+def test_sample_process_matches_recordings_and_displayed_screenplay(tmp_path):
+    from backend.generate import screenplay
+    from scripts.build_magi_sample import sample_workflow
+
+    recording = json.loads((MAGI / "demo/magi-performance.json").read_text())
+    with TestClient(create_app(tmp_path / "sample.sqlite", lambda _: pytest.fail("Sample contacted the model"))) as client:
+        workflow = client.get("/studio-assets/magi-workflow.json").json()
+    assert workflow == sample_workflow()
+    assert workflow["screenplay"] == screenplay(recording["season"])
+    assert workflow["episodes"] == 3
+    assert [step["title"] for step in workflow["editorial"]][-4:] == [
+        "Critic · Requested revision", "Writer · Rewrote the scene", "Critic · Trace Della's hat", "Critic · Approved draft"]
+    assert [item["title"] for item in workflow["shot_review"]] == [r["scene"] for r in recording["review_repairs"]]
+    assert all(any(line.startswith("Final shot") for line in item["details"]) for item in workflow["shot_review"])
+
+
 @pytest.mark.parametrize("target", ["generic", "minimax-h3"])
 def test_sample_export_and_screen_contract(tmp_path, target):
     def unexpected_call(packet):

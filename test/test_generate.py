@@ -9,6 +9,52 @@ from fastapi.testclient import TestClient
 from novel_to_drama.api import create_app
 
 
+def test_magi_writer_repairs_plan_and_critic_checks_the_original_choice(tmp_path):
+    from backend.book import read_book
+    from backend.demo import MAGI, MAGI_SOURCE
+    from backend.generate import drive
+    from backend.harness import Harness
+    from backend.models import Settings, RunRequest
+    from backend.store import Store
+
+    sample = json.loads((MAGI / "demo/magi-session.json").read_text())
+    store = Store(tmp_path / "magi.sqlite")
+    project = store.add(read_book(MAGI_SOURCE.read_bytes(), MAGI_SOURCE.name), Settings(**sample["settings"]))
+    harness = Harness(store)
+    run = harness.start(project, RunRequest(base_version=0, instruction=sample["instruction"]), "studio")
+    plan = sample["actions"][1]["episodes"][0]
+    correct = {"episode": 1, "scene": plan["choice_scene"], "beat": plan["choice_beat"]}
+    plan.update(choice_scene="E01-S02", choice_beat=40)
+    actions = iter(sample["actions"])
+    def recorded_model(packet):
+        if packet["role"] == "writing" and packet["editorial_review"]:
+            row = packet["editorial_review"]["pacing"][0]
+            if row["missing_planned_beat"]:
+                return json.dumps({"action": "repair_choice_beats", "choices": [correct]})
+        return json.dumps(next(actions))
+
+    result = drive(harness, run["id"], recorded_model)
+    assert result["status"] == "done" and result["attempts"] == 2
+    trace = result["trace"]
+    assert [event["decision"] for event in trace if event["action"] == "review"] == ["revise", "accept"]
+    assert sum(event["action"] == "repair_choice_beats" for event in trace) == 1
+
+
+def test_critic_citation_index_repair_requires_unique_verbatim_text_in_same_scene():
+    from backend.generate import resolve_model_references
+    from backend.models import Review
+
+    quotes = ["He opens the door.", "Knock.", "Knock."]
+    evidence = [{"scene": scene, "beat": 5, "quote": text} for scene, text in
+                [("E01-S01", quotes[0]), ("E01-S01", quotes[1]), ("E01-S02", quotes[0]), ("E01-S01", "He opens it.")]]
+    review = Review(action="review", decision="revise", rationale="Check the action.",
+                    findings=[{"scene": "E01-S01", "sources": ["P001"], "problem": "Check continuity.",
+                               "repair": "Restore the action.", "evidence": evidence}])
+    scene = {"id": "E01-S01", "beats": [{"text": q} for q in quotes]}
+    resolve_model_references(review, {"source": [], "candidate": {"episodes": [{"scenes": [scene]}]}})
+    assert [ref.beat for ref in review.findings[0].evidence] == [1, 5, 5, 5]
+
+
 def test_model_citations_resolve_only_unique_source_text():
     from backend.generate import resolve_model_references
     from backend.models import ReadSource

@@ -25,6 +25,8 @@ async function checked(url, options) {
 
 function selectProject(project, version, episodeCount, title, script) {
   current = {project, version, episodeCount};
+  el('sample-workflow').hidden = project !== 'sample';
+  el('revision-panel').hidden = project === 'sample';
   el('workspace-title').textContent = title;
   el('form').hidden = el('introduction').hidden = true;
   el('episode-label').textContent = episodeCount === 1 ? 'Film' : 'Episode';
@@ -112,10 +114,33 @@ async function direct() {
   }
 }
 
-function openSample() {
+async function openSample() {
   el('activity').hidden = true;
-  selectProject('sample', 1, 3, 'The Gift of the Magi · Recorded example', '');
-  return direct();
+  busy(true, 'Opening the recorded adaptation…');
+  try {
+    const sample = await checked('/studio-assets/magi-workflow.json').then(response => response.json());
+    selectProject('sample', sample.version, sample.episodes, sample.title, sample.screenplay);
+    el('result').querySelector('details').open = false;
+    el('sample-brief').textContent = sample.brief;
+    for (const [id, steps] of [['sample-editorial', sample.editorial], ['sample-shot-review', sample.shot_review]]) {
+      const container = el(id);
+      container.replaceChildren();
+      for (const step of steps) {
+        const details = node('details', '');
+        details.append(node('summary', step.title));
+        for (const line of step.details) details.append(node('p', line));
+        if (id === 'sample-editorial') {
+          const item = node('li', '');
+          item.append(details);
+          container.append(item);
+          if (step.title === 'Critic · Requested revision') details.open = true;
+        } else container.append(details);
+      }
+    }
+    await direct();
+  } catch (error) {
+    busy(false, error.message);
+  }
 }
 
 function drawActivity(run) {
@@ -302,7 +327,11 @@ el('retry').onclick = async () => {
   }
 };
 el('direct').onclick = direct;
-for (const id of ['episode', 'target', 'aspect']) el(id).onchange = () => { output = null; el('pack').hidden = true; };
+for (const id of ['episode', 'target', 'aspect']) el(id).onchange = () => {
+  output = null;
+  el('pack').hidden = true;
+  if (current?.project === 'sample') direct();
+};
 el('images').onchange = () => { if (output) showPack(output); };
 for (const id of ['markdown', 'json']) {
   el(id).onclick = () => {

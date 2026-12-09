@@ -5,6 +5,7 @@ import re
 from pydantic import ValidationError
 
 from .book import Problem
+from .checks import scenes_by_id
 from .studio_trace import operation
 from .model_calls import ChatModel, OutputLimit
 from .review_repair import MissingReviewEvidence
@@ -42,6 +43,16 @@ def resolve_model_references(reply, packet):
         scenes = [reply.scene] if isinstance(reply, StageScene) else reply.scenes
     elif isinstance(reply, Review):
         refs.extend(f.sources for f in reply.findings)
+        draft_scenes = scenes_by_id(packet.get("candidate"))
+        citations = [ref for item in (*reply.audits, *reply.findings, *reply.story_turns) for ref in item.evidence]
+        citations.extend(line.at for line in reply.line_readings)
+        for ref in citations:
+            beats = draft_scenes.get(ref.scene, {}).get("beats", [])
+            if ref.beat <= len(beats) and beats[ref.beat - 1]["text"] == ref.quote:
+                continue
+            positions = [i for i, beat in enumerate(beats, 1) if beat["text"] == ref.quote]
+            if len(positions) == 1:
+                ref.beat = positions[0]
     for scene in scenes:
         refs.append(scene.sources)
         knowledge.extend([*scene.requires, *scene.learns])

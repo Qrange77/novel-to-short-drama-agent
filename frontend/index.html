@@ -31,12 +31,19 @@
 <button type="button" id="sample" class="secondary">Open sample episode</button>
 <button type="button" id="review-demo" class="secondary">Replay a Critic revision</button></div></form>
 <p role="status" id="status"></p>
+<section id="sample-workflow" hidden>
+<h2>How the adaptation was made</h2>
+<p><a href="/sample/source.pdf">Original story (PDF)</a></p>
+<h3>Earlier screenplay draft</h3><p id="sample-brief"></p><ol id="sample-editorial"></ol>
+<h3>Final production cut</h3><p>These recorded shot-review notes show what changed in the three-episode cut below.</p>
+<div id="sample-shot-review"></div>
+</section>
 <section id="activity" aria-labelledby="activity-title" hidden>
 <h2 id="activity-title">Agent activity</h2><p id="activity-source"></p><span id="activity-elapsed" class="step-time"></span>
 <p id="review-decisions" aria-live="polite"></p><div id="writing-flow"></div><details class="activity-record"><summary>Editorial decisions</summary><ol id="activity-log"></ol></details><div id="runtime-estimate"></div><p role="status" id="activity-now"></p>
 <button type="button" id="retry" hidden>Resume from last step</button></section>
 <section id="result" hidden><details><summary>Approved screenplay</summary><pre id="script"></pre></details>
-<details><summary>Request a revision</summary>
+<details id="revision-panel"><summary>Request a revision</summary>
 <form id="revision"><label for="revision-note">Changes for the writer</label>
 <textarea id="revision-note" required maxlength="2400"></textarea>
 <button id="revise">Revise screenplay</button></form></details></section>
@@ -50,4 +57,4 @@
 <div><label for="images">Prompt inputs</label><select id="images"><option value="reference">With reference images</option><option value="text">Text only</option></select></div>
 <div class="actions"><button id="markdown" class="secondary">Download Markdown</button>
 <button id="json" class="secondary">Download JSON</button></div><div id="shots"></div></div></section>
-</div></div></main><script src="/studio-assets/flow.js"></script><script src="/studio.js?v=studio-5"></script></body></html>
+</div></div></main><script src="/studio-assets/flow.js"></script><script src="/studio.js?v=studio-7"></script></body></html>

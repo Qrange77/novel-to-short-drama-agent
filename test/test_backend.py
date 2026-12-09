@@ -523,7 +523,8 @@ def test_reveal_equivalents(text, target, equivalent):
     assert matches(text, target) is equivalent
 
 
-def test_planned_choice_must_exist_in_candidate_before_publication(c):
+@pytest.mark.parametrize("choice_is_shown", [True, False])
+def test_final_draft_choice_repair_preserves_budget_and_requires_review(c, choice_is_shown):
     project, season = key_story(c)
     run = start(c, project, base=0)
     plans = [dict(number=e["number"], goal=e["conflict"], choice="Use the key", consequence=e["ending"],
@@ -531,10 +532,57 @@ def test_planned_choice_must_exist_in_candidate_before_publication(c):
                   choice_beat=1) for e in season["episodes"]]
     plans[0]["choice_beat"] = 20
     assert step(c, run, 0, "plan_season", episodes=plans).status_code == 200
-    step(c, run, 1, "propose", season=season)
-    pacing = c.get(run + "/packet").json()["editorial_review"]["pacing"]
-    assert pacing[0]["missing_planned_beat"]
-    assert "choice beat" in approve(c, run, 2).json()["detail"]
+    invalid = copy.deepcopy(season)
+    invalid["episodes"][0]["scenes"][0]["seconds"] -= 1
+    for turn in (1, 2):
+        assert step(c, run, turn, "propose", season=invalid).json()["status"] == "writing"
+    assert step(c, run, 3, "propose", season=season).json()["status"] == "writing"
+    packet = c.get(run + "/packet").json()
+    pacing = packet["editorial_review"]["pacing"][0]
+    assert pacing["missing_planned_beat"] and pacing["invalid_location"]["beat"] == 20
+    assert pacing["available_beats"][0]["beats"][0]["text"] == season["episodes"][0]["scenes"][0]["beats"][0]["text"]
+    assert action_names(packet) == {"repair_choice_beats"}
+    from backend.model_calls import screenplay_payload
+    model_view = screenplay_payload(packet)
+    assert "source" not in model_view and "candidate" not in model_view
+    assert model_view["editorial_review"]["pacing"] == [pacing]
+    assert approve(c, run, 4).status_code == 409
+    assert step(c, run, 4, "propose", season=season).status_code == 409
+    good = {"episode": 1, "scene": "E01-S01", "beat": 1}
+    for wrong in ([{**good, "scene": "E02-S01"}], [{**good, "beat": 20}], [good, good], []):
+        assert step(c, run, 4, "repair_choice_beats", choices=wrong).status_code == 422
+    if not choice_is_shown:
+        stopped = step(c, run, 4, "repair_choice_beats", unshown_episodes=[1]).json()
+        assert stopped["status"] == "stopped" and "decision is missing" in stopped["trace"][-1]["reason"]
+        assert c.get(f"/projects/{project}").json()["head"] == 0
+        return
+    repaired = step(c, run, 4, "repair_choice_beats", choices=[good]).json()
+    assert repaired["status"] == "reviewing" and repaired["attempts"] == 3
+    assert c.get(run + "/packet").json()["candidate"] == season
+    assert approve(c, run, 5).json()["status"] == "done"
+    version = c.get(f"/projects/{project}/versions/1").json()
+    assert version["season_plan"]["episodes"][0]["choice_beat"] == 1
+    assert not version["editorial_review"]["pacing"][0]["missing_planned_beat"]
+
+
+def test_patch_scenes_applies_only_selected_changes_and_rechecks_locks_and_duration(c):
+    project, season = key_story(c)
+    original = start(c, project, base=0)
+    step(c, original, 0, "propose", season=season)
+    assert approve(c, original, 1).json()["status"] == "done"
+    run = start(c, project, locked_scenes=["E02-S01"])
+    line = {"kind": "dialogue", "speaker": "Guard", "text": "Locker number three."}
+    edit = {"scene": "E01-S01", "beats": [{"beat": 2, "replacement": line}]}
+    for bad in ([edit, edit], [edit, {**edit, "scene": "E02-S01"}],
+                [{**edit, "beats": [{"beat": 27, "replacement": line}]}]):
+        assert step(c, run, 0, "patch_scenes", scenes=bad).status_code == 422
+    assert c.get(run + "/packet").json()["candidate"] is None
+    first = step(c, run, 0, "patch_scenes", scenes=[{**edit, "seconds": 18}]).json()
+    assert first["status"] == "writing" and "20 seconds" in first["feedback"][0]
+    assert step(c, run, 1, "patch_scenes", scenes=[{"scene": "E01-S01", "seconds": 20}]).json()["status"] == "reviewing"
+    season["episodes"][0]["scenes"][0]["beats"][1] = line
+    assert c.get(run + "/packet").json()["candidate"] == season
+    assert approve(c, run, 2).json()["status"] == "done"
 
 
 def test_purposeful_dialogue_can_be_kept_with_evidence(c):

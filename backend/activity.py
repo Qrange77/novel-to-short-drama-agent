@@ -107,12 +107,17 @@ def describe(event):
     if action == "plan_season":
         label = "Planned the episode arc"
         details = event.get("goals", [])
-    elif action in ("propose", "rewrite_scenes"):
-        label = "Submitted a draft" if action == "propose" else "Rewrote scenes"
+    elif action in ("propose", "rewrite_scenes", "patch_scenes"):
+        label = {"propose": "Submitted a draft", "rewrite_scenes": "Rewrote scenes", "patch_scenes": "Edited beats or timing"}[action]
         details = event.get("scenes", []) + event.get("checks", [])
         checks = event.get("editorial_checks")
         if checks:
             details.append(f"Checked {checks['scenes']} scenes and {checks['bridges']} episode transitions.")
+    elif action == "repair_choice_beats":
+        label = "Checked planned choices"
+        details = [f"{item['scene']} · beat {item['beat']}" for item in event["choices"]]
+        if event.get("reason"):
+            details.append(event["reason"])
     elif action == "review":
         label = "Approved screenplay" if event.get("decision") == "accept" else "Requested revisions"
         details = [f"{f['scene']} · {f['problem']} Suggested change: {f['repair']}" for f in event.get("findings", [])]
