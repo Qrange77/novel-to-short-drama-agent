@@ -43,7 +43,8 @@ def verify_review(review, scenes, require_audit):
             raise Problem("A source finding needs at least one original passage.")
         if issue.category != "source" and not any(ref.scene == issue.scene for ref in issue.evidence):
             raise Problem(f"The {issue.category} finding for {issue.scene} needs evidence from that exact scene. "
-                          "Copy its scene, beat and full quote from beat_index; send separate findings for different scenes.")
+                          "Use the candidate scene ID, one-based beat number and full beat text; "
+                          "send separate findings for different scenes.")
         if issue.category == "continuity" and len({(r.scene, r.beat) for r in issue.evidence}) < 2:
             raise Problem("A continuity finding needs the earlier state and the conflicting beat.")
     if require_audit and review.decision == "accept":

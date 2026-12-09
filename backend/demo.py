@@ -5,11 +5,13 @@ from .book import Problem, read_book
 from .models import RunRequest, Settings, Step
 
 
-EXAMPLES = Path(__file__).resolve().parents[1] / "data" / "examples"
+DATA = Path(__file__).resolve().parents[1] / "data"
+EXAMPLES = DATA / "examples"
+MAGI = DATA / "the-gift-of-the-magi"
 
 
 def replay(harness, with_revision=False, with_opening=False):
-    recording = json.loads((EXAMPLES / "magi-session.json").read_text(encoding="utf-8"))
+    recording = json.loads((MAGI / "demo" / "magi-session.json").read_text(encoding="utf-8"))
     pdf = EXAMPLES / "the-gift-of-the-magi.pdf"
     book = read_book(pdf.read_bytes(), pdf.name)
     if recording["source_sha256"] != book["sha256"]:
@@ -21,9 +23,9 @@ def replay(harness, with_revision=False, with_opening=False):
     if run["status"] != "done":
         raise RuntimeError("Reference replay did not reach a published version")
     if with_revision or with_opening:
-        edits = json.loads((EXAMPLES / "magi-revisions.json").read_text(encoding="utf-8"))
+        edits = json.loads((MAGI / "demo" / "magi-revisions.json").read_text(encoding="utf-8"))
         if with_opening:
-            edits.append(json.loads((EXAMPLES / "magi-opening-revision.json").read_text(encoding="utf-8")))
+            edits.append(json.loads((MAGI / "demo" / "magi-opening-revision.json").read_text(encoding="utf-8")))
         for edit in edits:
             n = run["version"]
             draft = {"action": "rewrite_scenes", "scenes": edit["replace_scenes"]}

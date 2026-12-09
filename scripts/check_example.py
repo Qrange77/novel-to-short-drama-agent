@@ -5,4 +5,4 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 if __name__ == "__main__":
-    sys.exit(subprocess.call([sys.executable, "-m", "backend", "eval", "data/reviewed/season.json"], cwd=root))
+    sys.exit(subprocess.call([sys.executable, "-m", "backend", "eval", "data/the-gift-of-the-magi/outputs/season.json"], cwd=root))

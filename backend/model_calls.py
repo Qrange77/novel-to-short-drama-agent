@@ -13,6 +13,37 @@ from .book import Problem
 DEFAULT_MODEL = "vertex_ai/gemini-3.5-flash-lite"
 
 
+def screenplay_payload(packet):
+    """Build the model's view without changing the full packet used for validation and retries."""
+    payload = {k: v for k, v in packet.items() if k not in ("instructions", "run_id")}
+    selected = payload.pop("requested_context", [])
+    if selected:
+        # read_source selects passages (including neighbors) already present in source.
+        payload["requested_passage_ids"] = [p["id"] for p in selected]
+
+    report = payload.get("editorial_review")
+    if report and payload.get("candidate"):
+        # Lines, neighboring cues and action text are all present in the candidate's beats.
+        # Keep computed flags, timing, directions, pacing, reveal checks and episode bridges.
+        payload["editorial_review"] = {
+            **report, "scenes": [
+                {k: v for k, v in scene.items() if k not in ("dialogue_in_context", "continuity_beats")}
+                for scene in report["scenes"]
+            ],
+        }
+    if packet["role"] == "reviewing":
+        season = packet["candidate"]
+        episodes = []
+        for episode in season["episodes"]:
+            scenes = []
+            for scene in episode["scenes"]:
+                beats = [{**beat, "beat": i} for i, beat in enumerate(scene["beats"], 1)]
+                scenes.append({**scene, "beats": beats})
+            episodes.append({**episode, "scenes": scenes})
+        payload["candidate"] = {**season, "episodes": episodes}
+    return payload
+
+
 def completion_with_backoff(**kwargs):
     for attempt in range(4):
         try:
@@ -29,22 +60,22 @@ class ChatModel:
 
     def __call__(self, packet):
         instructions = packet["instructions"]
-        payload = {k: v for k, v in packet.items() if k != "instructions"}
+        screenplay = packet.get("role") in ("writing", "reviewing")
+        if screenplay:
+            payload = screenplay_payload(packet)
+        else:
+            payload = {k: v for k, v in packet.items() if k != "instructions"}
         if packet.get("role") == "reviewing":
             instructions += (
-                '\nFor each finding copy at least one evidence object from beat_index in the same scene '
-                'as finding.scene. For continuity include the earlier and conflicting beats. '
-                'For revise, cite each local issue in the affected scene. For accept, use exact beat_index objects for audits, story_turns and line_readings. '
+                '\nFor evidence use {"scene":scene.id,"beat":beat.beat,"quote":beat.text} from the candidate. '
+                'Copy the full text verbatim. Cite each finding in its own scene. For continuity include '
+                'the earlier and conflicting beats. Use the same citation format for audits, story_turns and line_readings. '
                 'When requesting revisions cite the specific issue and repair; when accepting '
                 'include all four audits and a spoken line reading if the draft has speech.'
                 ' Inspect each episode against its runtime; a long scene consisting only of a short '
                 'speech and a single gesture needs playable story business. Check the opening establishes '
                 'the relationship and stakes, and the final episode dramatizes a meaningful consequence.'
             )
-            payload["beat_index"] = [
-                {"scene": scene["id"], "beat": i, "quote": beat["text"]}
-                for episode in packet["candidate"]["episodes"] for scene in episode["scenes"]
-                for i, beat in enumerate(scene["beats"], 1)]
         if (packet.get("role") == "writing" and packet.get("turn") == 0
                 and not packet.get("base_script") and not packet.get("season_plan")):
             payload["schemas"] = [schema for schema in packet["schemas"]
@@ -56,7 +87,8 @@ class ChatModel:
             )
         messages = [
             {"role": "system", "content": instructions + " Return one JSON object."},
-            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False,
+                                                  separators=(",", ":") if screenplay else None)},
         ]
         try:
             response = completion_with_backoff(model=self.model, vertex_location="global",

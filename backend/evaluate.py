@@ -1,14 +1,14 @@
 import json
 import re
 
-from .demo import EXAMPLES
+from .demo import MAGI
 from .review import matches
 
 
 def assess(season, cases=None):
     """Score story-specific anchors using only visible and audible beats."""
     if cases is None:
-        cases = json.loads((EXAMPLES / "magi-gold.json").read_text(encoding="utf-8"))
+        cases = json.loads((MAGI / "evaluation" / "magi-gold.json").read_text(encoding="utf-8"))
     results = []
     for case in cases:
         first = None

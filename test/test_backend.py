@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from novel_to_drama.api import create_app
 from novel_to_drama.book import Problem, read_book
-from novel_to_drama.demo import EXAMPLES
+from novel_to_drama.demo import EXAMPLES, MAGI
 from novel_to_drama.evaluate import assess
 from novel_to_drama.models import Beat, Review
 from novel_to_drama.store import default_db_path
@@ -91,7 +91,7 @@ def test_pdf_complete_and_stable():
     items = source["passages"]
     assert len(items) == 51 and items[-1]["page"] == 5
     assert items[2]["text"].startswith("One dollar") and items[-1]["text"].endswith("They are the magi.")
-    assert source["sha256"] == json.loads((EXAMPLES / "magi-session.json").read_text())["source_sha256"]
+    assert source["sha256"] == json.loads((MAGI / "demo" / "magi-session.json").read_text())["source_sha256"]
 
 
 def test_invalid_inputs(c):
@@ -148,7 +148,7 @@ def test_replay_review_and_exports(c, demo):
     assert trace[4]["decision"] == "revise"
     assert meta["model_sources"] == ["reference_replay"]
     script = c.get(ver + "/export/script.md").text
-    assert script == (EXAMPLES / "magi-script-en.md").read_text()
+    assert script == (MAGI / "evaluation" / "magi-script-en.md").read_text()
     assert [e["seconds"] for e in c.get(ver + "/export/outline.json").json()] == [60, 60, 60]
     voice = c.get(ver + "/export/voice.json").json()
     actual = [b["text"] for e in season["episodes"] for s in e["scenes"] for b in s["beats"] if b["speaker"]]

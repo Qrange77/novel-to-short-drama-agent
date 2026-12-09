@@ -30,7 +30,12 @@ def main():
     demo.add_argument("--with-opening", action="store_true", help="Replay through the revised premiere opening")
     evaluate = commands.add_parser("eval", help="Evaluate the exported season")
     evaluate.add_argument("season", type=Path, help="Path to an exported season.json")
-    evaluate.add_argument("--gold", type=Path, help="Optional story-specific gold cases (JSON)")
+    method = evaluate.add_mutually_exclusive_group()
+    method.add_argument("--gold", type=Path, help="Optional story-specific gold cases (JSON)")
+    method.add_argument("--judge", action="store_true", help="Grade the final screenplay with an LLM and a fixed rubric")
+    evaluate.add_argument("--source", type=Path, help="Original PDF or TXT for --judge")
+    evaluate.add_argument("--note", default="", help="User's adaptation or revision instructions for --judge")
+    evaluate.add_argument("--judge-model", help="Override the configured model for this evaluation only")
     new = commands.add_parser("adapt", help="Start an adaptation from PDF or TXT")
     new.add_argument("file", type=Path)
     new.add_argument("--episodes", type=int, default=3)
@@ -65,13 +70,30 @@ def main():
     serve.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.command == "eval":
-        from .evaluate import assess
         content = json.loads(args.season.read_text(encoding="utf-8"))
+        if args.judge:
+            from .model_calls import ChatModel
+            from .rubric_eval import grade_export
+            if not args.source:
+                parser.error("--judge requires --source with the original PDF or TXT.")
+            with args.source.open("rb") as fp:
+                book = read_book(fp.read(MAX_BYTES + 1), args.source.name)
+            model = ChatModel()
+            if args.judge_model:
+                model.model = args.judge_model
+            report = grade_export(content, book, args.note, model)
+            show(report)
+            if report["passed"] != report["total"]:
+                sys.exit(1)
+            return
+        if args.source or args.note or args.judge_model:
+            parser.error("--source, --note and --judge-model require --judge.")
+        from .evaluate import assess
         from .models import Season
         from .review import reveal_checks
-        from .demo import EXAMPLES
+        from .demo import MAGI
         season = content.get("season", content)
-        reference = json.loads((EXAMPLES / "magi-session.json").read_text())
+        reference = json.loads((MAGI / "demo" / "magi-session.json").read_text())
         cases = None if content.get("source_sha256") == reference["source_sha256"] else []
         if args.gold:
             cases = json.loads(args.gold.read_text(encoding="utf-8"))

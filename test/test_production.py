@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from backend.api import create_app
 from backend.book import Problem
-from backend.demo import EXAMPLES
+from backend.demo import EXAMPLES, MAGI
 from backend.production import Profile, ScenePlan, checked_shots, prompt_markdown
 from backend.store import Store
 
@@ -46,8 +46,8 @@ def test_sample_export_and_screen_contract(tmp_path, target):
 
 
 def test_invalid_directions_rejected():
-    ref = json.loads((EXAMPLES / "magi-production-ep01.json").read_text())
-    approved = json.loads((EXAMPLES.parent / "reviewed/season.json").read_text())
+    ref = json.loads((MAGI / "evaluation" / "magi-production-ep01.json").read_text())
+    approved = json.loads((MAGI / "outputs" / "season.json").read_text())
     scene = approved["season"]["episodes"][0]["scenes"][2]
     assets = {a["id"]: a for a in ref["assets"] if scene["id"] in a["scenes"]}
     speakers = {name: i for i, name in enumerate(approved["season"]["characters"], 1)}
@@ -98,7 +98,7 @@ def ferry_model(packet):
 
 
 def publish_ferry(client):
-    project = client.post("/projects", files={"file": ("ferry.txt", (EXAMPLES / "ferry/source.txt").read_bytes())},
+    project = client.post("/projects", files={"file": ("ferry.txt", (EXAMPLES / "the-last-ferry.txt").read_bytes())},
                           data={"episodes": 1, "seconds": 35}).json()["id"]
     run = client.post(f"/projects/{project}/runs", json={"base_version": 0}).json()["id"]
     def beat(kind, text, speaker=""):
@@ -247,7 +247,7 @@ def test_shot_review_requires_evidence_from_each_shot():
 
 @pytest.mark.parametrize("target", ["generic", "minimax-h3"])
 def test_complete_recording_has_timed_action_and_exact_dialogue(target, tmp_path):
-    data = json.loads((EXAMPLES / "magi-performance.json").read_text())
+    data = json.loads((MAGI / "demo" / "magi-performance.json").read_text())
     with TestClient(create_app(tmp_path / "sample.sqlite")) as client:
         for number, script in enumerate(data["season"]["episodes"], 1):
             response = client.get("/sample/video-prompts", params={"number": number, "target": target})

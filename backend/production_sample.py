@@ -2,14 +2,14 @@
 import json
 
 from .book import Problem
-from .demo import EXAMPLES
+from .demo import MAGI
 from .models import Season
 from .production import TimedPlan, VisualBible, check_assets, checked_shots
 from .review import reveal_checks
 
 
 def sample_episode(profile, number=1):
-    sample = json.loads((EXAMPLES / "magi-performance.json").read_text(encoding="utf-8"))
+    sample = json.loads((MAGI / "demo" / "magi-performance.json").read_text(encoding="utf-8"))
     season = Season.model_validate(sample["season"])
     episode = next((ep for ep in season.episodes if ep.number == number), None)
     if episode is None:
