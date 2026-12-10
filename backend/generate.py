@@ -241,9 +241,9 @@ def screenplay(season):
     return "\n".join(lines) + "\n"
 
 
-def adapt_version(harness, book, settings, request=None, model=None):
+def adapt_version(harness, book, settings, request=None, model=None, *, owner=None):
     model = model if model is not None else ChatModel()
-    project = harness.store.add(book, settings)
+    project = harness.store.add(book, settings, owner=owner)
     run = harness.start(project, request or RunRequest(base_version=0), "model_session")
     approved = drive(harness, run["id"], model)
     with harness.store.session(project=project) as db:

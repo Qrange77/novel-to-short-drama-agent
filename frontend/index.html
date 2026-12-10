@@ -16,9 +16,10 @@
 <div id="introduction"><div class="welcome-eyebrow"><span class="tiny-line"></span> SCREENPLAY STUDIO</div>
 <h2>From page to <span>screen.</span></h2>
 <p class="welcome-description">Adapt a story, review the screenplay and direct it shot by shot.</p></div>
-<form id="form"><label id="file-type" for="choose-file">Upload a PDF or TXT file</label>
+<form id="form"><label id="file-type" for="choose-file">Upload your story (TXT recommended)</label>
+<small id="file-hint">You can also upload a PDF. Unusual layouts may cause the app to miss text or read it out of order.</small>
 <input type="file" id="story-file" accept=".pdf,.txt,application/pdf,text/plain" hidden>
-<div class="file-picker"><button type="button" id="choose-file" class="secondary" aria-label="Choose file" aria-describedby="file-type file-name">Choose file</button>
+<div class="file-picker"><button type="button" id="choose-file" class="secondary" aria-label="Choose file" aria-describedby="file-type file-hint file-name">Choose file</button>
 <span id="file-name" role="status">No file selected</span>
 <button type="button" id="clear-file" class="secondary" hidden>Clear file</button></div>
 <label for="source">Or paste the novel text</label>

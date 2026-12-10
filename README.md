@@ -14,11 +14,19 @@ As a first-time filmmaker, I want to turn a short story into an English screenpl
 
 The linked video is an early render. I’m still refining the video generation workflow, which limits the visual quality of this version.
 
+## Story sources and other stories to try
+
+The six one-page PDFs in [data/examples/](data/examples/) are original English microfiction created for quick test runs. The demo PDF uses O. Henry’s *The Gift of the Magi* from the 1906 collection *The Four Million*. Its text was reformatted from [Wikisource, revision 13321101](https://en.wikisource.org/w/index.php?title=The_Four_Million/The_Gift_of_the_Magi&oldid=13321101).
+
+To try another story, browse the [Wikisource short story collection](https://en.wikisource.org/wiki/Category:Short_stories), open an individual story, and choose **Download PDF**. For plain text, browse [Project Gutenberg’s Short Stories shelf](https://www.gutenberg.org/ebooks/bookshelf/634) and choose **Plain Text** on a book’s page. If it contains several stories, save just the one you want as a `.txt` file. **Upload a plain-text (.txt) file when possible.** When a PDF has an unusual layout, the app may miss passages or read them out of order.
+
 ## Try the workflow
+
+Your project history is private to this browser profile. Keep the site cookie to reopen your projects. The bundled sample is available to everyone.
 
 Click **Open sample episode** to explore *The Gift of the Magi* without credentials. Follow the Writer and Critic through a continuity fix in an earlier draft, then inspect the final three-episode screenplay, shot-review notes and 90 shots.
 
-1. **Generate a screenplay.** For a quick run, upload a one-page PDF such as [The Fourth Quarter](data/examples/the-fourth-quarter.pdf). Leave **Continuous short film** selected and click **Generate screenplay**. Open **Editorial decisions** to see the Critic’s verdict.
+1. **Generate a screenplay.** For a quick run, upload [The Last Ferry (.txt)](data/examples/the-last-ferry.txt). Leave **Continuous short film** selected and click **Generate screenplay**. Open **Editorial decisions** to see the Critic’s verdict.
 2. **Make the film longer.** Note the scripted runtime, then enter `a little bit longer` under **Request a revision**. Click **Revise screenplay** and check that the approved version has a longer scripted runtime.
 3. **Generate the shot list.** Below the approved screenplay, select **Full film** and click **Generate video prompts**. Expand a shot to see its duration, first-frame prompt and video prompt.
 
@@ -37,4 +45,4 @@ Open [localhost:8000](http://127.0.0.1:8000/). For live generation, enable Verte
 
 [Design and course concepts](DESIGN.md) · [Evaluation and results](docs/EVALUATION.md) · [Sample stories](data/README.md) · [Example screenplay](data/the-gift-of-the-magi/outputs/script.md)
 
-**Credits.** [O. Henry](https://en.wikisource.org/w/index.php?title=The_Four_Million/The_Gift_of_the_Magi&oldid=13321101) supplied the sample story. Editorial references include Miller, [ZenStory](https://github.com/zenstory-ai/drama-skills), [Emma](https://github.com/adoria111/emma-screenwriting-skills) and [Shuohao](https://github.com/eternityspring/shuohao-skills).
+**Credits.** Editorial references include Miller, [ZenStory](https://github.com/zenstory-ai/drama-skills), [Emma](https://github.com/adoria111/emma-screenwriting-skills) and [Shuohao](https://github.com/eternityspring/shuohao-skills).

@@ -67,8 +67,15 @@ class CloudStore(Store):
                 blob = self.bucket.blob(key)
                 # List history without fetching screenplay bodies. A project with
                 # a long revision history falls back to querying its snapshot.
-                history = json.dumps(self.history_rows(db), separators=(",", ":"))
-                blob.metadata = {"history": history} if len(history) <= 4000 else {}
+                ownership = db.execute("SELECT owner FROM project_owners").fetchone()
+                metadata = {}
+                if ownership:
+                    owner = ownership["owner"]
+                    metadata["owner"] = owner
+                    history = json.dumps(self.history_rows(db, owner), separators=(",", ":"))
+                    if len(history) <= 4000:
+                        metadata["history"] = history
+                blob.metadata = metadata
                 try:
                     blob.upload_from_string(gzip.compress(db.serialize(), compresslevel=1),
                                             content_type="application/gzip",
@@ -78,15 +85,20 @@ class CloudStore(Store):
                 return result
         raise Problem("This project was updated concurrently. Please retry.", 409)
 
-    def history(self):
+    def owns(self, owner, *, project=None, run=None, video_run=None):
+        key = self._key(project, run if run is not None else video_run)
+        blob = self.bucket.get_blob(key)
+        return blob is not None and (blob.metadata or {}).get("owner") == owner
+
+    def history(self, owner):
         rows = []
         for blob in self.bucket.list_blobs(prefix=PREFIX):
-            if not blob.name.endswith(".sqlite.gz"):
+            if not blob.name.endswith(".sqlite.gz") or (blob.metadata or {}).get("owner") != owner:
                 continue
             history = (blob.metadata or {}).get("history")
             if history is None:
                 with self._snapshot(blob.name) as (db, _):
-                    rows.extend(self.history_rows(db))
+                    rows.extend(self.history_rows(db, owner))
             else:
                 rows.extend(json.loads(history))
         return sorted(rows, key=lambda row: row["started"] or "", reverse=True)

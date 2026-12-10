@@ -214,6 +214,7 @@ def test_live_progress_visible_while_model_waits_and_after_failure(tmp_path):
         raise Problem("Vertex AI is unavailable.", 503)
 
     with TestClient(create_app(db, wait_for_model)) as client, ThreadPoolExecutor(1) as pool:
+        client.get("/")
         request = pool.submit(client.post, "/screenplay", content="Mira carries a torn ticket to the old ferry gate.",
                               headers={"Content-Type": "text/plain", "Accept": "application/vnd.drama.run+json"})
         try:

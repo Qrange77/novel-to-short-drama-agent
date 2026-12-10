@@ -78,6 +78,7 @@ def test_renamed_project_reopens_existing_database(tmp_path, monkeypatch):
         assert response.status_code == 201, response.text
         project = response.json()["id"]
     with TestClient(create_app()) as client:
+        client.cookies.update(old_client.cookies)
         assert client.get(f"/projects/{project}").json()["source"] == "story.txt"
     monkeypatch.setenv("MAGI_DB", "legacy-config.sqlite")
     assert default_db_path() == Path("legacy-config.sqlite")

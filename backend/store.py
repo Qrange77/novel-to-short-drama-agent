@@ -32,6 +32,9 @@ SCHEMA = """
     CREATE TABLE IF NOT EXISTS projects (
         id TEXT PRIMARY KEY, book TEXT NOT NULL,
         settings TEXT NOT NULL, head INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS project_owners (
+        project TEXT PRIMARY KEY REFERENCES projects(id), owner TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS projects_by_owner ON project_owners(owner);
     CREATE TABLE IF NOT EXISTS runs (
         id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id),
         state TEXT NOT NULL);
@@ -85,19 +88,31 @@ class Store:
     def run_id(self, project):
         return new_id()
 
-    def history(self):
+    def owns(self, owner, *, project=None, run=None, video_run=None):
         with self.session() as db:
-            return self.history_rows(db)
+            if run is not None:
+                row = db.execute("SELECT project FROM runs WHERE id=?", (run,)).fetchone()
+                project = row["project"] if row else None
+            elif video_run is not None:
+                row = db.execute("SELECT project FROM video_runs WHERE id=?", (video_run,)).fetchone()
+                project = row["project"] if row else None
+            return db.execute("SELECT 1 FROM project_owners WHERE project=? AND owner=?",
+                              (project, owner)).fetchone() is not None
+
+    def history(self, owner):
+        with self.session() as db:
+            return self.history_rows(db, owner)
 
     @staticmethod
-    def history_rows(db):
+    def history_rows(db, owner):
         return [dict(r) for r in db.execute("""
             SELECT r.id, r.project, json_extract(r.state,'$.started_at') AS started,
                    json_extract(r.state,'$.status') AS status,
                    coalesce(json_extract(v.result,'$.season.title'),json_extract(p.book,'$.filename')) AS title
             FROM runs r JOIN projects p ON p.id=r.project LEFT JOIN versions v ON v.run=r.id
-            WHERE json_extract(r.state,'$.origin')='studio'
-            ORDER BY r.rowid DESC""")]
+            JOIN project_owners o ON o.project=p.id
+            WHERE o.owner=? AND json_extract(r.state,'$.origin')='studio'
+            ORDER BY r.rowid DESC""", (owner,))]
 
     @staticmethod
     def project(db, project):
@@ -121,11 +136,13 @@ class Store:
             raise Problem("Approved version not found.", 404)
         return json.loads(row["result"])
 
-    def add(self, book, settings):
+    def add(self, book, settings, *, owner=None):
         project = new_id()
         def insert(db):
             db.execute("INSERT INTO projects(id,book,settings) VALUES (?,?,?)",
                        (project, encode(book), encode(settings.model_dump())))
+            if owner is not None:
+                db.execute("INSERT INTO project_owners(project,owner) VALUES (?,?)", (project, owner))
         self.update(insert, project=project)
         return project
 

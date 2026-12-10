@@ -11,13 +11,13 @@ MAGI = DATA / "the-gift-of-the-magi"
 MAGI_SOURCE = MAGI / "the-gift-of-the-magi.pdf"
 
 
-def replay(harness, with_revision=False, with_opening=False):
+def replay(harness, with_revision=False, with_opening=False, *, owner=None):
     recording = json.loads((MAGI / "demo" / "magi-session.json").read_text(encoding="utf-8"))
     pdf = MAGI_SOURCE
     book = read_book(pdf.read_bytes(), pdf.name)
     if recording["source_sha256"] != book["sha256"]:
         raise Problem("The replay does not match the bundled source.", 409)
-    project = harness.store.add(book, Settings(**recording["settings"]))
+    project = harness.store.add(book, Settings(**recording["settings"]), owner=owner)
     run = harness.start(project, RunRequest(base_version=0, instruction=recording["instruction"]), "reference_replay")
     for action in recording["actions"]:
         run = harness.step(run["id"], Step(turn=run["turn"], reply=action), via="reference_replay")
