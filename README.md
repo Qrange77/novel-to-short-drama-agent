@@ -27,7 +27,7 @@ Your project history is private to this browser profile. Keep the site cookie to
 Click **Open sample episode** to explore *The Gift of the Magi* without credentials. Follow the Writer and Critic through a continuity fix in an earlier draft, then inspect the final three-episode screenplay, shot-review notes and 90 shots.
 
 1. **Generate a screenplay.** For a quick run, upload [The Last Ferry (.txt)](data/examples/the-last-ferry.txt). Leave **Continuous short film** selected and click **Generate screenplay**. Open **Editorial decisions** to see the Critic’s verdict.
-2. **Make the film longer.** Note the scripted runtime, then enter `a little bit longer` under **Request a revision**. Click **Revise screenplay** and check that the approved version has a longer scripted runtime.
+2. **Make the film shorter.** Note the scripted runtime, then enter `a little bit shorter` under **Request a revision**. Click **Revise screenplay** and check that the approved version has a shorter scripted runtime.
 3. **Generate the shot list.** Below the approved screenplay, select **Full film** and click **Generate video prompts**. Expand a shot to see its duration, first-frame prompt and video prompt.
 
 You can also upload the full [Magi PDF](data/the-gift-of-the-magi/the-gift-of-the-magi.pdf). Longer inputs can take several attempts because automatic retries and revision rounds are capped to control token usage. If **Resume from last step** appears, click it to continue from the saved step. You can retry again if the button reappears.
